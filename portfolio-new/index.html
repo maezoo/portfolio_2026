@@ -3,665 +3,306 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f5f4f0">
-  <meta name="description" content="사용자의 관점에서 문제를 이해하고, 명료한 화면과 경험을 설계하는 웹 퍼블리셔의 포트폴리오.">
-  <title>Portfolio 2026 — Experience, made clear.</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="문제를 정의하고, 직접 만들어 검증하는 프로덕트 디자이너 YEONHEE JIN의 포트폴리오.">
+  <title>YEONHEE JIN — Product Designer Portfolio</title>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
   <style>
     :root{
-      --paper:#f5f4f0;--white:#fffefa;--ink:#202321;--muted:#686e69;--line:#d9d9d2;--accent:#e46a4e;
-      --max:1460px;--pad:clamp(22px,5.2vw,100px);--head-h:86px;
-      --ease:cubic-bezier(.19,1,.22,1)
+      --bg:#ffffff;--soft:#f6f6f4;--soft-2:#eeeeeb;--ink:#17191c;--sub:#4b5057;--muted:#868b92;--line:#e7e7e4;
+      --accent:#e0573b;--accent-soft:#fdeee9;--ok:#1f8a5b;--ok-soft:#e8f5ee;--warn:#b7791f;--warn-soft:#fdf5e6;
+      --max:1180px;--pad:clamp(20px,5vw,56px);--r:20px;--ease:cubic-bezier(.2,.8,.2,1)
     }
     *,*::before,*::after{box-sizing:border-box}
-    html{scroll-behavior:smooth;scroll-padding-top:90px}
-    body{margin:0;background:var(--paper);color:var(--ink);font-family:"DM Sans","Apple SD Gothic Neo","Malgun Gothic",sans-serif;-webkit-font-smoothing:antialiased;word-break:keep-all}
+    html{scroll-behavior:smooth;scroll-padding-top:80px}
+    body{margin:0;background:var(--bg);color:var(--ink);font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;font-size:16px;line-height:1.65;-webkit-font-smoothing:antialiased;word-break:keep-all;overflow-wrap:break-word}
     a{color:inherit;text-decoration:none}
-    button{font:inherit}
+    button{font:inherit;color:inherit;cursor:pointer}
     img{display:block;max-width:100%}
+    h1,h2,h3,h4,p,ol,ul,dl,dd,figure{margin:0}
+    ol,ul{padding:0;list-style:none}
     ::selection{background:var(--accent);color:#fff}
-    .skip{position:absolute;top:-100px;left:20px;padding:14px;background:var(--ink);color:#fff;z-index:99}
-    .skip:focus{top:10px}
-    .wrap{width:min(100%,calc(var(--max) + 2 * var(--pad)));padding-inline:var(--pad);margin-inline:auto}
-    .eyebrow{display:inline-flex;align-items:center;gap:13px;font-size:11px;font-weight:700;letter-spacing:.12em;line-height:1.5;text-transform:uppercase}
-    .eyebrow .bullet{width:6px;height:6px;flex:none;border-radius:50%;background:var(--accent)}
-    .rule{height:1px;background:var(--line)}
-    .site-header{position:fixed;inset:0 0 auto;z-index:100;border-bottom:1px solid var(--line);background:var(--paper);box-shadow:0 10px 30px #2023210c;opacity:0;visibility:hidden;pointer-events:none;transform:translateY(-105%);transition:transform .62s var(--ease),opacity .35s ease,visibility .62s}
-    .site-header.is-visible{opacity:1;visibility:visible;pointer-events:auto;transform:translateY(0)}
-    @media(prefers-reduced-motion:reduce){.site-header{transition:none}}
-    .header-inner{height:var(--head-h);display:flex;align-items:center;justify-content:space-between;gap:32px}
-    .logo{display:flex;align-items:center;gap:10px;font-size:13px;letter-spacing:-.03em;font-weight:800;white-space:nowrap}
-    .logo-mark{height:29px;width:29px;border:1.5px solid var(--ink);border-radius:50%;display:grid;place-items:center;font-size:16px;font-weight:500;transform:rotate(-35deg)}
-    .logo small{display:block;font-weight:500;letter-spacing:.12em;font-size:9px;color:var(--muted);margin-top:3px}
-    .main-nav{display:flex;align-items:center;gap:clamp(22px,3vw,52px)}
-    .main-nav a{font-size:12px;font-weight:700;transition:color .2s}
-    .main-nav a:hover,.main-nav a:focus-visible{color:var(--accent)}
+    :focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
+    .skip{position:absolute;top:-100px;left:16px;padding:12px 16px;background:var(--ink);color:#fff;border-radius:10px;z-index:99}
+    .skip:focus{top:12px}
+    .wrap{width:100%;max-width:calc(var(--max) + 2 * var(--pad));padding-inline:var(--pad);margin-inline:auto}
 
-    /* Hero: sculptural abstract ribbon with legible foreground typography. */
-    .hero{position:relative;height:150svh;overflow:clip;isolation:isolate;background:#171b19;color:#f4f2eb;--hero-orbit-x:0px;--hero-orbit-y:0px;--hero-orbit-scale:1;--hero-orbit-angle:0deg;--hero-veil-y:100%}
-    .hero-pin{position:sticky;top:0;height:100svh;overflow:hidden;isolation:isolate;background:#171b19}
-    .hero-pin::before{content:"";position:absolute;inset:-12%;z-index:0;background:radial-gradient(ellipse at 76% 43%,#34443b8c,transparent 54%);pointer-events:none;animation:hero-atmosphere-drift 22s ease-in-out infinite;will-change:transform}
-    .hero-artboard{position:relative;height:100%;max-width:1800px;margin-inline:auto}
-    .hero-artboard::before{content:"";position:absolute;z-index:4;inset:0;background:linear-gradient(90deg,#171b19 0%,#171b19f2 22%,#171b19ce 43%,#171b1985 61%,#171b1918 82%,transparent 100%);pointer-events:none}
-    .hero-identity{position:absolute;z-index:10;top:clamp(31px,3.7vw,56px);left:var(--pad);font-size:13px;font-weight:800;letter-spacing:-.02em}
-    .hero-graphic{position:absolute;z-index:2;right:-17%;top:-5%;width:min(74vw,1080px);height:108%;margin:0;pointer-events:none;transform:translate3d(var(--hero-orbit-x),var(--hero-orbit-y),0) scale(var(--hero-orbit-scale)) rotate(var(--hero-orbit-angle));transform-origin:56% 49%;will-change:transform}
-    .hero-graphic svg{display:block;width:100%;height:100%;overflow:visible;transform-origin:50% 50%;animation:hero-ribbon-drift 14s ease-in-out infinite;will-change:transform}
-    .hero-flow-lines{stroke-dasharray:14 13;animation:hero-current-flow 13.5s linear infinite}
-    .hero-graphic-front{z-index:3}
-    .hero-copy{position:absolute;inset:0;z-index:6;margin:0;font-weight:800;letter-spacing:-.096em;line-height:1.05;pointer-events:none}
-    .hero-copy>span{position:absolute;display:block;white-space:nowrap}
-    .hero-copy .hero-copy-first{top:20%;left:5.2%;font-size:clamp(69px,8.2vw,146px);color:#fffdf7}
-    .hero-copy .hero-copy-second{top:56%;left:4.2%;font-size:clamp(64px,7.45vw,130px);color:#fffdf7}
-    .hero-copy em{font-style:normal;color:#ffa085}
-    .hero-copy .hero-mask{display:block;overflow:hidden;padding:.07em .04em .11em 0}
-    .hero-copy .hero-words{display:block;animation:hero-words-in 1s var(--ease) both}
-    .hero-copy .hero-copy-second .hero-words{animation-delay:.16s}
-    .hero-caption{position:absolute;z-index:8;bottom:7.5%;left:var(--pad);max-width:560px;margin:0;color:#e1e8e0;font-size:clamp(13px,1.04vw,16px);line-height:1.8;letter-spacing:-.028em}
-    .hero-caption strong{color:#f4f2eb;font-weight:750}
-    .hero-cta{position:absolute;z-index:10;right:var(--pad);bottom:7.7%;border-bottom:1px solid #f4f2eb;padding:11px 0;display:inline-flex;align-items:center;gap:40px;font-size:13px;font-weight:750;transition:gap .3s var(--ease),color .3s}
-    .hero-cta span{font-size:24px;font-weight:400;line-height:1}
-    .hero-cta:hover{gap:51px;color:#f47758}
-    .hero-cta:focus-visible{outline:2px solid #f47758;outline-offset:5px}
-    .hero-curtain{position:absolute;z-index:12;inset:0;background:var(--paper);transform:translate3d(0,var(--hero-veil-y),0);pointer-events:none;will-change:transform}
-    @keyframes hero-words-in{from{opacity:0;transform:translateY(104%)}to{opacity:1;transform:translateY(0)}}
-    @keyframes hero-ribbon-drift{0%,100%{transform:translate3d(0,0,0) rotate(-1.5deg) scale(1)}50%{transform:translate3d(-2.3%,1.9%,0) rotate(1.7deg) scale(1.035)}}
-    @keyframes hero-atmosphere-drift{0%,100%{transform:translate3d(0,0,0) scale(1)}50%{transform:translate3d(-3%,2%,0) scale(1.06)}}
-    @keyframes hero-current-flow{from{stroke-dashoffset:0}to{stroke-dashoffset:-378}}
-    @media(max-width:900px){
-      .hero{height:145svh}
-      .hero-graphic{right:-25%;top:15%;width:95vw;height:68%}
-      .hero-artboard::before{background:linear-gradient(90deg,#171b19 0%,#171b19e8 30%,#171b19a3 57%,#171b1910 100%)}
-      .hero-copy .hero-copy-first{top:17%;font-size:clamp(49px,9.2vw,78px)}
-      .hero-copy .hero-copy-second{top:61%;font-size:clamp(42px,8.1vw,70px)}
-      .hero-caption{bottom:13%;max-width:390px;font-size:13px}
-      .hero-cta{bottom:4.5%;font-size:12px}
-    }
-    @media(max-width:560px){
-      .hero{height:138svh}
-      .hero-identity{top:28px;font-size:12px}
-      .hero-graphic{width:125vw;right:-54%;top:19%;height:62%}
-      .hero-artboard::before{background:linear-gradient(90deg,#171b19 0%,#171b19df 33%,#171b1977 74%,transparent 100%)}
-      .hero-graphic-front{display:none}
-      .hero-copy .hero-copy-first{top:16%;left:var(--pad);font-size:clamp(29px,9vw,50px)}
-      .hero-copy .hero-copy-second{top:63%;left:var(--pad);font-size:clamp(24px,7.6vw,46px)}
-      .hero-caption{bottom:17%;right:var(--pad);max-width:calc(100% - 2 * var(--pad));font-size:12px}
-      .hero-cta{right:var(--pad);bottom:5.5%;gap:19px;font-size:12px}
-    }
-    @media(prefers-reduced-motion:reduce){
-      .hero{height:100svh}
-      .hero-pin{position:relative}
-      .hero-graphic{transform:none}
-      .hero-graphic svg,.hero-pin::before,.hero-flow-lines{animation:none}
-      .hero-copy .hero-words{animation:none}
-      .hero-curtain{display:none}
-      .hero-cta{transition:none}
-    }
-    .section{padding-block:clamp(105px,12vw,190px)}
-    .section-head{display:grid;grid-template-columns:1fr auto;gap:25px;align-items:end;margin-bottom:clamp(48px,7vw,100px)}
-    .section-head .eyebrow{margin-bottom:22px}
-    .section-title{margin:0;font-size:clamp(50px,7vw,110px);letter-spacing:-.085em;line-height:.97;font-weight:700}
-    .section-caption{font-size:12px;color:var(--muted);line-height:1.8;margin:0 0 5px;text-align:right}
-    .work{border-top:1px solid var(--line)}
-    .projects{display:flex;flex-direction:column;gap:clamp(90px,12vw,170px)}
-    .project{position:relative}
-    .project-overline{display:flex;justify-content:space-between;gap:15px;padding:17px 0;border-top:1px solid var(--ink);font-size:11px;font-weight:700;letter-spacing:.08em}
-    .project-overline span:last-child{color:var(--muted);font-weight:500}
-    .project-grid{display:grid;grid-template-columns:minmax(270px,.7fr) minmax(0,1.3fr);gap:clamp(30px,5.5vw,100px);align-items:center;padding-top:40px}
-    .project-copy{padding-bottom:20px}
-    .project-index{font-size:clamp(12px,1.1vw,15px);font-weight:700;color:var(--accent);margin-bottom:40px}
-    .project h3{margin:0 0 24px;font-size:clamp(39px,4.5vw,72px);letter-spacing:-.073em;line-height:1.11;font-weight:700}
-    .project-tag{font-size:11px;font-weight:700;letter-spacing:.08em;line-height:1.6;display:block;margin-bottom:22px;color:var(--muted)}
-    .project-summary{font-size:clamp(14px,1.17vw,17px);line-height:1.9;letter-spacing:-.025em;margin:0;color:#535b55;max-width:425px}
-    .project-facts{margin:34px 0 36px;border-top:1px solid var(--line);display:grid;gap:0}
-    .project-facts div{padding:14px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:70px 1fr;gap:18px;font-size:11px;line-height:1.7}
-    .project-facts dt{font-weight:800;text-transform:uppercase;letter-spacing:.09em}
-    .project-facts dd{margin:0;color:var(--muted)}
-    .text-link{display:inline-flex;align-items:center;gap:28px;border-bottom:1px solid currentColor;padding:0 0 13px;font-size:12px;letter-spacing:.07em;font-weight:800;transition:color .2s,gap .3s}
-    .text-link .icon{font-size:22px;font-weight:400;line-height:1}
-    .text-link:hover{color:var(--accent);gap:38px}
-    .visual{min-width:0;position:relative;overflow:hidden}
-    .visual-creafit{background:#e8e7e3;min-height:clamp(420px,48vw,680px);display:flex;align-items:center;justify-content:center;padding:clamp(20px,4vw,60px)}
-    .visual-caption{position:absolute;left:24px;bottom:21px;font-size:10px;letter-spacing:.11em;font-weight:700;opacity:.6}
-    .browser{width:100%;max-width:820px;background:#fff;box-shadow:0 38px 75px rgba(27,36,33,.14);border-radius:9px 9px 3px 3px;overflow:hidden;transform:rotate(-2deg);transition:transform .7s var(--ease)}
-    .visual-creafit:hover .browser{transform:rotate(0deg) translateY(-5px)}
-    .browser-bar{height:30px;background:#fafafa;display:flex;align-items:center;padding:0 12px;gap:5px;border-bottom:1px solid #eee}
-    .browser-bar i{width:6px;height:6px;border-radius:50%;background:#c8c9c7}
-    .browser-bar small{font-size:9px;opacity:.35;margin:auto}
-    .browser img{width:100%;aspect-ratio:16 / 10.2;object-fit:cover;object-position:top}
-    .phone{position:absolute;right:5%;bottom:8%;width:25%;max-width:190px;border:5px solid #282d2a;background:#202321;border-radius:22px;overflow:hidden;box-shadow:0 26px 50px rgba(0,0,0,.23);transform:rotate(7deg);transition:transform .7s var(--ease)}
-    .visual-creafit:hover .phone{transform:rotate(2deg) translateY(-7px)}
-    .phone::before{content:"";position:absolute;z-index:3;top:5px;left:50%;transform:translateX(-50%);width:27%;height:8px;border-radius:10px;background:#202321}
-    .phone img{width:100%;aspect-ratio:9/18;object-fit:cover;object-position:top;border-radius:17px}
-    .project--reverse .project-grid{grid-template-columns:minmax(0,1.3fr) minmax(270px,.7fr)}
-    .project--reverse .project-copy{grid-column:2;grid-row:1}
-    .project--reverse .visual{grid-column:1;grid-row:1}
-    .visual-donggam{background:#dcd4d4;min-height:clamp(430px,48vw,665px);display:grid;place-items:center;padding:clamp(25px,4vw,60px)}
-    .concept-window{position:relative;width:min(100%,780px);background:#fffdfb;box-shadow:0 28px 50px rgba(44,35,35,.10);padding:0;transform:rotate(1.1deg);transition:transform .7s var(--ease)}
-    .visual-donggam:hover .concept-window{transform:rotate(0deg)}
-    .concept-nav{display:flex;align-items:center;justify-content:space-between;padding:18px 25px;border-bottom:1px solid #ece3e2}
-    .concept-logo{font-size:18px;letter-spacing:-.07em;font-weight:800;color:#3d2f36}
-    .concept-nav span{font-size:9px;color:#8b8286;letter-spacing:.06em}
-    .concept-hero{background:#f9f4f3;padding:clamp(24px,4vw,60px) clamp(22px,4vw,62px) 30px}
-    .concept-hero small{font-size:9px;font-weight:700;color:#9c797d;letter-spacing:.13em}
-    .concept-hero h4{font-size:clamp(27px,3vw,46px);letter-spacing:-.07em;line-height:1.25;margin:14px 0 12px;color:#3e3037}
-    .concept-hero p{font-size:clamp(10px,1vw,13px);line-height:1.7;color:#8b7c80;margin:0 0 24px}
-    .concept-options{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
-    .concept-option{background:#fff;min-height:85px;padding:15px 12px;display:flex;flex-direction:column;justify-content:space-between;gap:15px}
-    .concept-option span{font-size:clamp(10px,1vw,13px);font-weight:700;color:#4a3a41}
-    .concept-option small{font-size:13px;color:#c48e9a;align-self:flex-end}
-    .concept-bottom{padding:17px 25px;display:flex;justify-content:space-between;gap:10px;color:#8f7c85;font-size:9px;letter-spacing:.06em}
-    .concept-note{position:absolute;right:17px;bottom:14px;padding:11px 13px;background:#3e3037;color:#fff;font-size:9px;letter-spacing:.08em;transform:translateY(45%);box-shadow:0 10px 25px #3b2e3530}
+    /* 확인이 필요한 추정 내용 표시 — 내용 확정 후 .todo 클래스만 지우면 됩니다 */
+    .todo{background:linear-gradient(transparent 62%,#fff1b8 62%);border-bottom:1px dashed var(--warn)}
+    .todo::after{content:"확인 필요";display:inline-block;margin-left:6px;padding:1px 6px;border-radius:6px;background:var(--warn-soft);color:var(--warn);font-size:11px;font-weight:700;line-height:1.5;vertical-align:2px;letter-spacing:0}
 
-    /* Approach: one editorial language across Work, Approach and Experience. */
-    .about{background:#e9e9e2;color:var(--ink);border-top:1px solid var(--line);padding-block:clamp(90px,9vw,140px)}
-    .about-heading{grid-template-columns:minmax(0,1fr) minmax(0,.95fr);gap:clamp(34px,5vw,90px);align-items:end;margin-bottom:clamp(60px,7vw,105px)}
-    .about-title{color:var(--ink)}
-    .about-title span{color:var(--accent)}
-    .about-statement{min-width:0;max-width:600px;padding-bottom:4px}
-    .about-statement-lead{margin:0 0 16px;font-size:clamp(24px,2.5vw,37px);line-height:1.45;font-weight:650;letter-spacing:-.06em;word-break:keep-all}
-    .about-statement-detail{margin:0;max-width:480px;color:var(--muted);font-size:clamp(13px,1.08vw,15px);line-height:1.85;letter-spacing:-.02em;word-break:keep-all}
-    /* Three distinct principles, presented like the portfolio's project and career rows. */
-    .about-principles{list-style:none;margin:0;padding:0;border-top:1px solid var(--ink)}
-    .about-principle{display:grid;grid-template-columns:clamp(50px,5vw,84px) minmax(0,1.02fr) minmax(0,.98fr);align-items:center;column-gap:clamp(22px,3.2vw,52px);row-gap:13px;min-width:0;padding:clamp(28px,3.2vw,46px) 0;border-bottom:1px solid #bbc0b7}
-    .about-principle-index{align-self:start;padding-top:clamp(7px,.8vw,13px);color:var(--accent);font-size:12px;letter-spacing:.07em;font-weight:700;line-height:1.6}
-    .about-principle-word{margin:0;color:var(--ink);font-size:clamp(44px,5.2vw,76px);line-height:1.05;letter-spacing:-.083em;font-weight:700;white-space:nowrap;transition:color .32s ease,transform .45s var(--ease)}
-    .about-principle-word span{color:var(--accent)}
-    .about-principle-copy{max-width:440px;margin:0;color:var(--muted);font-size:clamp(16px,1.4vw,20px);line-height:1.75;font-weight:500;letter-spacing:-.042em;word-break:keep-all}
-    .about-principle-copy em{color:var(--ink);font-style:normal;font-weight:700}
-    @media(hover:hover) and (pointer:fine){
-      .about-principle:hover .about-principle-word{color:var(--accent);transform:translateX(6px)}
-      .about-principle:hover .about-principle-word span{color:var(--ink)}
-    }
-    /* Approach example toggle: restrained hover motion, with a clear resting state. */
-    .about-case-toggle{position:relative;isolation:isolate;overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:clamp(18px,3vw,40px);align-items:center;width:100%;margin-top:clamp(47px,5vw,78px);padding:24px clamp(18px,2.8vw,32px);background:#eeede8;color:var(--ink);border:0;border-top:1px solid var(--ink);border-bottom:1px solid #bbc0b7;text-align:left;cursor:pointer;transition:border-color .3s,background-color .3s,color .3s}
-    .about-case-toggle::before{content:"";position:absolute;z-index:-1;inset:0;background:var(--accent);transform:scaleX(0);transform-origin:left;transition:transform .45s var(--ease)}
-    .about-case-toggle:hover{border-bottom-color:var(--accent)}
-    .about-case-toggle[aria-expanded="true"]{border-bottom-color:var(--accent);background:#eeede8}
-    .about-case-toggle[aria-expanded="true"]::before{transform:scaleX(1)}
-    .about-case-toggle:focus-visible{outline:2px solid var(--accent);outline-offset:5px}
-    .about-case-toggle-copy{display:flex;min-width:0;flex-direction:column;align-items:flex-start;gap:6px;transition:transform .32s var(--ease)}
-    .about-case-toggle-kicker{color:var(--muted);font-size:11px;letter-spacing:.02em;line-height:1.55;font-weight:700;white-space:normal;transition:color .3s}
-    .about-case-toggle-text{min-width:0;font-size:clamp(18px,1.8vw,25px);font-weight:700;letter-spacing:-.052em;line-height:1.45;word-break:keep-all;transition:transform .32s var(--ease)}
-    .about-case-toggle-icon{display:grid;place-items:center;flex:none;width:46px;height:46px;border:1px solid var(--accent);background:var(--accent);color:#fff;border-radius:50%;font-size:26px;line-height:1;font-weight:400;transition:background .25s,border-color .25s,color .25s,transform .3s var(--ease)}
-    .about-case-toggle:hover,.about-case-toggle[aria-expanded="true"]{color:var(--ink)}
-    .about-case-toggle:hover .about-case-toggle-kicker,.about-case-toggle[aria-expanded="true"] .about-case-toggle-kicker{color:#30302e}
-    .about-case-toggle:hover .about-case-toggle-text,.about-case-toggle[aria-expanded="true"] .about-case-toggle-text{color:#fff}
-    .about-case-toggle:hover .about-case-toggle-icon,.about-case-toggle[aria-expanded="true"] .about-case-toggle-icon{background:var(--ink);border-color:var(--ink);color:#fff}
-    @media(hover:hover) and (pointer:fine){
-      .about-case-toggle:hover::before{transform:scaleX(1)}
-      .about-case-toggle:hover .about-case-toggle-copy{transform:translateX(8px)}
-      .about-case-toggle:hover .about-case-toggle-icon{transform:scale(1.09) rotate(90deg)}
-    }
-    .about-case-toggle:active .about-case-toggle-icon{transform:scale(.94)}
-    .about-case-panel{height:0;overflow:hidden;opacity:0;transition:height .36s cubic-bezier(.22,1,.36,1),opacity .3s ease}
-    .about-case-panel.is-open{opacity:1}
-    .about-case{margin-top:20px;padding:clamp(20px,3.7vw,50px);background:#f0efea;color:var(--ink)}
-    .about-case-head{display:flex;flex-direction:column;align-items:flex-start;gap:9px;padding:24px 0 35px}
-    .about-case-kicker{font-size:11px;font-weight:700;letter-spacing:.12em;line-height:1.5;color:#626961}
-    .about-case-title{font-size:clamp(24px,2.5vw,28px);font-weight:700;letter-spacing:-.052em;line-height:1.4;margin:0;color:var(--ink)}
-    .about-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2.4vw,36px)}
-    .about-step{min-width:0;display:flex;flex-direction:column}
-    .about-step-top{display:flex;align-items:center;gap:10px;margin-bottom:15px;min-height:31px}
-    .about-step-no{display:inline-grid;place-items:center;flex:none;width:31px;height:31px;border:1px solid #aeb4ae;border-radius:50%;font-size:11px;font-weight:700}
-    .about-step:last-child .about-step-no{background:var(--accent);border-color:var(--accent);color:#fff}
-    .about-step-label{font-size:10px;letter-spacing:.12em;font-weight:800}
-    .about-step-type{margin-left:auto;text-align:right;color:#59625b;font-size:10px;line-height:1.5;letter-spacing:.035em;font-weight:600}
-    .about-step-preview{display:block;width:100%;height:auto;aspect-ratio:4/3;border:1px solid #b9bfb8;overflow:hidden;background:#f9f9f6;position:relative;text-align:left;padding:0;cursor:zoom-in;color:inherit;transition:border-color .2s}
-    .about-step:nth-child(3) .about-step-preview{border-color:#aeb7ae;background:#fff}
-    .about-step-preview:hover{border-color:var(--accent)}
-    .about-step-preview:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
-    .about-step-preview img{display:block;position:absolute;max-width:none;height:auto;transition:transform .45s var(--ease)}
-    .about-step-preview:hover img{transform:scale(1.025)}
-    .about-image--mail img{width:125%;left:-2%;top:-4%}
-    .about-image--kakao{background:#ccd6e0}
-    .about-image--kakao img{width:187%;right:-2%;top:-54%}
-    .about-image--form img{width:100%;left:0;top:0}
-    .about-image--form::after{content:"";position:absolute;inset:auto 0 0;height:40px;background:linear-gradient(transparent,#fff);pointer-events:none}
-    .about-zoom-icon{position:absolute;right:12px;bottom:12px;z-index:2;width:34px;height:34px;display:grid;place-items:center;background:#222725;color:#fff;border-radius:50%;font-size:16px;line-height:1;transition:background .2s,transform .2s}
-    .about-step-preview:hover .about-zoom-icon{background:var(--accent);transform:translateY(-2px)}
-    .about-step-copy{padding-top:17px}
-    .about-step-copy h3{font-size:clamp(18px,1.45vw,21px);font-weight:700;line-height:1.4;letter-spacing:-.045em;margin:0 0 11px}
-    .about-step-copy p{font-size:14px;color:#545c55;line-height:1.8;max-width:390px;margin:0}
-    .about-case-foot{display:flex;align-items:center;gap:clamp(24px,5vw,68px);padding-top:24px;margin-top:30px;border-top:1px solid #bec3bc}
-    .about-case-foot-label{flex:none;font-size:11px;font-weight:800;letter-spacing:.1em;color:#4b534c}
-    .about-case-foot p{font-size:14px;line-height:1.7;margin:0;color:#4d554e}
-    /* Native modal retains full-length image and supports previous / next keyboard navigation. */
-    body.about-lightbox-open{overflow:hidden}
-    .about-lightbox{position:fixed;inset:0;margin:auto;width:min(1160px,calc(100vw - 40px));height:min(92dvh,960px);max-width:none;max-height:none;padding:0;border:1px solid #c9cdc5;background:var(--paper);color:var(--ink);box-shadow:0 25px 85px #0c120d90;overflow:hidden}
-    .about-lightbox[open]{display:flex;flex-direction:column}
-    .about-lightbox::backdrop{background:#0a1511cb;backdrop-filter:blur(5px)}
-    .about-lightbox-head{flex:none;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 22px;border-bottom:1px solid var(--line)}
-    .about-lightbox-info{min-width:0}
-    .about-lightbox-count{display:block;color:var(--accent);font-size:10px;font-weight:800;letter-spacing:.09em;margin-bottom:3px}
-    .about-lightbox-title{font-size:clamp(14px,1.35vw,19px);font-weight:700;letter-spacing:-.04em;margin:0;line-height:1.4}
-    .about-lightbox-actions{display:flex;gap:7px;align-items:center;flex:none}
-    .about-lightbox-actions button{display:grid;place-items:center;min-width:40px;height:40px;border:1px solid #b8bfb7;background:transparent;color:var(--ink);font-size:20px;cursor:pointer;transition:background .2s,color .2s}
-    .about-lightbox-actions button:not(:disabled):hover,.about-lightbox-actions button:not(:disabled):focus-visible{background:var(--ink);color:#fff}
-    .about-lightbox-actions button:disabled{opacity:.3;cursor:default}
-    .about-lightbox-close{margin-left:8px}
-    .about-lightbox-viewer{min-height:0;flex:1;overflow:auto;overscroll-behavior:contain;background:#e4e6e0;padding:clamp(14px,2.8vw,30px)}
-    .about-lightbox-viewer img{display:block;width:auto;max-width:100%;height:auto;margin:0 auto;background:#fff;box-shadow:0 7px 24px #2028201a}
-    .about-lightbox-guide{flex:none;margin:0;padding:10px 15px;text-align:center;font-size:10px;color:#666f66;border-top:1px solid var(--line)}
+    /* Header */
+    .site-header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.86);backdrop-filter:saturate(180%) blur(14px);-webkit-backdrop-filter:saturate(180%) blur(14px);border-bottom:1px solid transparent;transition:border-color .2s}
+    .site-header.is-scrolled{border-color:var(--line)}
+    .header-inner{display:flex;align-items:center;justify-content:space-between;height:64px}
+    .logo{display:flex;align-items:baseline;gap:10px;font-weight:700;font-size:16px;letter-spacing:-.01em}
+    .logo small{font-size:13px;font-weight:500;color:var(--muted)}
+    .main-nav{display:flex;gap:4px}
+    .main-nav a{padding:8px 12px;border-radius:10px;font-size:14px;font-weight:600;color:var(--sub);transition:background .2s,color .2s}
+    .main-nav a:hover{background:var(--soft);color:var(--ink)}
+    .main-nav a.cta{background:var(--ink);color:#fff}
+    .main-nav a.cta:hover{background:#000}
 
-    @media(max-width:1100px){
-      .about-heading{gap:38px}
-      .about-statement-lead{font-size:clamp(23px,2.7vw,31px)}
-      .about-principle{column-gap:clamp(20px,2.6vw,40px)}
-      .about-principle-word{font-size:clamp(41px,5vw,60px)}
-      .about-principle-copy{font-size:clamp(16px,1.65vw,19px)}
-      .about-case-toggle{column-gap:clamp(20px,2.6vw,40px)}
-    }
-    @media(max-width:900px){
-      .about-heading{grid-template-columns:1fr;gap:27px;margin-bottom:58px}
-      .about-statement{max-width:670px}
-      .about-principle{grid-template-columns:48px minmax(0,1fr);column-gap:22px;row-gap:9px;padding:30px 0}
-      .about-principle-index{grid-row:1 / 3}
-      .about-principle-word{font-size:clamp(42px,7.2vw,64px)}
-      .about-principle-copy{grid-column:2;max-width:630px;font-size:17px}
-      .about-case-toggle{grid-template-columns:minmax(0,1fr) 46px;column-gap:22px}
-      .about-steps{gap:14px}
-      .about-step-type{font-size:9px}
-    }
-    @media(max-width:760px){
-      .section.about{padding-block:78px}
-      .about-heading{gap:24px;margin-bottom:44px}
-      .about-statement-lead{font-size:clamp(25px,5vw,32px);margin-bottom:14px}
-      .about-statement-detail{font-size:14px;line-height:1.8}
-      .about-principle{grid-template-columns:34px minmax(0,1fr);column-gap:12px;row-gap:10px;padding:27px 0}
-      .about-principle-index{font-size:11px;padding-top:6px}
-      .about-principle-word{font-size:clamp(37px,8.8vw,58px)}
-      .about-principle-copy{font-size:clamp(16px,3.6vw,19px);line-height:1.65}
-      .about-case-toggle{grid-template-columns:minmax(0,1fr) 46px;column-gap:12px;margin-top:50px;padding:23px 16px}
-      .about-case-toggle-kicker{font-size:11px;align-self:start;padding-top:0;white-space:normal}
-      .about-case-toggle-text{font-size:clamp(18px,4.2vw,22px)}
-      .about-case-toggle-icon{width:46px;height:46px;font-size:24px}
-      .about-steps{grid-template-columns:1fr;max-width:570px;gap:30px}
-      .about-step-type{font-size:10px}
-      .about-image--kakao img{top:-43%}
-      .about-case-foot{align-items:flex-start;flex-direction:column;gap:9px}
-      .about-lightbox{width:calc(100vw - 16px);height:calc(100dvh - 16px)}
-      .about-lightbox-head{padding:12px}
-      .about-lightbox-actions{gap:5px}
-      .about-lightbox-actions button{min-width:36px;height:36px}
-      .about-lightbox-close{margin-left:3px}
-      .about-lightbox-viewer{padding:12px}
-      .about-lightbox-guide{font-size:9px}
-    }
-    @media(max-width:450px){
-      .about-principle-word{font-size:clamp(34px,8.6vw,43px)}
-      .about-principle-copy{font-size:16px}
-      .about-case-toggle-text{font-size:17px}
-      .about-case-toggle-kicker{font-size:10px}
-      .about-steps{gap:28px}
-      .about-step-copy{padding-top:12px}
-    }
-    @media(prefers-reduced-motion:reduce){
-      .about-case-panel{transition:none}
-      .about-principle-word,.about-case-toggle-icon,.about-case-toggle,.about-case-toggle::before,.about-case-toggle-text,.about-case-toggle-copy{transition:none}
-    }
-    /* Experience only: sequential hierarchy — career, skills, supporting records. */
-    .experience .section-head{align-items:end;margin-bottom:clamp(40px,5vw,70px)}
-    .experience .small-title{margin:0 0 15px;color:#2c352f;font-size:12px;font-weight:800;letter-spacing:.07em}
-    .experience .small-title span{font-weight:600;letter-spacing:0;color:#566058}
-    .experience-resume{position:relative;display:flex;align-items:center;gap:26px;min-height:50px;padding:12px 19px;border:1px solid #343d36;background:transparent;color:#2b342d;font-size:14px;font-weight:800;letter-spacing:.06em;cursor:pointer;box-shadow:0 0 0 rgba(32,35,33,0);transition:transform .3s var(--ease),box-shadow .3s var(--ease),background-color .3s,border-color .3s}
-    .experience-resume b{display:inline-block;font-size:22px;font-weight:400;line-height:1;transition:transform .3s var(--ease)}
-    @media(hover:hover) and (pointer:fine){.experience-resume:hover{transform:translateY(-4px);background:#fffefa;border-color:var(--accent);box-shadow:0 9px 0 #d8d5cc,0 17px 24px rgba(32,35,33,.1)}.experience-resume:hover b{transform:translate(3px,-3px)}}
-    .experience-resume:active{transform:translateY(0);box-shadow:0 2px 0 #d8d5cc}
-    .experience-resume:focus-visible{outline:2px solid var(--accent);outline-offset:5px}
-    .resume-status{position:absolute;z-index:5;top:calc(100% + 14px);right:0;width:max-content;max-width:min(300px,80vw);padding:10px 14px;background:#27312a;color:#fff;font-size:14px;font-weight:500;letter-spacing:0;line-height:1.5;opacity:0;visibility:hidden;pointer-events:none;transform:translateY(-5px);transition:opacity .2s,transform .2s,visibility .2s}
-    .experience-resume.is-notice-visible .resume-status{opacity:1;visibility:visible;transform:translateY(0)}
-    .experience-work,.experience-skills{margin-bottom:clamp(44px,5vw,68px)}
-    .experience .career{border-top:1px solid #353e36}
-    .experience .career-row{display:grid;grid-template-columns:clamp(95px,12%,155px) minmax(0,1fr);align-items:start;gap:clamp(18px,2.8vw,40px);padding:23px 0;border-bottom:1px solid #c8cec6;transition:background-color .25s,padding .25s}
-    .experience .career-date{color:#535e56;font-size:12px;line-height:1.7;font-weight:700}
-    .experience .career-name{display:flex;flex-wrap:wrap;align-items:baseline;gap:7px 21px;margin-bottom:10px}
-    .experience .career-name h3{margin:0;font-size:clamp(20px,2vw,26px);font-weight:700;letter-spacing:-.055em}
-    .experience .career-row .role{margin:0;color:#ad4833;font-size:12px;letter-spacing:.035em;font-weight:800}
-    .experience .career-content>p{margin:0;max-width:1040px;color:#323d35;font-size:14px;line-height:1.8}
-    .experience .career-content>.career-transition{margin-top:9px;color:#69736c;font-size:12px;line-height:1.65}
-    @media(hover:hover) and (pointer:fine){.experience .career-row:hover{background:#ebece5;padding-left:14px;padding-right:14px}}
-    .experience-skills-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(36px,6vw,94px);align-items:start}
-    .experience-skill-group{min-width:0}
-    .experience-skill-heading{margin:0;padding:0 0 15px;border-bottom:1px solid #353e36;color:#27312a;font-size:14px;font-weight:800;letter-spacing:.045em}
-    .experience-skill-heading span{color:#566058;font-size:12px;font-weight:600;letter-spacing:0}
-    .experience-core-list>div,.experience-tool-row{padding:17px 0;border-bottom:1px solid #c8cec6}
-    .experience-core-list strong,.experience-tool-row strong{display:block;color:#27312a;font-size:14px;font-weight:800;line-height:1.5}
-    .experience-core-list p,.experience-tool-row p{margin:6px 0 0;color:#414b43;font-size:14px;line-height:1.75}
-    .experience-tool-row{display:grid;grid-template-columns:clamp(100px,26%,150px) minmax(0,1fr);gap:14px}
-    .experience-tool-row p{margin:0}
-    .experience-bottom-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(30px,6vw,94px);align-items:start}
-    .experience-detail{display:grid;grid-template-columns:clamp(90px,22%,112px) minmax(0,1fr);gap:16px;padding:14px 0;border-top:1px solid #c8cec6}
-    .experience-detail:last-child{border-bottom:1px solid #c8cec6}
-    .experience-detail-date{font-size:12px;line-height:1.7;color:#535e56;font-weight:700}
-    .experience-detail strong{display:block;color:#263129;font-size:14px;line-height:1.65;letter-spacing:-.02em;font-weight:700}
-    .experience-detail p{margin:4px 0 0;color:#48554a;font-size:14px;line-height:1.65}
-    @media(max-width:1100px){.experience-skill-group .experience-tool-row{grid-template-columns:1fr;gap:5px}}
-    @media(max-width:760px){
-      .experience .section-head{grid-template-columns:1fr auto;gap:12px;align-items:end}
-      .experience .small-title,.experience .career-date,.experience .career-row .role,.experience .career-content>.career-transition,.experience-detail-date,.experience-skill-heading span{font-size:13px}
-      .experience-resume{min-height:44px;padding:9px 12px;gap:10px;font-size:14px}
-      .experience-resume b{font-size:18px}
-      .experience-skills-layout,.experience-bottom-grid{grid-template-columns:1fr;gap:0}
-      .experience-skills-layout{gap:34px}
-      .experience-skill-group .experience-tool-row{grid-template-columns:clamp(100px,28%,140px) minmax(0,1fr);gap:12px}
-      .experience-bottom-grid{gap:35px}
-      .experience .career-row{grid-template-columns:100px minmax(0,1fr);gap:14px}
-    }
-    @media(max-width:430px){
-      .experience-skill-group .experience-tool-row{grid-template-columns:1fr;gap:4px}
-      .experience .section-title{font-size:clamp(42px,10vw,55px)}
-      .experience .career-row{grid-template-columns:90px minmax(0,1fr);gap:12px}
-      .experience-detail{grid-template-columns:90px minmax(0,1fr);gap:12px}
-    }
-    .footer{background:#222725;color:#f4f3ec;padding-top:clamp(82px,8vw,132px)}
-    .footer-editorial{padding-bottom:clamp(65px,7vw,98px)}
-    .footer .eyebrow{color:#c1c6bf}
-    .footer .eyebrow .bullet{background:var(--accent)}
-    .footer-title{margin:clamp(31px,4.2vw,58px) 0 0;font-size:clamp(66px,10.2vw,156px);line-height:.98;letter-spacing:-.09em;font-weight:700}
-    .footer-title .line{display:block}
-    .footer-title .line:nth-child(2){padding-left:clamp(0px,8vw,118px);color:#f4f3ec}
-    .footer-title i{display:inline-block;font-style:normal;color:var(--accent)}
-    .footer-connect{margin-top:clamp(25px,3.5vw,48px)}
-    .footer-note{max-width:430px;margin:0;font-size:clamp(14px,1.08vw,16px);color:#c7cfc7;line-height:1.8;word-break:keep-all}
-    .footer-email-link{position:relative;display:flex;align-items:center;justify-content:space-between;gap:14px;min-width:0;margin-top:clamp(23px,3vw,46px);padding:clamp(23px,2.6vw,37px) 0;border-top:1px solid #647169;border-bottom:1px solid #647169;color:#f4f3ec;isolation:isolate;transition:color .3s}
-    .footer-email-link::before{content:"";position:absolute;inset:0;background:var(--accent);transform:scaleY(0);transform-origin:bottom;transition:transform .4s var(--ease);z-index:-1}
-    .footer-email-link strong{min-width:0;overflow-wrap:anywhere;font-size:clamp(26px,5vw,72px);font-weight:650;letter-spacing:-.063em;line-height:1.18}
-    .footer-email-link .footer-contact-arrow{flex:none;font-size:clamp(32px,4vw,55px);font-weight:400;line-height:1;transition:transform .32s var(--ease)}
-    @media(hover:hover) and (pointer:fine){.footer-email-link:hover{color:#202321}.footer-email-link:hover::before{transform:scaleY(1)}.footer-email-link:hover .footer-contact-arrow{transform:translate(5px,-5px)}}
-    .footer-email-link:focus-visible{outline:2px solid var(--accent);outline-offset:5px}
-    .footer-github-link{display:inline-flex;align-items:center;gap:11px;color:#c7cfc7;font-size:12px;font-weight:700;letter-spacing:.07em;white-space:nowrap;transition:color .25s}
-    .footer-github-link span{font-size:18px;font-weight:400;transition:transform .25s}
-    .footer-github-link:hover{color:var(--accent)}
-    .footer-github-link:hover span{transform:translate(3px,-3px)}
-    .js .footer-editorial.reveal{transition-duration:.58s}
-    @keyframes footer-type-rise{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
-    .js .footer-editorial.in .footer-title .line:first-child{animation:footer-type-rise .5s .05s both}
-    .js .footer-editorial.in .footer-title .line:nth-child(2){animation:footer-type-rise .55s .14s both}
-    .js .footer-editorial.in .footer-title i{animation:footer-type-rise .3s .41s both}
-    @media(max-width:900px){.footer-title{font-size:clamp(62px,10.5vw,102px)}.footer-title .line:nth-child(2){padding-left:clamp(0px,5vw,50px)}.footer-email-link strong{font-size:clamp(28px,5.4vw,55px)}}
-    @media(max-width:760px){.footer{padding-top:82px}.footer-title{font-size:clamp(54px,12vw,85px)}.footer-title .line:nth-child(2){padding-left:0}.footer-connect{margin-top:31px}.footer-note{font-size:14px}.footer-email-link{margin-top:19px;padding:24px 0}.footer-email-link strong{font-size:clamp(23px,5.9vw,36px)}}
-    @media(prefers-reduced-motion:reduce){.footer-title .line,.footer-title i{animation:none!important}.footer-email-link,.footer-email-link::before,.footer-email-link .footer-contact-arrow,.footer-github-link,.footer-github-link span{transition:none}}
-    .page-top{position:fixed;right:clamp(18px,3vw,42px);bottom:clamp(18px,3vw,38px);z-index:60;display:grid;place-items:center;width:50px;height:50px;padding:0;border:1px solid #303630;border-radius:50%;background:#f5f4f0;color:#303630;font-size:23px;cursor:pointer;box-shadow:0 6px 22px rgba(32,35,33,.12);opacity:0;visibility:hidden;pointer-events:none;transform:translateY(12px);transition:opacity .25s,visibility .25s,transform .25s,background .25s,color .25s}
-    .page-top.is-visible{opacity:1;visibility:visible;pointer-events:auto;transform:translateY(0)}
-    @media(hover:hover) and (pointer:fine){.page-top:hover{background:#303630;color:#fff;transform:translateY(-3px)}}
-    .page-top:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
-    @media(max-width:760px){.page-top{right:16px;bottom:16px;width:44px;height:44px;font-size:20px}}
-    @media(prefers-reduced-motion:reduce){.page-top{transition:none}}
-    .footer-bottom{border-top:1px solid #53605a;display:flex;justify-content:space-between;gap:20px;padding-block:23px;font-size:10px;letter-spacing:.06em;color:#b2b9b1}
-    .js .reveal{opacity:0;transform:translateY(35px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
-    .js .reveal.in{opacity:1;transform:translateY(0)}
-    .js .delay-1{transition-delay:.1s}
-    .js .delay-2{transition-delay:.2s}
-    a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:6px}
-    @media(max-width:1100px){
-      :root{--head-h:75px}
-      .project-grid,.project--bnj .project-grid{grid-template-columns:minmax(250px,.82fr) minmax(0,1.18fr)}
-      .project--reverse .project-grid{grid-template-columns:minmax(0,1.18fr) minmax(250px,.82fr)}
-      .project h3{font-size:clamp(39px,5vw,60px)}
-      .visual-creafit,.visual-donggam{min-height:470px}
-      .experience-grid{gap:45px}
-    }
-    @media(max-width:760px){
-      :root{--pad:22px;--head-h:68px}
-      .header-inner{gap:10px}
-      .main-nav{gap:20px}
-      .main-nav a{font-size:11px}
-      .main-nav a:nth-child(2),.main-nav a:nth-child(3){display:none}
-      .section{padding-block:90px}
-      .section-head{margin-bottom:46px}
-      .section-title{font-size:clamp(50px,10vw,70px)}
-      .section-caption{display:none}
-      .projects{gap:95px}
-      .project-grid,.project--bnj .project-grid,.project--reverse .project-grid{grid-template-columns:minmax(0,1fr);gap:34px;padding-top:22px}
-      .project--reverse .project-copy,.project--reverse .visual{grid-column:auto;grid-row:auto}
-      .project-copy{padding-bottom:0}
-      .project-index{margin-bottom:17px}
-      .project h3{font-size:clamp(44px,9vw,64px);margin-bottom:14px}
-      .project-tag{margin-bottom:15px}
-      .project-summary{max-width:570px}
-      .project-facts{margin:21px 0 25px}
-      .visual-creafit,.visual-donggam,.visual-bnj{min-height:clamp(365px,70vw,560px)}
-      .project--reverse .visual{grid-row:2}
-      .visual-caption{font-size:8px}
-      .experience-grid{grid-template-columns:1fr;gap:43px}
-      .footer-note{font-size:14px}
-    }
-    @media(max-width:430px){
-      .logo small{font-size:8px}
-      .header-inner{padding-inline:20px}
-      .main-nav{gap:17px}
-      .visual-creafit{padding:21px}
-      .browser{transform:rotate(-1deg)}
-      .concept-hero{padding:25px 20px}
-      .concept-options{gap:5px}
-      .concept-option{padding:10px 8px;min-height:70px}
-      .concept-option span{font-size:10px}
-      .concept-nav{padding:12px 15px}
-      .concept-nav span{font-size:8px}
-      .concept-bottom{padding:15px}
-      .concept-note{right:12px;font-size:8px}
-      .career-row{grid-template-columns:75px 1fr;gap:18px}
+    /* Common */
+    .section{padding-block:clamp(80px,11vw,140px)}
+    .section.soft{background:var(--soft)}
+    .kicker{display:inline-block;font-size:14px;font-weight:700;color:var(--accent);margin-bottom:14px}
+    .section-title{font-size:clamp(28px,4vw,42px);font-weight:700;line-height:1.3;letter-spacing:-.03em}
+    .section-lead{margin-top:16px;max-width:640px;color:var(--sub);font-size:clamp(16px,1.6vw,18px)}
+    .chip{display:inline-flex;align-items:center;gap:6px;padding:5px 11px;border-radius:999px;background:var(--soft);color:var(--sub);font-size:13px;font-weight:600;line-height:1.4}
+    .chip.accent{background:var(--accent-soft);color:var(--accent)}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 20px;border-radius:14px;border:0;background:var(--soft-2);font-size:15px;font-weight:700;transition:transform .15s,background .2s}
+    .btn:hover{background:#e4e4e0}
+    .btn:active{transform:scale(.97)}
+    .btn.primary{background:var(--ink);color:#fff}
+    .btn.primary:hover{background:#000}
+    .btn.ghost{background:transparent;box-shadow:inset 0 0 0 1px var(--line)}
+    .btn.ghost:hover{background:var(--soft)}
+    .btn .arr{font-weight:500;opacity:.7}
+    .reveal{opacity:1}
+    .js .reveal{opacity:0;transform:translateY(18px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+    .js .reveal.in{opacity:1;transform:none}
 
+    /* Hero */
+    .hero{padding-block:clamp(72px,11vw,140px) clamp(64px,8vw,110px)}
+    .hero-role{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:28px}
+    .hero-title{font-size:clamp(38px,6.6vw,76px);font-weight:800;line-height:1.18;letter-spacing:-.045em}
+    .hero-title em{font-style:normal;color:var(--accent)}
+    .hero-desc{margin-top:28px;max-width:640px;font-size:clamp(17px,1.9vw,20px);line-height:1.7;color:var(--sub)}
+    .hero-desc strong{color:var(--ink);font-weight:700}
+    .hero-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:36px}
+    .strengths{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:clamp(56px,8vw,96px)}
+    .strength{display:flex;flex-direction:column;padding:28px;border-radius:var(--r);background:var(--soft);transition:background .2s,transform .2s var(--ease)}
+    a.strength:hover{background:var(--soft-2);transform:translateY(-3px)}
+    .strength-no{font-size:13px;font-weight:700;color:var(--muted)}
+    .strength h3{margin-top:18px;font-size:22px;font-weight:700;letter-spacing:-.02em;line-height:1.35}
+    .strength p{margin-top:10px;color:var(--sub);font-size:15px}
+    .strength-proof{margin-top:auto;padding-top:22px;display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:14px;font-weight:600;color:var(--ink)}
+    .strength-proof span{color:var(--muted);font-weight:500}
+
+    /* Work index */
+    .work-index{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:40px}
+    .work-index a{padding:18px 20px;border-radius:16px;background:#fff;box-shadow:inset 0 0 0 1px var(--line);transition:box-shadow .2s}
+    .work-index a:hover{box-shadow:inset 0 0 0 1.5px var(--ink)}
+    .work-index small{display:block;font-size:12px;font-weight:700;color:var(--muted)}
+    .work-index strong{display:block;margin-top:6px;font-size:16px;line-height:1.4}
+    .work-index em{display:block;margin-top:8px;font-style:normal;font-size:13px;color:var(--accent);font-weight:600}
+
+    /* Case */
+    .case{padding-block:clamp(72px,9vw,120px);border-top:1px solid var(--line)}
+    .case:first-of-type{border-top:0}
+    .case-meta{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+    .case-no{font-size:14px;font-weight:800;color:var(--accent);margin-right:6px}
+    .case-title{margin-top:20px;max-width:860px;font-size:clamp(28px,4.2vw,46px);font-weight:800;line-height:1.28;letter-spacing:-.04em}
+    .case-summary{margin-top:18px;max-width:720px;color:var(--sub);font-size:clamp(16px,1.6vw,18px)}
+    .case-facts{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:36px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+    .case-facts div{padding:18px 20px 18px 0}
+    .case-facts div+div{padding-left:20px;border-left:1px solid var(--line)}
+    .case-facts dt{font-size:13px;color:var(--muted);font-weight:600}
+    .case-facts dd{margin-top:4px;font-size:15px;font-weight:600;line-height:1.5}
+
+    .pdr{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:40px}
+    .pdr-card{padding:26px;border-radius:var(--r);background:var(--soft)}
+    .pdr-card h4{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:700;color:var(--muted)}
+    .pdr-card h4 i{width:22px;height:22px;display:grid;place-items:center;border-radius:7px;background:#fff;font-style:normal;font-size:12px;color:var(--ink)}
+    .pdr-card .big{margin-top:14px;font-size:19px;font-weight:700;line-height:1.45;letter-spacing:-.02em}
+    .pdr-card ul{margin-top:14px;display:grid;gap:8px}
+    .pdr-card li{position:relative;padding-left:14px;font-size:15px;color:var(--sub);line-height:1.55}
+    .pdr-card li::before{content:"";position:absolute;left:0;top:.7em;width:5px;height:5px;border-radius:50%;background:#b9bdc2}
+    .pdr-card.result{background:var(--ink);color:#fff}
+    .pdr-card.result h4{color:#a9adb3}
+    .pdr-card.result h4 i{background:#2c2f34;color:#fff}
+    .pdr-card.result li{color:#d6d8db}
+    .pdr-card.result li::before{background:var(--accent)}
+    .pdr-card.result .todo{background:linear-gradient(transparent 62%,rgba(255,214,102,.28) 62%);border-color:#e0b04a}
+
+    .case-links{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+
+    /* 동감: process + flow */
+    .process{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:48px;border-radius:var(--r);overflow:hidden;box-shadow:inset 0 0 0 1px var(--line)}
+    .process a{position:relative;display:block;padding:24px 24px 26px;transition:background .2s}
+    .process a+a{border-left:1px solid var(--line)}
+    .process a:hover{background:var(--soft)}
+    .process small{font-size:12px;font-weight:800;color:var(--accent);letter-spacing:.04em}
+    .process strong{display:block;margin-top:6px;font-size:18px;letter-spacing:-.02em}
+    .process p{margin-top:8px;font-size:14px;color:var(--sub);line-height:1.55}
+    .process b{position:absolute;top:22px;right:22px;font-weight:500;color:var(--muted)}
+
+    .flow{margin-top:16px;padding:clamp(24px,3.4vw,40px);border-radius:var(--r);background:var(--soft)}
+    .flow-head{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap}
+    .flow-head h4{font-size:18px;font-weight:700;letter-spacing:-.02em}
+    .flow-head p{font-size:14px;color:var(--muted)}
+    .flow-row{display:grid;grid-template-columns:72px 1fr;gap:16px;align-items:center;margin-top:22px}
+    .flow-label{font-size:13px;font-weight:800;color:var(--muted)}
+    .flow-row.after .flow-label{color:var(--ok)}
+    .flow-steps{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+    .flow-steps li{display:flex;align-items:center;gap:6px;font-size:14px;font-weight:600}
+    .flow-steps li span{padding:8px 12px;border-radius:10px;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+    .flow-steps li.pain span{background:#fff;color:var(--accent);box-shadow:inset 0 0 0 1px #f4c6ba}
+    .flow-steps li.good span{background:var(--ok-soft);color:var(--ok)}
+    .flow-steps li+li::before{content:"→";color:#b4b8bd;font-weight:500}
+    .flow-note{margin-top:18px;font-size:13px;color:var(--muted)}
+    .flow-note b{color:var(--accent);font-weight:700}
+
+    .hypo{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:16px}
+    .hypo li{padding:22px;border-radius:16px;box-shadow:inset 0 0 0 1px var(--line)}
+    .hypo small{font-size:12px;font-weight:800;color:var(--accent)}
+    .hypo p{margin-top:8px;font-size:15px;font-weight:600;line-height:1.5}
+
+    .media-split{display:grid;grid-template-columns:1.05fr .95fr;gap:16px;margin-top:16px}
+    .shot{position:relative;border-radius:var(--r);overflow:hidden;background:var(--soft-2)}
+    .shot-label{position:absolute;left:14px;top:14px;z-index:2;padding:5px 10px;border-radius:8px;background:rgba(23,25,28,.82);color:#fff;font-size:12px;font-weight:700}
+    .shot-label.after{background:var(--accent)}
+
+    .concept{display:flex;flex-direction:column;height:100%;min-height:360px;padding:clamp(22px,3vw,34px);border-radius:var(--r);background:#fbf7f2;box-shadow:inset 0 0 0 1px #eee4d9}
+    .concept-nav{display:flex;justify-content:space-between;gap:12px;font-size:12px;color:#7d746b}
+    .concept-nav strong{font-size:16px;color:#2a241f}
+    .concept small{margin-top:auto;font-size:11px;font-weight:700;letter-spacing:.08em;color:var(--accent)}
+    .concept h5{margin:8px 0 0;font-size:clamp(24px,2.6vw,32px);line-height:1.3;letter-spacing:-.03em}
+    .concept p{margin-top:8px;font-size:14px;color:#6f675f}
+    .concept-options{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:20px}
+    .concept-options span{padding:14px 12px;border-radius:12px;background:#fff;font-size:13px;font-weight:700;box-shadow:0 2px 8px rgba(60,40,20,.06)}
+    .concept-foot{margin-top:18px;font-size:12px;color:#9c9389}
+
+    .ia{padding:clamp(22px,3vw,34px);border-radius:var(--r);box-shadow:inset 0 0 0 1px var(--line)}
+    .ia h4{font-size:16px;font-weight:700}
+    .ia-cols{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px}
+    .ia-col small{display:block;font-size:12px;font-weight:800;color:var(--muted);margin-bottom:8px}
+    .ia-col.after small{color:var(--ok)}
+    .ia-col ul{display:grid;gap:6px}
+    .ia-col li{padding:9px 12px;border-radius:10px;background:var(--soft);font-size:13px;font-weight:600;line-height:1.4}
+    .ia-col li em{display:block;font-style:normal;font-weight:500;color:var(--muted);font-size:12px;margin-top:2px}
+    .ia-col.after li{background:var(--ok-soft)}
+    .ia-col.after li b{color:var(--ok);font-size:11px;letter-spacing:.06em;margin-right:6px}
+
+    /* 블로그 스킨 요청서 */
+    .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:40px}
+    .step{display:flex;flex-direction:column;border-radius:var(--r);background:var(--soft);overflow:hidden}
+    .step-thumb{position:relative;display:block;width:100%;aspect-ratio:4/3;padding:0;border:0;background:var(--soft-2);overflow:hidden}
+    .step-thumb img{width:100%;height:100%;object-fit:cover;object-position:top center;transition:transform .5s var(--ease)}
+    .step-thumb:hover img{transform:scale(1.03)}
+    .step-thumb .zoom{position:absolute;right:12px;bottom:12px;padding:6px 10px;border-radius:8px;background:rgba(23,25,28,.82);color:#fff;font-size:12px;font-weight:700}
+    .step-body{padding:22px 24px 26px}
+    .step-body small{font-size:12px;font-weight:800;color:var(--muted);letter-spacing:.04em}
+    .step.final .step-body small{color:var(--accent)}
+    .step-body h4{margin-top:6px;font-size:18px;font-weight:700;letter-spacing:-.02em;line-height:1.4}
+    .step-body p{margin-top:8px;font-size:15px;color:var(--sub)}
+    .insight{display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:start;margin-top:16px;padding:26px 28px;border-radius:var(--r);background:var(--accent-soft)}
+    .insight b{font-size:13px;font-weight:800;color:var(--accent);white-space:nowrap;padding-top:3px}
+    .insight p{font-size:clamp(16px,1.7vw,19px);font-weight:600;line-height:1.55;letter-spacing:-.015em}
+
+    /* BNJ */
+    .ba{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:40px}
+    .ba .shot{aspect-ratio:16/11}
+    .ba .shot img{width:100%;height:100%;object-fit:cover;object-position:top center}
+
+    /* 크레아핏 */
+    .creafit-visual{position:relative;margin-top:40px;padding:clamp(24px,4vw,48px);border-radius:var(--r);background:#15171a;display:grid;grid-template-columns:1fr auto;gap:24px;align-items:end}
+    .creafit-visual .browser{border-radius:12px;overflow:hidden;background:#000;box-shadow:0 20px 50px rgba(0,0,0,.35)}
+    .creafit-visual .browser-bar{display:flex;align-items:center;gap:6px;padding:10px 12px;background:#2a2d31}
+    .creafit-visual .browser-bar i{width:8px;height:8px;border-radius:50%;background:#55595f}
+    .creafit-visual .browser-bar small{margin-left:8px;font-size:11px;color:#9a9ea4}
+    .creafit-visual .browser{max-height:min(56vw,520px)}
+    .creafit-visual .browser img{width:100%}
+    .creafit-visual .phone{width:clamp(110px,14vw,170px);border-radius:22px;padding:6px;background:#2a2d31;box-shadow:0 20px 50px rgba(0,0,0,.4)}
+    .creafit-visual .phone img{border-radius:16px}
+
+    /* Approach */
+    .approach{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(32px,6vw,80px);align-items:start}
+    .approach-list{display:grid;gap:12px}
+    .approach-item{display:grid;grid-template-columns:56px 1fr;gap:6px 16px;padding:26px 28px;border-radius:var(--r);background:#fff}
+    .approach-item i{grid-row:span 2;width:44px;height:44px;display:grid;place-items:center;border-radius:14px;background:var(--accent-soft);color:var(--accent);font-style:normal;font-weight:800;font-size:15px}
+    .approach-item h3{font-size:19px;font-weight:700;letter-spacing:-.02em}
+    .approach-item p{font-size:15px;color:var(--sub)}
+    .bridge-wrap{margin-top:32px}
+    .bridge{margin-top:10px;display:grid;gap:10px}
+    .bridge li{display:grid;grid-template-columns:1fr 24px 1fr;align-items:center;gap:10px;font-size:14px}
+    .bridge li span{padding:12px 14px;border-radius:12px;background:#fff;font-weight:600;line-height:1.4}
+    .bridge li span:last-child{background:var(--ink);color:#fff}
+    .bridge li b{text-align:center;color:var(--muted);font-weight:500}
+    .bridge-head{display:grid;grid-template-columns:1fr 24px 1fr;gap:10px;font-size:12px;font-weight:800;color:var(--muted);letter-spacing:.04em}
+    .bridge-head span:last-child{grid-column:3}
+
+    /* Experience */
+    .exp-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,5vw,64px);margin-top:48px}
+    .exp-block h3{font-size:14px;font-weight:700;color:var(--muted);padding-bottom:12px;border-bottom:1px solid var(--ink)}
+    .exp-row{display:grid;grid-template-columns:120px 1fr;gap:16px;padding:20px 0;border-bottom:1px solid var(--line)}
+    .exp-row time{font-size:14px;color:var(--muted);font-weight:600;line-height:1.6}
+    .exp-row strong{font-size:17px;font-weight:700}
+    .exp-row strong span{margin-left:8px;font-size:12px;font-weight:700;color:var(--accent)}
+    .exp-row p{margin-top:6px;font-size:14px;color:var(--sub)}
+    .exp-row p.note{color:var(--muted);font-size:13px}
+    .skill-row{display:grid;grid-template-columns:120px 1fr;gap:16px;padding:16px 0;border-bottom:1px solid var(--line);font-size:14px}
+    .skill-row b{font-weight:700}
+    .skill-row p{color:var(--sub)}
+
+    /* Contact */
+    .contact{padding-block:clamp(88px,12vw,150px);background:var(--ink);color:#fff}
+    .contact .kicker{color:#ff8f74}
+    .contact h2{font-size:clamp(32px,5.4vw,60px);font-weight:800;line-height:1.25;letter-spacing:-.045em}
+    .contact p{margin-top:18px;color:#b4b8bd;font-size:17px;max-width:560px}
+    .contact .hero-actions .btn{background:#fff;color:var(--ink)}
+    .contact .hero-actions .btn.ghost{background:transparent;color:#fff;box-shadow:inset 0 0 0 1px #3a3d42}
+    .footer-bottom{display:flex;justify-content:space-between;gap:16px;margin-top:80px;padding-top:24px;border-top:1px solid #2c2f34;font-size:13px;color:#868b92}
+
+    /* Dialogs */
+    dialog{padding:0;border:0;color:var(--ink);background:#fff;border-radius:24px;box-shadow:0 30px 80px rgba(0,0,0,.3)}
+    dialog::backdrop{background:rgba(15,16,18,.62);backdrop-filter:blur(3px)}
+    .dlg{width:min(1240px,calc(100vw - 32px));max-height:calc(100dvh - 32px)}
+    .dlg-inner{display:flex;flex-direction:column;max-height:calc(100dvh - 32px)}
+    .dlg-head{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:20px 24px;border-bottom:1px solid var(--line)}
+    .dlg-head small{font-size:12px;font-weight:700;color:var(--muted)}
+    .dlg-head h3{font-size:18px;font-weight:700;letter-spacing:-.02em}
+    .dlg-actions{display:flex;gap:6px}
+    .icon-btn{width:40px;height:40px;display:grid;place-items:center;border:0;border-radius:12px;background:var(--soft);font-size:18px}
+    .icon-btn:hover{background:var(--soft-2)}
+    .tabs{display:flex;gap:6px;padding:14px 24px 0;flex-wrap:wrap}
+    .tab{padding:9px 14px;border:0;border-radius:10px;background:var(--soft);font-size:14px;font-weight:700;color:var(--sub)}
+    .tab[aria-selected="true"]{background:var(--ink);color:#fff}
+    .dlg-desc{padding:12px 24px 0;font-size:14px;color:var(--sub)}
+    .compare{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:16px 24px 24px;min-height:0;flex:1}
+    .compare-pane{position:relative;min-height:0;border-radius:14px;overflow:auto;background:var(--soft);max-height:calc(100dvh - 260px)}
+    .compare-pane .shot-label{position:sticky;display:inline-block;margin:12px}
+    .compare-pane img{width:100%;margin-top:-40px}
+    .lightbox-view{overflow:auto;max-height:calc(100dvh - 120px);background:var(--soft);padding:16px}
+    .lightbox-view img{margin-inline:auto;border-radius:10px}
+
+    @media (max-width:1024px){
+      .work-index{grid-template-columns:1fr 1fr}
+      .hypo{grid-template-columns:1fr 1fr}
+      .process{grid-template-columns:1fr 1fr}
+      .process a:nth-child(3){border-left:0}
+      .process a:nth-child(n+3){border-top:1px solid var(--line)}
+      .approach{grid-template-columns:1fr}
     }
-    @media(prefers-reduced-motion:reduce){
+    @media (max-width:820px){
+      .main-nav a:not(.cta){display:none}
+      .strengths,.pdr,.steps,.media-split,.exp-grid{grid-template-columns:1fr}
+      .case-facts{grid-template-columns:1fr 1fr}
+      .case-facts div:nth-child(3){padding-left:0;border-left:0}
+      .case-facts div:nth-child(n+3){border-top:1px solid var(--line)}
+      .ba,.compare{grid-template-columns:1fr}
+      .creafit-visual{grid-template-columns:1fr}
+      .creafit-visual .phone{display:none}
+      .flow-row{grid-template-columns:1fr;gap:8px}
+      .compare-pane{max-height:46dvh}
+    }
+    @media (max-width:520px){
+      .work-index,.hypo,.process{grid-template-columns:1fr}
+      .process a+a{border-left:0;border-top:1px solid var(--line)}
+      .exp-row,.skill-row{grid-template-columns:1fr;gap:4px}
+      .ia-cols{grid-template-columns:1fr}
+      .concept-options{grid-template-columns:1fr}
+      .insight{grid-template-columns:1fr;gap:8px}
+      .bridge li{grid-template-columns:1fr;gap:4px}
+      .bridge li b{transform:rotate(90deg)}
+      .bridge-head{display:none}
+      .logo small{display:none}
+    }
+    @media (prefers-reduced-motion:reduce){
       html{scroll-behavior:auto}
-      *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}
-      .js .reveal{opacity:1;transform:none}
-    }
-
-    /* Selected Work only: previous content styles, alignment changed to left information and right mockup. */
-    .work.section{padding-block:clamp(80px,9vw,140px)}
-    .work .section-head{margin-bottom:clamp(42px,5vw,72px)}
-    .work .projects{gap:clamp(86px,9vw,130px)}
-    .work .work-layout{
-      display:grid;grid-template-columns:minmax(0,42fr) minmax(0,58fr);
-      gap:clamp(36px,5vw,80px);align-items:center;
-      padding-top:clamp(32px,4vw,62px)
-    }
-    .work .work-info{min-width:0}
-    .work .work-head{margin-bottom:clamp(26px,2.6vw,38px)}
-    .work .work-intro{margin-bottom:clamp(24px,2.8vw,38px)}
-    .work .work-head,.work .work-intro{min-width:0}
-    .work .work-name h3{
-      margin:0 0 clamp(17px,2.1vw,29px);font-size:clamp(40px,4.2vw,66px);
-      line-height:1.09;letter-spacing:-.083em;font-weight:700
-    }
-    .work .work-period{color:var(--accent)}
-    .work .work-company{
-      display:flex;align-items:baseline;flex-wrap:wrap;gap:6px 15px;
-      margin:0;font-size:clamp(17px,1.58vw,22px);line-height:1.5;
-      font-weight:700;letter-spacing:-.035em
-    }
-    .work .work-company-note{font-size:11px;letter-spacing:.015em;color:var(--muted);font-weight:700}
-    .work .work-label{
-      display:block;font-size:10px;font-weight:800;letter-spacing:.1em;
-      color:var(--muted);margin-bottom:13px
-    }
-    .work .work-desc{
-      margin:0;font-size:clamp(14px,1.15vw,16px);line-height:1.8;
-      letter-spacing:-.023em;color:#505951
-    }
-    .work .work-tagline{
-      margin:17px 0 0;padding:0;border:0;font-size:13px;font-weight:600;
-      line-height:1.7;letter-spacing:-.02em;color:var(--muted)
-    }
-    .work .work-details{
-      display:flex;flex-direction:column;gap:clamp(18px,2.1vw,30px);
-      min-width:0;padding:0
-    }
-    .work .work-facts{margin:0;display:flex;flex-direction:column;gap:0}
-    .work .work-facts>div{
-      display:grid;grid-template-columns:88px minmax(0,1fr);
-      align-items:start;gap:13px;min-width:0;padding:0 0 clamp(16px,1.6vw,23px)
-    }
-    .work .work-facts dt{
-      margin:1px 0 0;font-size:12px;font-weight:800;
-      letter-spacing:.06em;line-height:1.7;color:var(--muted)
-    }
-    .work .work-facts dd{
-      margin:0;font-size:13px;line-height:1.72;
-      letter-spacing:-.025em;color:var(--ink)
-    }
-    .work .work-links{min-width:0;border-top:1px solid var(--line)}
-    .work .work-item-link{
-      display:flex;justify-content:space-between;align-items:center;
-      gap:12px;padding:12px 2px;border-bottom:1px solid var(--line);
-      transition:color .25s,padding-left .25s
-    }
-    .work .work-item-link>span{
-      display:grid;grid-template-columns:90px minmax(0,1fr);
-      align-items:baseline;gap:10px;min-width:0
-    }
-    .work .work-item-link small{
-      display:block;margin:0;font-size:12px;line-height:1.5;
-      font-weight:700;letter-spacing:.045em;color:var(--muted)
-    }
-    .work .work-item-link strong{
-      display:block;min-width:0;font-size:14px;
-      font-weight:700;line-height:1.55;letter-spacing:-.02em
-    }
-    .work .work-item-link b{
-      font-size:20px;font-weight:400;flex:none;transition:transform .25s
-    }
-    .work a.work-item-link:hover{color:var(--accent);padding-left:9px}
-    .work a.work-item-link:hover b{transform:translate(3px,-3px)}
-    .work .work-item-link.emphasis strong{color:var(--accent)}
-    .work .work-item-link.disabled{opacity:.4;cursor:default}
-    .work .work-categories{padding-top:1px}
-    .work .work-categories .work-label{margin-bottom:15px}
-    .work .work-tags{display:flex;align-items:center;flex-wrap:wrap;gap:7px}
-    .work .work-tags span{
-      border:1px solid #c5c7c0;padding:9px 13px;
-      border-radius:99px;font-size:11px;color:#535b55
-    }
-    .work .work-image{min-width:0;width:100%;overflow:hidden}
-    .work .work-image>.visual{width:100%}
-    .work .work-image .visual-creafit{
-      min-height:clamp(350px,35vw,560px);
-      padding:clamp(23px,3vw,46px)
-    }
-    .work .work-image .visual-donggam{
-      min-height:clamp(350px,35vw,560px);
-      padding:clamp(23px,3vw,46px)
-    }
-    .work .work-image .visual-bnj{
-      min-height:clamp(360px,35vw,560px);
-      padding:clamp(25px,3vw,47px)
-    }
-    .work .work-image .browser{max-width:820px}
-    .work .work-image .phone{right:5%;width:23%;max-width:190px}
-    .work .work-image .concept-window{max-width:810px}
-    @media(max-width:1050px){
-      .work .work-layout{gap:30px}
-      .work .work-name h3{font-size:clamp(35px,4.2vw,50px)}
-      .work .work-facts>div{grid-template-columns:88px minmax(0,1fr);gap:10px}
-      .work .work-item-link>span{grid-template-columns:90px minmax(0,1fr);gap:8px}
-      .work .work-image .visual-creafit,.work .work-image .visual-donggam{min-height:clamp(350px,38vw,480px)}
-      .work .work-image .visual-bnj{min-height:clamp(360px,38vw,480px)}
-    }
-    @media(max-width:760px){
-      .work.section{padding-block:78px}
-      .work .section-head{margin-bottom:40px}
-      .work .projects{gap:82px}
-      .work .work-layout{
-        grid-template-columns:1fr;gap:26px;
-        padding-top:33px;align-items:start
-      }
-      .work .work-head{margin-bottom:24px}
-      .work .work-intro{margin-bottom:28px}
-      .work .work-name h3{font-size:clamp(40px,9.3vw,64px);line-height:1.12;margin-bottom:16px}
-      .work .work-company{font-size:17px;gap:5px 12px}
-      .work .work-company-note{font-size:10px}
-      .work .work-label{margin-bottom:11px}
-      .work .work-desc{font-size:14px;line-height:1.78}
-      .work .work-tagline{margin-top:14px;font-size:12px}
-      .work .work-details{gap:15px}
-      .work .work-facts{display:flex;flex-direction:column}
-      .work .work-facts>div{grid-template-columns:88px minmax(0,1fr);gap:12px;padding:0 0 14px}
-      .work .work-facts>div:last-child:nth-child(3){grid-column:auto}
-      .work .work-item-link>span{grid-template-columns:90px minmax(0,1fr)}
-      .work .work-image .visual-creafit,.work .work-image .visual-donggam{
-        min-height:clamp(330px,71vw,500px);padding:clamp(20px,4.8vw,38px)
-      }
-      .work .work-image .visual-bnj{min-height:clamp(350px,76vw,530px)}
-    }
-    @media(max-width:450px){
-      .work .project-overline span{font-size:9px}
-      .work .work-name h3{font-size:clamp(35px,9vw,43px)}
-      .work .work-facts>div{grid-template-columns:84px minmax(0,1fr);gap:10px}
-      .work .work-item-link>span{grid-template-columns:90px minmax(0,1fr);gap:8px}
-      .work .work-image .visual-creafit,.work .work-image .visual-donggam{min-height:315px}
-      .work .work-image .visual-bnj{min-height:355px}
-    }
-        .work .project-overline span:last-child{color:var(--ink);font-weight:700}
-
-    .project--bnj .project-grid{grid-template-columns:minmax(260px,.8fr) minmax(0,1.2fr)}
-    .visual-bnj{min-height:clamp(400px,44vw,630px);background:#263137;color:#e8e8dd;isolation:isolate;padding:clamp(26px,4vw,60px);display:flex;flex-direction:column;justify-content:space-between}
-    .visual-bnj::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent 49.8%,#fff1 50%,transparent 50.2%),linear-gradient(transparent 49.8%,#fff1 50%,transparent 50.2%);background-size:90px 90px;opacity:.35;z-index:-1}
-    .bnj-top{display:flex;justify-content:space-between;gap:12px;font-size:10px;letter-spacing:.12em;font-weight:700;position:relative;z-index:1}
-    .bnj-main{font-size:clamp(52px,7.8vw,116px);font-weight:800;line-height:.82;letter-spacing:-.09em;position:relative;z-index:2;margin-block:auto 25px}
-    .bnj-main i{font-style:normal;color:#e8a374}
-    .bnj-illustration{position:absolute;right:-8%;bottom:9%;width:88%;max-width:620px;opacity:.68;filter:drop-shadow(0 13px 20px #141e2366);transition:transform .8s var(--ease)}
-    .visual-bnj:hover .bnj-illustration{transform:translate(-2%,-3%)}
-    .bnj-bottom{font-size:10px;letter-spacing:.09em;color:#c6d0d0;position:relative;z-index:3}
-    /* Restore the visual treatment; comparison controls remain scoped to PROJECT 03. */
-    .work .work-image .visual-bnj{min-height:clamp(360px,35vw,560px);background:#263137;color:#e8e8dd;padding:clamp(25px,3vw,47px);display:flex;flex-direction:column;justify-content:space-between}
-    .work .work-image .bnj-main{font-size:clamp(65px,7vw,108px)}
-    .work .work-image .bnj-illustration{max-width:590px;width:88%;right:-4%}
-    .work .bnj-work-links .work-item-link>span{grid-template-columns:90px minmax(0,1fr)}
-    .work .bnj-work-links .work-item-link small{white-space:nowrap;letter-spacing:.035em}
-    .bnj-compare-link{width:100%;border:0;border-bottom:1px solid var(--line);background:transparent;color:inherit;text-align:left;cursor:pointer}
-    .work button.bnj-compare-link:hover{color:var(--accent);padding-left:9px}
-    .work button.bnj-compare-link:hover b{transform:translate(3px,-3px)}
-    @media(max-width:760px){.work .work-image .bnj-main{font-size:clamp(60px,11vw,94px)}}
-    @media(max-width:450px){.work .work-image .bnj-main{font-size:58px}}
-    body.bnj-compare-open{overflow:hidden}
-    .bnj-compare-dialog{position:fixed;inset:0;margin:auto;width:96vw;height:96dvh;max-width:none;max-height:none;padding:0;border:1px solid #ccd2ca;background:var(--paper);color:var(--ink);box-shadow:0 24px 90px #0d1710a1;overflow:hidden}
-    .bnj-compare-dialog[open]{display:flex;flex-direction:column}
-    .bnj-compare-dialog::backdrop{background:#0a1511ca;backdrop-filter:blur(5px)}
-    .bnj-compare-head{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px 22px;border-bottom:1px solid var(--line);flex:none}
-    .bnj-compare-eyebrow{display:block;color:var(--accent);font-size:10px;letter-spacing:.1em;font-weight:800;margin-bottom:6px}
-    .bnj-compare-title{margin:0;font-size:clamp(19px,2vw,27px);letter-spacing:-.05em;line-height:1.3}
-    .bnj-compare-close{width:39px;height:39px;display:grid;place-items:center;flex:none;background:transparent;border:1px solid #b6c0b6;color:var(--ink);cursor:pointer;font-size:23px}
-    .bnj-compare-close:hover,.bnj-compare-close:focus-visible{background:var(--ink);color:#fff}
-    .bnj-compare-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));flex:none;border-bottom:1px solid var(--line);padding:0 22px;gap:18px}
-    .bnj-compare-tab{background:transparent;border:0;border-bottom:2px solid transparent;margin-bottom:-1px;padding:11px 3px 10px;text-align:left;color:var(--muted);cursor:pointer;font-size:12px;font-weight:700;letter-spacing:-.025em}
-    .bnj-compare-tab span{font-size:9px;font-weight:700;letter-spacing:.08em;margin-right:7px}
-    .bnj-compare-tab[aria-selected="true"]{border-color:var(--accent);color:var(--ink)}
-    .bnj-compare-tab:hover,.bnj-compare-tab:focus-visible{color:var(--accent)}
-    .bnj-compare-desc{margin:0;padding:10px 22px;font-size:13px;color:#515d52;line-height:1.65;flex:none;border-bottom:1px solid var(--line)}
-    .bnj-compare-grid{min-height:0;flex:1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:10px 14px 12px}
-    .bnj-compare-panel{position:relative;min-width:0;min-height:0;display:flex;flex-direction:column;border:1px solid #d8ddd5;background:#fff}
-    .bnj-compare-panel::before{content:"BEFORE";position:absolute;z-index:3;top:12px;left:12px;padding:9px 13px;background:#28312d;color:#fff;font-size:12px;font-weight:800;letter-spacing:.12em;box-shadow:0 3px 12px #10181029;pointer-events:none}
-    .bnj-compare-panel--after::before{content:"AFTER";background:var(--accent)}
-    .bnj-compare-panel-head{position:absolute;z-index:3;top:12px;right:12px;display:flex;align-items:center;justify-content:flex-end;pointer-events:none}
-    .bnj-compare-panel-head strong{display:none}
-    .bnj-compare-zoom{pointer-events:auto;background:#fffefaeb;border:1px solid #cbd2cb;padding:9px 12px;color:#26352a;cursor:pointer;font-size:12px;font-weight:800;box-shadow:0 3px 12px #1018101a}
-    .bnj-compare-zoom:hover,.bnj-compare-zoom:focus-visible{background:var(--ink);color:#fff}
-    .bnj-compare-screen{min-height:0;flex:1;overflow:auto;overscroll-behavior:contain;background:#e6e9e4}
-    .bnj-compare-screen img{display:block;width:100%;height:auto;max-width:none;background:#fff}
-    .bnj-compare-screen.is-zoomed img{width:180%}
-    .bnj-compare-guide{margin:0;padding:10px 18px;flex:none;border-top:1px solid var(--line);font-size:12px;font-weight:600;color:#36443a;text-align:center}
-    @media(max-width:760px){
-      .bnj-preview-foot{padding-top:19px;font-size:9px}
-      .bnj-compare-dialog{width:calc(100vw - 12px);height:calc(100dvh - 12px)}
-      .bnj-compare-head{padding:12px 16px}
-      .bnj-compare-tabs{padding:0 13px;gap:8px}
-      .bnj-compare-tab{font-size:11px;padding:12px 2px 10px}
-      .bnj-compare-desc{font-size:12px;padding:12px 16px}
-      .bnj-compare-grid{grid-template-columns:minmax(0,1fr);align-content:start;gap:12px;overflow-y:auto;padding:12px;flex:auto}
-      .bnj-compare-panel{flex:none}
-      .bnj-compare-screen{flex:none;height:clamp(245px,42dvh,430px)}
-      .bnj-compare-screen.is-zoomed img{width:200%}
-      .bnj-compare-guide{font-size:11px;padding:9px 12px}
-    }
-    @media(max-width:390px){
-      .bnj-compare-tab{font-size:10px}
-      .bnj-compare-tab span{font-size:8px;margin-right:4px}
-      .bnj-compare-panel::before{top:8px;left:8px;padding:8px 10px;font-size:10px}
-      .bnj-compare-panel-head{top:8px;right:8px}
+      .js .reveal{opacity:1;transform:none;transition:none}
     }
   </style>
 </head>
@@ -669,580 +310,394 @@
   <a class="skip" href="#work">프로젝트로 바로가기</a>
   <header class="site-header" id="site-header">
     <div class="wrap header-inner">
-      <a class="logo" href="#top" aria-label="포트폴리오 홈">
-        <span class="logo-mark" aria-hidden="true">↗</span>
-        <span>YEONHEE JIN<small>2026 / DESIGN & WEB</small></span>
-      </a>
+      <a class="logo" href="#top" aria-label="포트폴리오 처음으로">YEONHEE JIN <small>Product Designer</small></a>
       <nav class="main-nav" aria-label="주요 메뉴">
-        <a href="#work">Work</a><a href="#about">About</a><a href="#experience">Experience</a><a href="#contact">Contact ↗</a>
+        <a href="#work">프로젝트</a><a href="#approach">일하는 방식</a><a href="#experience">경력</a><a class="cta" href="#contact">연락하기</a>
       </nav>
     </div>
   </header>
 
-  <main>
-    <section class="hero" id="top" aria-labelledby="hero-title">
-      <div class="hero-pin">
-        <div class="hero-artboard">
-          <div class="hero-identity">YEONHEE JIN</div>
-          <figure class="hero-graphic" aria-label="흐름과 연결을 추상적으로 표현한 코랄 컬러의 입체 리본 그래픽">
-            <svg viewBox="0 0 900 800" role="img" aria-hidden="true">
-              <defs>
-                <linearGradient id="hero-ribbon-back" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#f9a289"/><stop offset=".4" stop-color="#ed7359"/><stop offset="1" stop-color="#b84338"/></linearGradient>
-                <radialGradient id="hero-core" cx=".52" cy=".44" r=".66"><stop offset="0" stop-color="#283a32"/><stop offset=".7" stop-color="#192620"/><stop offset="1" stop-color="#121b17"/></radialGradient>
-                <filter id="hero-shadow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="16"/></filter>
-                <clipPath id="hero-screen-clip"><path d="M266 237 C359 191 630 191 698 260 C752 320 752 496 672 559 C579 626 371 608 272 541 C210 496 194 311 266 237 Z"/></clipPath>
-              </defs>
-              <path d="M650 104 C453 -13 207 109 149 332 C77 594 304 762 510 723 C713 685 822 497 735 281" fill="none" stroke="#050b08" stroke-width="146" stroke-linecap="round" opacity=".38" filter="url(#hero-shadow)" transform="translate(12 20)"/>
-              <path d="M650 104 C453 -13 207 109 149 332 C77 594 304 762 510 723 C713 685 822 497 735 281" fill="none" stroke="url(#hero-ribbon-back)" stroke-width="113" stroke-linecap="round"/>
-              <path d="M650 104 C453 -13 207 109 149 332 C77 594 304 762 510 723 C713 685 822 497 735 281" fill="none" stroke="#ffa38b" stroke-opacity=".55" stroke-width="3" transform="translate(-37 -31)"/>
-              <g clip-path="url(#hero-screen-clip)">
-                <rect x="195" y="180" width="580" height="480" fill="url(#hero-core)"/>
-                <g class="hero-flow-lines" fill="none" stroke="#b6c2b2" stroke-width="1.5" opacity=".34">
-                  <path d="M180 335 C318 233 505 265 734 356"/>
-                  <path d="M174 365 C320 263 517 295 741 386"/>
-                  <path d="M169 395 C322 293 526 325 744 415"/>
-                  <path d="M165 425 C324 323 537 355 750 444"/>
-                  <path d="M160 455 C331 353 545 385 751 475"/>
-                  <path d="M156 485 C336 383 558 415 755 503"/>
-                  <path d="M151 515 C345 413 570 446 758 533"/>
-                </g>
-                <circle cx="469" cy="409" r="132" fill="none" stroke="#b9c9b6" stroke-opacity=".16" stroke-width="1"/>
-                <circle cx="469" cy="409" r="78" fill="none" stroke="#b9c9b6" stroke-opacity=".23" stroke-width="1"/>
-                <circle cx="469" cy="409" r="6" fill="#f47758" opacity=".75"/>
-              </g>
-              <path d="M266 237 C359 191 630 191 698 260 C752 320 752 496 672 559 C579 626 371 608 272 541 C210 496 194 311 266 237 Z" fill="none" stroke="#f8d0b9" stroke-opacity=".65" stroke-width="3"/>
-            </svg>
-          </figure>
-          <div class="hero-graphic hero-graphic-front" aria-hidden="true">
-            <svg viewBox="0 0 900 800">
-              <defs><linearGradient id="hero-ribbon-front" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#9c3934"/><stop offset=".45" stop-color="#e86f56"/><stop offset="1" stop-color="#ffae8e"/></linearGradient></defs>
-              <path d="M128 459 C179 698 446 797 644 657 C735 590 779 469 723 337" fill="none" stroke="#050b08" stroke-width="104" stroke-linecap="round" opacity=".18" transform="translate(15 14)"/>
-              <path d="M128 459 C179 698 446 797 644 657 C735 590 779 469 723 337" fill="none" stroke="url(#hero-ribbon-front)" stroke-width="91" stroke-linecap="round"/>
-              <path d="M128 459 C179 698 446 797 644 657 C735 590 779 469 723 337" fill="none" stroke="#ffb99f" stroke-opacity=".5" stroke-width="2" transform="translate(-26 -25)"/>
-            </svg>
-          </div>
-          <h1 class="hero-copy" id="hero-title">
-            <span class="hero-copy-first"><span class="hero-mask"><span class="hero-words">설계한 경험을,</span></span></span>
-            <span class="hero-copy-second"><span class="hero-mask"><span class="hero-words">작동하는 <em>화면으로.</em></span></span></span>
-          </h1>
-          <p class="hero-caption"><strong>직접 구현하고 운영한 경험이, 더 나은 설계의 기준이 됩니다.</strong><br>사용자의 흐름과 실제 구현 가능성을 함께 고려합니다.</p>
-          <a class="hero-cta" href="#work">프로젝트 살펴보기 <span aria-hidden="true">↗</span></a>
-        </div>
-        <div class="hero-curtain" aria-hidden="true"></div>
-      </div>
-    </section>
-
-    <section class="section work" id="work" aria-labelledby="work-title">
+  <main id="top">
+    <!-- HERO -->
+    <section class="hero" aria-labelledby="hero-title">
       <div class="wrap">
-        <div class="section-head reveal">
-          <div><h2 class="section-title" id="work-title">Selected<br>Work<span style="color:var(--accent)">.</span></h2></div>
+        <div class="hero-role reveal">
+          <span class="chip accent">Product Designer</span>
+          <span class="chip">웹퍼블리셔 출신 · 기획부터 구현·운영까지</span>
+        </div>
+        <h1 class="hero-title reveal" id="hero-title">문제를 정의하고,<br>직접 만들어 <em>검증합니다.</em></h1>
+        <p class="hero-desc reveal">홈페이지의 기획·디자인·구현·운영을 혼자 맡으며, 고객이 실제로 어디서 막히는지 가장 가까이에서 봐 왔습니다. <strong>관찰을 가설로 바꾸고, 구조를 다시 짜고, 작동하는 화면으로 확인하는 것</strong>이 제가 일하는 방식입니다.</p>
+        <div class="hero-actions reveal">
+          <a class="btn primary" href="#case-donggam">대표 케이스 보기 <span class="arr">↓</span></a>
+          <a class="btn ghost" href="../case-study/index.html">동감 UX 케이스 스터디 <span class="arr">↗</span></a>
         </div>
 
-        <div class="projects">
-          <article class="project work-project" aria-labelledby="project1-title">
-            <div class="project-overline"><span>PROJECT 01</span></div>
-            <div class="work-layout">
-              <div class="work-info">
-                <div class="work-head"><div class="work-name reveal"><h3 id="project1-title">기업 홈페이지<br>전면 리뉴얼<span class="work-period">.</span></h3><p class="work-company">크레아핏마케팅</p></div></div>
-                <div class="work-intro reveal delay-1">
-                <span class="work-label">OVERVIEW / 프로젝트 소개</span>
-                <p class="work-desc">노후화된 홈페이지의 디자인과 콘텐츠를 전면 재정비했습니다. 주요 고객이 서비스를 쉽게 이해하고 탐색할 수 있도록 정보 전달 방식을 개선하고, 웹에이전시의 제작 역량을 보여주기 위해 다양한 스크롤 인터랙션과 화면 전환을 구현했습니다.</p>
-              </div>
-                <div class="work-details">
-                <dl class="work-facts">
-                <div><dt>담당 업무</dt><dd>정보구조·콘텐츠 기획 · UI 디자인 · 반응형 퍼블리싱 · 인터랙션 구현</dd></div>
-                <div><dt>사용 기술</dt><dd>HTML · CSS · JavaScript · jQuery · Swiper · GSAP · AOS</dd></div>
-                <div><dt>기여도</dt><dd>100%</dd></div>
-              </dl>
-                <nav class="work-links" aria-label="프로젝트 1 링크"><a class="work-item-link" href="https://creafitmarketing.co.kr/" target="_blank" rel="noopener noreferrer"><span><small>BEFORE</small><strong>리뉴얼 전 보기</strong></span><b aria-hidden="true">↗</b></a>
-<a class="work-item-link emphasis" href="http://www.creafitmarketing.com/" target="_blank" rel="noopener noreferrer"><span><small>AFTER</small><strong>리뉴얼 후 보기</strong></span><b aria-hidden="true">↗</b></a></nav>
-              </div>
-              </div>
-              <div class="work-image"><div class="visual visual-creafit reveal delay-1">
-                <div class="browser" aria-label="크레아핏마케팅 리뉴얼 홈페이지 PC 화면">
-                  <div class="browser-bar" aria-hidden="true"><i></i><i></i><i></i><small>creafitmarketing.com</small></div>
-                  <img src="../selected01_pc.png" alt="크레아핏마케팅 홈페이지 리뉴얼 PC 화면" loading="lazy" decoding="async">
-                </div>
-                <div class="phone" aria-hidden="true"><img src="../selected01_mobile.png" alt="" loading="lazy" decoding="async"></div>
-                <span class="visual-caption">ACTUAL WEBSITE / PC & MOBILE</span>
-              </div></div>
-            </div>
-          </article>
-
-          <article class="project work-project" aria-labelledby="project2-title">
-            <div class="project-overline"><span>PROJECT 02</span></div>
-            <div class="work-layout">
-              <div class="work-info">
-                <div class="work-head"><div class="work-name reveal"><h3 id="project2-title">행정 서비스<br>UX 리디자인<span class="work-period">.</span></h3><p class="work-company">동감 행정사사무소<span class="work-company-note">/ 개인 프로젝트</span></p></div></div>
-                <div class="work-intro reveal delay-1">
-                <span class="work-label">OVERVIEW / 프로젝트 소개</span>
-                <p class="work-desc">실제 운영 중인 행정사사무소 홈페이지를 분석하고, 사용자가 자신의 상황에 맞는 서비스를 쉽게 탐색할 수 있도록 정보구조와 사용자 흐름을 재설계했습니다. 분산된 업무사례를 통합하고, 단계별 질문을 통해 상담에 필요한 정보를 정리할 수 있는 맞춤 상담 프로토타입을 구현했습니다.</p>
-              </div>
-                <div class="work-details">
-                <dl class="work-facts">
-                <div><dt>담당 업무</dt><dd>기존 사이트 분석 · 정보구조 설계 · 사용자 흐름 설계 · <span class="donggam-duty-nowrap">UX/UI 디자인 · 프로토타입 구현</span></dd></div>
-                <div><dt>사용 기술</dt><dd>HTML · CSS · JavaScript</dd></div>
-                <div><dt>기여도</dt><dd>100%</dd></div>
-              </dl>
-                <nav class="work-links" aria-label="프로젝트 2 링크"><a class="work-item-link" href="http://www.동감.kr/" target="_blank" rel="noopener noreferrer"><span><small>BEFORE</small><strong>기존 홈페이지 보기</strong></span><b aria-hidden="true">↗</b></a>
-<span class="work-item-link disabled" aria-label="배포 전 비활성화"><span><small>REDESIGN</small><strong>리디자인 후 보기</strong></span><b aria-hidden="true">—</b></span>
-<a class="work-item-link emphasis" href="../case-study/index.html"><span><small>CASE STUDY</small><strong>UX 설계 과정 자세히 보기</strong></span><b aria-hidden="true">↗</b></a></nav>
-              </div>
-              </div>
-              <div class="work-image"><div class="visual visual-donggam reveal delay-1">
-                <div class="concept-window" aria-label="동감 행정사사무소 리디자인 콘셉트의 축약 시각화">
-                  <div class="concept-nav"><strong class="concept-logo">동감<span style="font-size:.52em;font-weight:500"> 행정사사무소</span></strong><span>서비스 안내 &nbsp; · &nbsp; 해결사례 &nbsp; · &nbsp; 상담</span></div>
-                  <div class="concept-hero">
-                    <small>UNDERSTAND YOUR NEEDS</small>
-                    <h4>어떤 도움이<br>필요하신가요?</h4>
-                    <p>찾고 계신 업무를 선택하시면<br>필요한 정보를 안내해 드립니다.</p>
-                    <div class="concept-options">
-                      <div class="concept-option"><span>민간자격 등록</span><small>↗</small></div>
-                      <div class="concept-option"><span>법인·단체 설립</span><small>↗</small></div>
-                      <div class="concept-option"><span>행정심판</span><small>↗</small></div>
-                    </div>
-                  </div>
-                  <div class="concept-bottom"><span>STRUCTURE / CLARITY / GUIDANCE</span><span>01 — 03</span></div>
-                </div>
-                <span class="concept-note">SIMPLIFIED CONCEPT PREVIEW ↗</span>
-              </div></div>
-            </div>
-          </article>
-
-          <article class="project work-project" aria-labelledby="project3-title">
-            <div class="project-overline"><span>PROJECT 03</span></div>
-            <div class="work-layout">
-              <div class="work-info">
-                <div class="work-head"><div class="work-name reveal"><h3 id="project3-title">제조업 기업<br>홈페이지 리뉴얼<span class="work-period">.</span></h3><p class="work-company">비앤제이플러스</p></div></div>
-                <div class="work-intro reveal delay-1">
-                <span class="work-label">OVERVIEW / 프로젝트 소개</span>
-                <p class="work-desc">노후화된 제조업 홈페이지의 좁은 콘텐츠 영역과 불명확한 제품 분류 구조를 개선했습니다. 다양한 제품과 시공사례를 효과적으로 보여주기 위해 와이드 레이아웃을 적용하고, 콘텐츠 구성과 메뉴 구조를 재정비하여 정보 탐색의 편의성을 높였습니다.</p></div>
-                <div class="work-details">
-                <dl class="work-facts">
-                <div><dt>담당 업무</dt><dd>기존 사이트 분석 · 정보구조 설계 · 콘텐츠 구성 · UI 디자인 · 반응형 퍼블리싱</dd></div>
-                <div><dt>사용 기술</dt><dd>HTML · CSS · JavaScript · jQuery · Swiper · fullPage.js</dd></div>
-                <div><dt>기여도</dt><dd>100%</dd></div>
-              </dl>
-                <nav class="work-links bnj-work-links" aria-label="프로젝트 3 링크">
-                  <button type="button" class="work-item-link bnj-compare-link" data-bnj-open aria-haspopup="dialog"><span><small>BEFORE / AFTER</small><strong>리뉴얼 전후 비교</strong></span><b aria-hidden="true">↗</b></button>
-                  <a class="work-item-link emphasis" href="http://www.음수대.한국/" target="_blank" rel="noopener noreferrer"><span><small>LIVE WEBSITE</small><strong>실제 홈페이지 보기</strong></span><b aria-hidden="true">↗</b></a>
-                </nav>
-              </div>
-              </div>
-              <div class="work-image"><div class="visual visual-bnj reveal delay-1">
-                <div class="bnj-top"><span>BnJ PLUS</span></div>
-                <div class="bnj-main">BUILD<br>BETTER<br>SPACE<i>.</i></div>
-                <svg class="bnj-illustration" viewBox="0 0 650 520" aria-hidden="true" focusable="false">
-                  <defs><linearGradient id="steel" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e5ece9"/><stop offset=".4" stop-color="#9aaeb1"/><stop offset="1" stop-color="#354750"/></linearGradient></defs>
-                  <path d="M55 412 555 412 M93 400 596 400" fill="none" stroke="#c8d5d6" opacity=".3" stroke-width="2"/>
-                  <path d="M126 171 426 96 583 170 276 263Z" fill="#7c9ba7" fill-opacity=".27" stroke="#c7d9db" stroke-width="7"/>
-                  <path d="M128 174 272 260 280 404 256 404 254 258 111 174Z" fill="url(#steel)" stroke="#5b7176" stroke-width="2"/>
-                  <path d="M429 101 578 175 581 405 553 405 552 179 419 110Z" fill="url(#steel)" stroke="#53676f" stroke-width="2"/>
-                  <path d="M188 203 481 119M231 231 526 142" fill="none" stroke="#dbe8e8" stroke-width="3" opacity=".75"/>
-                  <path d="M299 271 299 402M390 245 390 402M475 222 475 402" stroke="#b4c7ca" stroke-width="5" opacity=".75"/>
-                  <path d="M311 401v-73c0-24 41-24 41 0v73m16 0v-73c0-24 41-24 41 0v73m16 0v-73c0-24 41-24 41 0v73" fill="none" stroke="#d1dddd" stroke-width="7" opacity=".8"/>
-                </svg>
-              </div></div>
-            </div>
-          </article>
-        </div>
-
-        <dialog id="bnj-compare-dialog" class="bnj-compare-dialog" aria-labelledby="bnj-compare-title" aria-describedby="bnj-compare-desc">
-          <header class="bnj-compare-head">
-            <div><span class="bnj-compare-eyebrow">PROJECT 03 / BEFORE &amp; AFTER</span><h3 class="bnj-compare-title" id="bnj-compare-title">비앤제이플러스 리뉴얼 비교</h3></div>
-            <button type="button" class="bnj-compare-close" id="bnj-compare-close" aria-label="비교 화면 닫기">×</button>
-          </header>
-          <div class="bnj-compare-tabs" role="tablist" aria-label="비교할 페이지 선택">
-            <button type="button" class="bnj-compare-tab" role="tab" aria-selected="true" tabindex="0" data-bnj-tab="0"><span>01</span>메인페이지</button>
-            <button type="button" class="bnj-compare-tab" role="tab" aria-selected="false" tabindex="-1" data-bnj-tab="1"><span>02</span>회사소개</button>
-            <button type="button" class="bnj-compare-tab" role="tab" aria-selected="false" tabindex="-1" data-bnj-tab="2"><span>03</span>제품소개</button>
-          </div>
-          <p class="bnj-compare-desc" id="bnj-compare-desc" aria-live="polite">콘텐츠 표현 영역 확대 · 제품 및 시공사례 중심의 와이드 레이아웃</p>
-          <div class="bnj-compare-grid" id="bnj-compare-grid">
-            <section class="bnj-compare-panel" aria-label="리뉴얼 전 화면">
-              <div class="bnj-compare-panel-head"><strong>BEFORE / 기존 화면</strong><button type="button" class="bnj-compare-zoom" data-bnj-zoom="before" aria-pressed="false">확대 +</button></div>
-              <div class="bnj-compare-screen" id="bnj-before-screen"><img id="bnj-before-image" src="../pr3_before_exp1.png" alt="비앤제이플러스 리뉴얼 전 메인페이지" decoding="async"></div>
-            </section>
-            <section class="bnj-compare-panel bnj-compare-panel--after" aria-label="리뉴얼 후 화면">
-              <div class="bnj-compare-panel-head"><strong>AFTER / 리뉴얼 화면</strong><button type="button" class="bnj-compare-zoom" data-bnj-zoom="after" aria-pressed="false">확대 +</button></div>
-              <div class="bnj-compare-screen" id="bnj-after-screen"><img id="bnj-after-image" src="../pr3_after_exp1.png" alt="비앤제이플러스 리뉴얼 후 메인페이지" decoding="async"></div>
-            </section>
-          </div>
-          <p class="bnj-compare-guide">이미지를 스크롤하여 전체 화면을 확인하세요.</p>
-        </dialog>
-      </div>
-    </section>
-
-    <section class="section about" id="about" aria-labelledby="about-title">
-      <div class="wrap">
-        <div class="section-head about-heading reveal">
-          <div><h2 class="section-title about-title" id="about-title">Approach<span>.</span></h2></div>
-          <div class="about-statement">
-            <p class="about-statement-lead">필요한 것을 먼저 판단하고,<br>더 나은 방법을 찾아 만듭니다.</p>
-          </div>
-        </div>
-        <ol class="about-principles" aria-label="일할 때 중요하게 생각하는 세 가지 기준">
-          <li class="about-principle reveal">
-            <span class="about-principle-index" aria-hidden="true">01</span>
-            <h3 class="about-principle-word">QUESTION<span>.</span></h3>
-            <p class="about-principle-copy">요청의 <em>이유를 살피고,</em><br>무엇이 필요한지 먼저 판단합니다.</p>
-          </li>
-          <li class="about-principle reveal delay-1">
-            <span class="about-principle-index" aria-hidden="true">02</span>
-            <h3 class="about-principle-word">STRUCTURE<span>.</span></h3>
-            <p class="about-principle-copy">흩어진 정보와 요구사항을 <em>정리해,</em><br>이해하기 쉬운 흐름을 만듭니다.</p>
-          </li>
-          <li class="about-principle reveal delay-1">
-            <span class="about-principle-index" aria-hidden="true">03</span>
-            <h3 class="about-principle-word">EXECUTION<span>.</span></h3>
-            <p class="about-principle-copy">생각을 실제 화면으로 <em>구현하고,</em><br>사용 과정에서 계속 다듬습니다.</p>
-          </li>
+        <ol class="strengths" aria-label="세 가지 강점">
+          <li class="reveal"><a class="strength" href="#case-donggam">
+            <span class="strength-no">01 · 문제 정의</span>
+            <h3>데이터가 없어도<br>관찰을 가설로 만듭니다</h3>
+            <p>정량 데이터가 없는 상황에서 화면·문의·검색 신호를 모아 사실과 추정을 구분하고, 검증할 질문부터 세웠습니다.</p>
+            <span class="strength-proof">동감 UX 리디자인 <span>관찰 8 → 가설 4</span></span>
+          </a></li>
+          <li class="reveal"><a class="strength" href="#case-form">
+            <span class="strength-no">02 · 구조 설계</span>
+            <h3>흩어진 요구를<br>하나의 흐름으로 정리합니다</h3>
+            <p>이메일·워드파일·카톡으로 흩어져 있던 자료 요청을 사용자가 순서대로 따라올 수 있는 온라인 폼으로 바꿨습니다.</p>
+            <span class="strength-proof">블로그 스킨 요청서 <span>실무 프로세스 개선</span></span>
+          </a></li>
+          <li class="reveal"><a class="strength" href="#case-bnj">
+            <span class="strength-no">03 · 구현과 검증</span>
+            <h3>설계를 실제로<br>작동하는 화면으로 만듭니다</h3>
+            <p>프로토타입을 코드로 직접 만들고, 리뉴얼한 서비스를 운영하면서 구현 가능성과 사용 맥락을 함께 고려합니다.</p>
+            <span class="strength-proof">실서비스 리뉴얼 2건 <span>기획·디자인·구현 100%</span></span>
+          </a></li>
         </ol>
-        <button type="button" class="about-case-toggle reveal" id="about-case-toggle" aria-controls="about-case-panel" aria-expanded="false">
-          <span class="about-case-toggle-copy"><span class="about-case-toggle-kicker">실무 개선 사례</span><span class="about-case-toggle-text">자료 수집 프로세스 개선</span></span>
-          <span class="about-case-toggle-icon" aria-hidden="true">+</span>
-        </button>
-        <div class="about-case-panel" id="about-case-panel" hidden>
-        <div class="about-case" aria-label="블로그 스킨 제작자료 요청 프로세스 개선 사례">
-          <div class="about-steps">
-            <article class="about-step">
-              <div class="about-step-top"><span class="about-step-no">01</span><span class="about-step-label">BEFORE</span><span class="about-step-type">EMAIL + DOCX</span></div>
-              <button class="about-step-preview about-image--mail" type="button" data-about-image="0" aria-label="이메일과 워드파일 요청 방식 이미지 확대하기">
-                <img src="../case_mail.png" alt="왓이즈에서 이메일과 워드파일로 홈페이지 및 블로그 스킨 제작자료를 요청하던 화면" loading="lazy" decoding="async">
-                <span class="about-zoom-icon" aria-hidden="true">↗</span>
-              </button>
-              <div class="about-step-copy">
-                <h3>블로그 스킨 전용 양식의 부재</h3>
-                <p>블로그 스킨 전용 요청서가 없어 홈페이지 제작용 워드파일과 이메일 안내를 통해 자료를 수집했습니다.</p>
-              </div>
-            </article>
-
-            <article class="about-step">
-              <div class="about-step-top"><span class="about-step-no">02</span><span class="about-step-label">RESTRUCTURE</span><span class="about-step-type">KAKAO MESSAGE</span></div>
-              <button class="about-step-preview about-image--kakao" type="button" data-about-image="1" aria-label="카카오톡 자료 요청 방식 이미지 확대하기">
-                <img src="../case_kakao.png" alt="블로그 스킨 제작에 필요한 항목을 정리해 카카오톡으로 요청하던 화면" loading="lazy" decoding="async">
-                <span class="about-zoom-icon" aria-hidden="true">↗</span>
-              </button>
-              <div class="about-step-copy">
-                <h3>제작에 필요한 정보 재구성</h3>
-                <p>블로그 스킨에 필요한 항목을 정리하고, 이미지와 번호를 활용해 작성 내용을 안내했습니다.</p>
-              </div>
-            </article>
-
-            <article class="about-step">
-              <div class="about-step-top"><span class="about-step-no">03</span><span class="about-step-label">IMPLEMENT</span><span class="about-step-type">WEB FORM</span></div>
-              <button class="about-step-preview about-image--form" type="button" data-about-image="2" aria-label="블로그 스킨 입력폼 전체 이미지 확대하기">
-                <img src="../case_cr-bl-form.png" alt="블로그 스킨 온라인 제작 요청서의 상단 화면" loading="lazy" decoding="async">
-                <span class="about-zoom-icon" aria-hidden="true">↗</span>
-              </button>
-              <div class="about-step-copy">
-                <h3>온라인 입력폼으로 전환</h3>
-                <p>디자인 선택부터 정보 입력, 메뉴 구성, 제작 안내까지 하나의 온라인 폼으로 통합했습니다.</p>
-              </div>
-            </article>
-          </div>
-          <div class="about-case-foot">
-            <span class="about-case-foot-label">MY CONTRIBUTION</span>
-            <p>정보구조 설계 · 입력 항목 구성 · UI 디자인 · CMS 적용</p>
-          </div>
-        </div>
-        </div>
       </div>
-      <dialog id="about-lightbox" class="about-lightbox" aria-labelledby="about-lightbox-title">
-        <div class="about-lightbox-head">
-          <div class="about-lightbox-info">
-            <span class="about-lightbox-count" id="about-lightbox-count">01 / 03</span>
-            <h3 class="about-lightbox-title" id="about-lightbox-title">BEFORE · 이메일 + 워드파일</h3>
-          </div>
-          <div class="about-lightbox-actions">
-            <button type="button" id="about-lightbox-prev" aria-label="이전 사례 보기">←</button>
-            <button type="button" id="about-lightbox-next" aria-label="다음 사례 보기">→</button>
-            <button type="button" id="about-lightbox-close" class="about-lightbox-close" aria-label="확대 화면 닫기">×</button>
-          </div>
-        </div>
-        <div class="about-lightbox-viewer" id="about-lightbox-viewer">
-          <img id="about-lightbox-image" alt="">
-        </div>
-        <p class="about-lightbox-guide">← → 이전·다음 보기 &nbsp;·&nbsp; ESC 닫기 &nbsp;·&nbsp; 긴 이미지는 내부 스크롤</p>
-      </dialog>
     </section>
 
-    <section class="section experience" id="experience" aria-labelledby="experience-title">
+    <!-- WORK -->
+    <section class="section soft" id="work" aria-labelledby="work-title" style="padding-bottom:clamp(56px,7vw,88px)">
       <div class="wrap">
-        <div class="section-head reveal">
-          <div><span class="eyebrow"><i class="bullet" aria-hidden="true"></i> CAREER / SKILLS</span><h2 class="section-title" id="experience-title">Experience<span style="color:var(--accent)">.</span></h2></div>
-          <button class="experience-resume" type="button" aria-label="RESUME, 이력서 파일 연결 예정"><span>RESUME</span><b aria-hidden="true">↗</b><span class="resume-status" role="status">이력서 파일은 추후 연결됩니다.</span></button>
+        <span class="kicker">Selected Work</span>
+        <h2 class="section-title" id="work-title">결과 화면보다,<br>어떻게 판단했는지를 보여드릴게요.</h2>
+        <p class="section-lead">모든 프로젝트를 <b>문제 → 판단 → 결과</b> 순서로 정리했습니다. 데이터로 확인하지 못한 부분은 추정이라고 밝혀 두었습니다.</p>
+        <div class="work-index">
+          <a href="#case-donggam"><small>01 · 개인 프로젝트</small><strong>행정 서비스 UX 리디자인</strong><em>리서치 · 가설 · IA · 검증 설계</em></a>
+          <a href="#case-form"><small>02 · 실무 개선</small><strong>블로그 스킨 제작 요청서</strong><em>문제 발견 · 프로세스 · 폼 UX</em></a>
+          <a href="#case-bnj"><small>03 · 실무 리뉴얼</small><strong>제조업 홈페이지 리뉴얼</strong><em>정보구조 · 레이아웃 · Before/After</em></a>
+          <a href="#case-creafit"><small>04 · 실무 리뉴얼</small><strong>웹에이전시 홈페이지 리뉴얼</strong><em>정보 전달 · 인터랙션</em></a>
         </div>
-        <div class="experience-work reveal">
-          <h3 class="small-title">WORK HISTORY <span>/ 경력</span></h3>
-          <div class="career">
-            <div class="career-row"><div class="career-date">2025.07 —<br>PRESENT</div><div class="career-content"><div class="career-name"><h3>크레아핏마케팅</h3><span class="role">WEB PUBLISHER</span></div><p>홈페이지 기획부터 UI 디자인, PC·모바일 구현, 유지보수까지 전 과정 담당 · 고객 요구사항 검토 및 자료 수집 · CMS 및 워드프레스 운영 · 네이버 블로그 스킨 제작</p></div></div>
-            <div class="career-row"><div class="career-date">2025.05 —<br>2025.07</div><div class="career-content"><div class="career-name"><h3>왓이즈</h3><span class="role">WEB PUBLISHER</span></div><p>템플릿 기반 홈페이지 제작 및 리뉴얼 · 반응형 퍼블리싱 · 콘텐츠 및 기능 수정 · 워드프레스 관리 · 네이버 블로그 스킨 제작</p><p class="career-transition">회사 폐업에 따른 사업 및 담당 업무 이관으로 크레아핏마케팅 합류</p></div></div>
+      </div>
+    </section>
+
+    <div class="wrap">
+      <!-- CASE 01 동감 -->
+      <article class="case" id="case-donggam" aria-labelledby="c1-title">
+        <div class="case-meta reveal"><span class="case-no">01</span><span class="chip">UX 리서치</span><span class="chip">가설 설정</span><span class="chip">정보구조</span><span class="chip">프로토타입</span></div>
+        <h2 class="case-title reveal" id="c1-title">전문가 중심의 행정 정보를,<br>사용자가 스스로 판단할 수 있는 경험으로</h2>
+        <p class="case-summary reveal">동감 행정사사무소 홈페이지를 분석해 보니, 사용자는 서비스를 <b>못 찾는</b> 것이 아니라 찾은 뒤에도 자기 상황을 해석하고 다음 행동을 스스로 조립해야 했습니다. 문의를 줄이는 대신, <b>준비된 상태로 상담까지 이어지는 흐름</b>을 목표로 다시 설계했습니다.</p>
+        <dl class="case-facts reveal">
+          <div><dt>역할</dt><dd>리서치 · IA · UX/UI · 프로토타입 구현</dd></div>
+          <div><dt>형태</dt><dd>개인 프로젝트 (실제 운영 사이트 기반)</dd></div>
+          <div><dt>기간</dt><dd><span class="todo">2025.10 — 11</span></dd></div>
+          <div><dt>산출물</dt><dd>케이스 스터디 5p · 반응형 프로토타입</dd></div>
+        </dl>
+
+        <nav class="process reveal" aria-label="동감 케이스 스터디 단계">
+          <a href="../case-study/research.html"><small>01 RESEARCH</small><strong>관찰한 신호 8가지</strong><p>GA 없이 화면·문의게시판·검색 노출·운영 맥락에서 근거를 모음</p><b aria-hidden="true">↗</b></a>
+          <a href="../case-study/hypotheses.html"><small>02 HYPOTHESES</small><strong>핵심 가설 4개</strong><p>“예쁘게 바꾸기” 대신 디자인 결정과 연결되는 질문으로 압축</p><b aria-hidden="true">↗</b></a>
+          <a href="../case-study/ia.html"><small>03 IA &amp; FLOW</small><strong>사용자 목적 중심 구조</strong><p>내부 업무분류형 메뉴를 서비스 · 사례 · 상담 · 소개로 재정의</p><b aria-hidden="true">↗</b></a>
+          <a href="../case-study/validation.html"><small>04 VALIDATION</small><strong>사용성 테스트 4개 과제</strong><p>상담 폼을 전환 장치가 아닌 리서치 장치로 설계</p><b aria-hidden="true">↗</b></a>
+        </nav>
+
+        <div class="flow reveal" aria-label="사용자 흐름 비교">
+          <div class="flow-head"><h4>사용자 흐름을 이렇게 바꿨습니다</h4><p>검색·광고로 들어온 사용자가 상담에 이르기까지</p></div>
+          <div class="flow-row"><span class="flow-label">BEFORE</span>
+            <ol class="flow-steps"><li><span>검색·광고</span></li><li><span>메인</span></li><li><span>업무 메뉴 탐색</span></li><li class="pain"><span>전문정보 해석</span></li><li class="pain"><span>궁금증 발생</span></li><li class="pain"><span>연락처 재탐색</span></li><li><span>문의</span></li></ol>
           </div>
+          <div class="flow-row after"><span class="flow-label">AFTER</span>
+            <ol class="flow-steps"><li><span>검색·광고</span></li><li class="good"><span>상황으로 서비스 선택</span></li><li class="good"><span>핵심 정보 이해</span></li><li class="good"><span>유사 사례 확인</span></li><li class="good"><span>상담 내용 정리</span></li><li><span>전화·맞춤 상담</span></li></ol>
+          </div>
+          <p class="flow-note"><b>빨간 단계</b>는 사용자가 혼자 해석하거나 다시 찾아야 했던 지점입니다.</p>
         </div>
-        <div class="experience-skills reveal">
-          <h3 class="small-title">SKILLS / TOOLS</h3>
-          <div class="experience-skills-layout">
-            <div class="experience-skill-group">
-              <h4 class="experience-skill-heading">CORE SKILLS <span>/ 핵심 역량</span></h4>
-              <div class="experience-core-list">
-                <div><strong>UI Design</strong><p>화면 구성 · 시각적 위계 · 반응형 UI 설계</p></div>
-                <div><strong>Information Architecture</strong><p>메뉴 및 콘텐츠 구조 설계 · 탐색 흐름 개선</p></div>
-                <div><strong>Publishing &amp; Interaction</strong><p>반응형 UI 구현 · 인터랙션 및 사용성 개선</p></div>
-              </div>
+
+        <ul class="hypo reveal" aria-label="핵심 가설">
+          <li><small>H1 · 정보구조</small><p>사용자 목적 중심으로 메뉴를 재구성하면 탐색이 쉬워질 것이다</p></li>
+          <li><small>H2 · 정보 전달</small><p>대상 여부 → 준비사항 → 예외 순으로 보여주면 자기 상황을 판단하기 쉬울 것이다</p></li>
+          <li><small>H3 · 신뢰</small><p>나와 비슷한 업무사례를 찾을 수 있으면 서비스를 더 쉽게 신뢰할 것이다</p></li>
+          <li><small>H4 · 상담</small><p>단계형 맞춤 상담과 맥락형 CTA가 문의 부담을 줄일 것이다</p></li>
+        </ul>
+
+        <div class="media-split reveal">
+          <div class="concept" aria-label="리디자인 콘셉트 화면 축약 시각화">
+            <div class="concept-nav"><strong>동감 <span style="font-size:.72em;font-weight:500">행정사사무소</span></strong><span>서비스 · 업무사례 · 상담 · 소개</span></div>
+            <small>상황 기반 탐색</small>
+            <h5>어떤 도움이<br>필요하신가요?</h5>
+            <p>전문용어를 몰라도, 지금 상황으로 시작할 수 있게.</p>
+            <div class="concept-options"><span>자격증을 등록하고 싶어요</span><span>법인·단체를 세우려 해요</span><span>처분이 억울해요</span></div>
+            <p class="concept-foot">메인 화면 콘셉트 · 사용자의 표현을 먼저 제공</p>
+          </div>
+          <div class="ia" aria-label="메뉴 구조 비교">
+            <h4>메뉴 구조: 내부 업무분류 → 사용자 목적</h4>
+            <div class="ia-cols">
+              <div class="ia-col"><small>AS-IS · 같은 레벨에 섞인 메뉴</small><ul>
+                <li>화장품 / 의약품<em>제조업 · 책임판매업 · 의약외품</em></li>
+                <li>협회설립<em>사단·재단법인 · 민간단체 · 사회적기업</em></li>
+                <li>민간자격증등록</li>
+                <li>행정심판<em>음주운전구제 · 처벌/벌금 · 구제조건 · 영업정지 · 학교폭력 …</em></li>
+                <li>해결사례 · 동감갤러리 (분리)</li>
+                <li>행정사소개 / 상담센터 (혼재)</li>
+              </ul></div>
+              <div class="ia-col after"><small>TO-BE · 행동 기준 4개</small><ul>
+                <li><b>SERVICE</b>상황별 서비스<em>정보성 내용은 상세페이지 안으로</em></li>
+                <li><b>CASE</b>업무사례 통합<em>분야별 필터 · 증빙 이미지</em></li>
+                <li><b>CONSULT</b>전화 · 맞춤 상담 · FAQ</li>
+                <li><b>ABOUT</b>행정사 소개 · 오시는 길</li>
+              </ul></div>
             </div>
-            <div class="experience-skill-group">
-              <h4 class="experience-skill-heading">TOOLS &amp; TECHNOLOGIES <span>/ 사용 도구</span></h4>
-              <div class="experience-tool-row"><strong>Design</strong><p>Figma · Photoshop · Illustrator</p></div>
-              <div class="experience-tool-row"><strong>Development</strong><p>HTML · CSS / SCSS · JavaScript · jQuery · GSAP · Swiper · AOS · Git / GitHub</p></div>
-              <div class="experience-tool-row"><strong>Web Operations</strong><p>WordPress · CMS · Hosting · DNS / SSL</p></div>
-              <div class="experience-tool-row"><strong>AI</strong><p>ChatGPT · Gemini</p></div>
-            </div>
           </div>
         </div>
-        <div class="experience-bottom-grid">
-          <div class="experience-extra reveal">
-            <h3 class="small-title">EDUCATION <span>/ 교육</span></h3>
-            <div class="experience-detail"><span class="experience-detail-date">2024.03 — 07</span><div><strong>UI/UX 디자인 · 웹퍼블리셔 실무 양성 과정</strong><p>Figma 기반 웹디자인 및 웹퍼블리싱 교육 수료</p></div></div>
-            <div class="experience-detail"><span class="experience-detail-date">2012 — 2014</span><div><strong>계명문화대학교</strong><p>패션디자인과 졸업</p></div></div>
+
+        <div class="pdr">
+          <div class="pdr-card reveal"><h4><i>?</i>문제</h4><p class="big">찾을 수는 있지만,<br>이해 → 판단 → 상담이 끊겨 있었다</p><ul><li>구비서류·법률 문구가 원문 그대로 나열</li><li>전화번호가 버튼으로 인지되지 않음</li><li>사례와 갤러리가 따로 있어 신뢰 자산 활용이 약함</li></ul></div>
+          <div class="pdr-card reveal"><h4><i>!</i>판단</h4><p class="big">관찰과 결론을 분리하고,<br>가설로만 말하기</p><ul><li>“민간자격 문의가 반복된다”는 말할 수 있지만 “가장 큰 매출”은 말할 수 없음</li><li>전문정보는 지우지 않고 필요할 때 펼치기 (Progressive Disclosure)</li><li>전화는 이탈이 아닌 서비스 과정의 일부로 정의</li></ul></div>
+          <div class="pdr-card result reveal"><h4><i>✓</i>결과</h4><p class="big">구조·흐름·상담 UX를 담은<br>프로토타입과 검증 계획</p><ul><li>반응형 프로토타입 직접 구현 · 배포</li><li>4개 과제의 사용성 테스트 시나리오 설계</li><li>상담 폼으로 업무 유형·진행 단계·신청 주체 데이터를 쌓는 구조</li><li><span class="todo">실사용자 테스트 결과 (진행 시 추가)</span></li></ul></div>
+        </div>
+
+        <div class="case-links reveal">
+          <a class="btn primary" href="../case-study/index.html">케이스 스터디 전체 보기 <span class="arr">↗</span></a>
+          <a class="btn" href="https://maezoo.github.io/business-web-system/" target="_blank" rel="noopener noreferrer">프로토타입 써 보기 <span class="arr">↗</span></a>
+          <a class="btn ghost" href="http://www.동감.kr/" target="_blank" rel="noopener noreferrer">기존 홈페이지 <span class="arr">↗</span></a>
+        </div>
+      </article>
+
+      <!-- CASE 02 블로그 스킨 요청서 -->
+      <article class="case" id="case-form" aria-labelledby="c2-title">
+        <div class="case-meta reveal"><span class="case-no">02</span><span class="chip">문제 발견</span><span class="chip">프로세스 개선</span><span class="chip">폼 UX</span><span class="chip">실무 적용</span></div>
+        <h2 class="case-title reveal" id="c2-title">고객이 무엇을 보내야 할지 몰랐던 자료 요청을,<br>따라 쓰기만 하면 되는 온라인 폼으로</h2>
+        <p class="case-summary reveal"><span class="todo">아무도 요청하지 않은 개선이었습니다.</span> 블로그 스킨을 만들 때마다 자료를 다시 묻고 기다리는 과정을 반복하면서, 문제는 고객이 아니라 <b>요청 방식</b>에 있다고 판단했습니다. 같은 문제를 세 번에 걸쳐 다르게 풀어 본 기록입니다.</p>
+        <dl class="case-facts reveal">
+          <div><dt>역할</dt><dd>문제 정의 · 입력 항목 설계 · UI 디자인 · CMS 적용</dd></div>
+          <div><dt>형태</dt><dd>실무 · <span class="todo">자발적 개선</span></dd></div>
+          <div><dt>사용자</dt><dd>블로그 스킨을 의뢰한 <span class="todo">소상공인</span> 고객</dd></div>
+          <div><dt>기간</dt><dd><span class="todo">2025 — 현재 운영 중</span></dd></div>
+        </dl>
+
+        <div class="steps">
+          <article class="step reveal">
+            <button class="step-thumb" type="button" data-lightbox="0" aria-label="1단계 이미지 크게 보기"><img src="../case_mail.png" alt="이메일과 워드파일로 홈페이지 및 블로그 스킨 제작 자료를 요청하던 화면" loading="lazy" decoding="async"><span class="zoom">크게 보기</span></button>
+            <div class="step-body"><small>BEFORE · 이메일 + 워드파일</small><h4>블로그 스킨 전용 양식이 없었다</h4><p>홈페이지 제작용 워드파일로 자료를 받다 보니, 고객은 어떤 항목이 블로그에 필요한지 알기 어려웠고 <span class="todo">누락된 자료를 다시 요청하는 일이 잦았습니다.</span></p></div>
+          </article>
+          <article class="step reveal">
+            <button class="step-thumb" type="button" data-lightbox="1" aria-label="2단계 이미지 크게 보기"><img src="../case_kakao.png" alt="블로그 스킨 제작에 필요한 항목을 정리해 카카오톡으로 요청하던 화면" loading="lazy" decoding="async"><span class="zoom">크게 보기</span></button>
+            <div class="step-body"><small>시도 · 카카오톡 안내</small><h4>필요한 정보만 골라 다시 구성했다</h4><p>블로그 스킨에 실제로 쓰이는 항목만 추리고, 이미지와 번호로 어디에 들어가는지 보여주며 안내했습니다.</p></div>
+          </article>
+          <article class="step final reveal">
+            <button class="step-thumb" type="button" data-lightbox="2" aria-label="3단계 이미지 크게 보기"><img src="../case_cr-bl-form.png" alt="블로그 스킨 온라인 제작 요청서 화면" loading="lazy" decoding="async"><span class="zoom">크게 보기</span></button>
+            <div class="step-body"><small>해결 · 온라인 요청서</small><h4>하나의 폼에서 순서대로 끝나게 했다</h4><p>디자인 선택 → 정보 입력 → 메뉴 구성 → 제작 안내까지, 고객이 위에서 아래로 따라가기만 하면 되는 흐름으로 통합했습니다.</p></div>
+          </article>
+        </div>
+
+        <div class="insight reveal"><b>배운 점</b><p>고객에게 “자료를 보내 주세요”라고 하는 대신, 결과물의 어디에 쓰이는지 보여주면 사람들은 훨씬 정확하게 답한다. 좋은 입력 경험은 질문의 순서와 맥락에서 시작된다.</p></div>
+
+        <div class="pdr">
+          <div class="pdr-card reveal"><h4><i>?</i>문제</h4><p class="big">고객은 무엇을, 왜 보내야<br>하는지 알 수 없었다</p><ul><li>홈페이지용 양식을 블로그 스킨에 그대로 사용</li><li>안내와 자료가 메일·파일·메신저로 흩어짐</li></ul></div>
+          <div class="pdr-card reveal"><h4><i>!</i>판단</h4><p class="big">항목을 줄이는 것보다<br>쓰임을 보여주는 것이 먼저</p><ul><li>결과 화면 예시에 번호를 붙여 항목과 연결</li><li>선택형 입력으로 작성 부담과 해석 차이 줄이기</li><li>진행 단계를 미리 보여줘 다음 일정 예측 가능하게</li></ul></div>
+          <div class="pdr-card result reveal"><h4><i>✓</i>결과</h4><p class="big">요청 → 제작까지<br>하나의 흐름으로 통합</p><ul><li>CMS에 적용해 <span class="todo">실제 고객 응대에 사용 중</span></li><li><span class="todo">자료 재요청 횟수 · 회신까지 걸린 시간 변화</span></li><li><span class="todo">고객/동료 피드백 한 줄</span></li></ul></div>
+        </div>
+      </article>
+
+      <!-- CASE 03 BNJ -->
+      <article class="case" id="case-bnj" aria-labelledby="c3-title">
+        <div class="case-meta reveal"><span class="case-no">03</span><span class="chip">사이트 분석</span><span class="chip">정보구조</span><span class="chip">레이아웃</span><span class="chip">반응형 구현</span></div>
+        <h2 class="case-title reveal" id="c3-title">좁은 화면과 모호한 제품 분류를,<br>넓고 찾기 쉬운 구조로</h2>
+        <p class="case-summary reveal">제조업체 비앤제이플러스의 홈페이지는 콘텐츠 영역이 좁고 제품 분류 기준이 불명확해, 다양한 제품과 시공사례가 제대로 보이지 않았습니다. 분석부터 정보구조, 디자인, 구현까지 직접 맡았습니다.</p>
+        <dl class="case-facts reveal">
+          <div><dt>역할</dt><dd>사이트 분석 · IA · 콘텐츠 구성 · UI · 퍼블리싱</dd></div>
+          <div><dt>형태</dt><dd>실무 · 클라이언트 프로젝트</dd></div>
+          <div><dt>기여도</dt><dd>100%</dd></div>
+          <div><dt>구현</dt><dd>HTML · CSS · JS · Swiper · fullPage.js</dd></div>
+        </dl>
+
+        <div class="ba reveal">
+          <figure class="shot"><span class="shot-label">BEFORE</span><img src="../pr3_before_exp1.png" alt="비앤제이플러스 리뉴얼 전 메인페이지" loading="lazy" decoding="async"></figure>
+          <figure class="shot"><span class="shot-label after">AFTER</span><img src="../pr3_after_exp1.png" alt="비앤제이플러스 리뉴얼 후 메인페이지" loading="lazy" decoding="async"></figure>
+        </div>
+
+        <div class="pdr">
+          <div class="pdr-card reveal"><h4><i>?</i>문제</h4><p class="big">제품은 많은데<br>보여줄 자리가 없었다</p><ul><li>좁은 고정폭 레이아웃</li><li>제품 분류 기준이 불명확해 탐색이 어려움</li><li>이미지와 텍스트가 섞여 위계가 약함</li></ul></div>
+          <div class="pdr-card reveal"><h4><i>!</i>판단</h4><p class="big">제품과 시공사례가<br>주인공이 되는 구조</p><ul><li>와이드 레이아웃으로 콘텐츠 영역 확대</li><li>제품별 분류 체계를 정리하고 카드형 목록으로</li><li>회사소개는 이미지와 텍스트 영역을 분리</li></ul></div>
+          <div class="pdr-card result reveal"><h4><i>✓</i>결과</h4><p class="big">메인 · 회사소개 · 제품소개<br>3개 핵심 화면 리뉴얼</p><ul><li>실제 서비스로 운영 중</li><li><span class="todo">리뉴얼 후 문의·체류 변화 (확인 가능하면)</span></li></ul></div>
+        </div>
+
+        <div class="case-links reveal">
+          <button class="btn primary" type="button" data-bnj-open aria-haspopup="dialog">화면별 전후 비교 <span class="arr">↗</span></button>
+          <a class="btn ghost" href="http://www.음수대.한국/" target="_blank" rel="noopener noreferrer">실제 홈페이지 <span class="arr">↗</span></a>
+        </div>
+      </article>
+
+      <!-- CASE 04 크레아핏 -->
+      <article class="case" id="case-creafit" aria-labelledby="c4-title">
+        <div class="case-meta reveal"><span class="case-no">04</span><span class="chip">정보 전달</span><span class="chip">UI 디자인</span><span class="chip">인터랙션</span></div>
+        <h2 class="case-title reveal" id="c4-title">무엇을 하는 회사인지 한눈에,<br>만드는 실력은 화면으로 증명하도록</h2>
+        <p class="case-summary reveal">재직 중인 웹에이전시 크레아핏마케팅의 노후화된 홈페이지를 전면 재정비했습니다. 잠재 고객이 서비스를 빠르게 이해하도록 정보 전달 순서를 바꾸고, 에이전시의 제작 역량은 스크롤 인터랙션과 화면 전환으로 직접 보여주었습니다.</p>
+        <dl class="case-facts reveal">
+          <div><dt>역할</dt><dd>정보구조 · 콘텐츠 기획 · UI · 인터랙션 구현</dd></div>
+          <div><dt>형태</dt><dd>실무 · 자사 홈페이지</dd></div>
+          <div><dt>기여도</dt><dd>100%</dd></div>
+          <div><dt>구현</dt><dd>HTML · CSS · JS · GSAP · Swiper · AOS</dd></div>
+        </dl>
+        <div class="creafit-visual reveal">
+          <div class="browser"><div class="browser-bar" aria-hidden="true"><i></i><i></i><i></i><small>creafitmarketing.com</small></div><img src="../selected01_pc.png" alt="크레아핏마케팅 홈페이지 리뉴얼 PC 화면" loading="lazy" decoding="async"></div>
+          <div class="phone" aria-hidden="true"><img src="../selected01_mobile.png" alt="" loading="lazy" decoding="async"></div>
+        </div>
+        <div class="case-links reveal">
+          <a class="btn primary" href="http://www.creafitmarketing.com/" target="_blank" rel="noopener noreferrer">리뉴얼 후 <span class="arr">↗</span></a>
+          <a class="btn ghost" href="https://creafitmarketing.co.kr/" target="_blank" rel="noopener noreferrer">리뉴얼 전 <span class="arr">↗</span></a>
+        </div>
+      </article>
+    </div>
+
+    <!-- APPROACH -->
+    <section class="section soft" id="approach" aria-labelledby="approach-title">
+      <div class="wrap approach">
+        <div class="reveal">
+          <span class="kicker">How I Work</span>
+          <h2 class="section-title" id="approach-title">만들어 본 사람이라서,<br>설계가 더 현실적입니다.</h2>
+          <p class="section-lead">퍼블리셔로 일한 시간은 디자인을 포기한 시간이 아니라, 설계가 실제로 어떻게 작동하고 어디서 깨지는지 배운 시간이었습니다.</p>
+          <div class="bridge-wrap" aria-label="퍼블리셔 경험이 프로덕트 디자인으로 이어지는 방식">
+            <div class="bridge-head"><span>퍼블리셔로 해 온 일</span><span>프로덕트 디자이너로서의 강점</span></div>
+            <ul class="bridge">
+              <li><span>고객 요구사항 검토 · 자료 수집</span><b aria-hidden="true">→</b><span>문제 정의와 요구사항 정리</span></li>
+              <li><span>메뉴 · 콘텐츠 구조 재정비</span><b aria-hidden="true">→</b><span>정보구조와 사용자 흐름 설계</span></li>
+              <li><span>반응형 구현 · 인터랙션</span><b aria-hidden="true">→</b><span>구현 가능한 설계, 개발자와 같은 언어</span></li>
+              <li><span>CMS · 워드프레스 운영 · 유지보수</span><b aria-hidden="true">→</b><span>출시 이후까지 보는 개선 감각</span></li>
+            </ul>
           </div>
-          <div class="experience-extra reveal delay-1">
-            <h3 class="small-title">CERTIFICATIONS <span>/ 자격·어학</span></h3>
-            <div class="experience-detail"><span class="experience-detail-date">2026.01</span><div><strong>웹디자인개발기능사 필기 합격</strong></div></div>
-            <div class="experience-detail"><span class="experience-detail-date">2023.10</span><div><strong>컴퓨터활용능력 2급</strong></div></div>
-            <div class="experience-detail"><span class="experience-detail-date">2023.03</span><div><strong>TOEIC Speaking IH</strong></div></div>
+        </div>
+        <ol class="approach-list">
+          <li class="approach-item reveal"><i>01</i><h3>요청의 이유부터 묻습니다</h3><p>“바꿔 주세요”라는 요청 뒤에 있는 진짜 불편을 찾고, 관찰한 것과 추측한 것을 구분합니다.</p></li>
+          <li class="approach-item reveal"><i>02</i><h3>흩어진 정보를 구조로 만듭니다</h3><p>메뉴, 콘텐츠, 입력 항목을 사용자의 행동 순서에 맞춰 다시 배치합니다.</p></li>
+          <li class="approach-item reveal"><i>03</i><h3>직접 만들어 보고 다듬습니다</h3><p>프로토타입을 코드로 빠르게 만들어 실제 기기에서 확인하고, 운영하면서 계속 고칩니다.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- EXPERIENCE -->
+    <section class="section" id="experience" aria-labelledby="exp-title">
+      <div class="wrap">
+        <span class="kicker">Experience</span>
+        <h2 class="section-title" id="exp-title">경력과 도구</h2>
+        <div class="exp-grid">
+          <div class="exp-block reveal">
+            <h3>경력</h3>
+            <div class="exp-row"><time>2025.07 — 현재</time><div><strong>크레아핏마케팅<span>WEB PUBLISHER</span></strong><p>홈페이지 기획부터 UI 디자인, PC·모바일 구현, 유지보수까지 전 과정 담당 · 고객 요구사항 검토 및 자료 수집 · CMS·워드프레스 운영 · 네이버 블로그 스킨 제작</p></div></div>
+            <div class="exp-row"><time>2025.05 — 2025.07</time><div><strong>왓이즈<span>WEB PUBLISHER</span></strong><p>템플릿 기반 홈페이지 제작·리뉴얼 · 반응형 퍼블리싱 · 워드프레스 관리 · 네이버 블로그 스킨 제작</p><p class="note">회사 폐업으로 사업과 담당 업무가 이관되어 크레아핏마케팅 합류</p></div></div>
+            <h3 style="margin-top:48px">교육 · 자격</h3>
+            <div class="exp-row"><time>2024.03 — 07</time><div><strong>UI/UX 디자인 · 웹퍼블리셔 실무 양성 과정</strong><p>Figma 기반 웹디자인 및 웹퍼블리싱 교육 수료</p></div></div>
+            <div class="exp-row"><time>2012 — 2014</time><div><strong>계명문화대학교</strong><p>패션디자인과 졸업</p></div></div>
+            <div class="exp-row"><time>2026.01</time><div><strong>웹디자인개발기능사 필기 합격</strong></div></div>
+            <div class="exp-row"><time>2023</time><div><strong>컴퓨터활용능력 2급 · TOEIC Speaking IH</strong></div></div>
+          </div>
+          <div class="exp-block reveal">
+            <h3>할 수 있는 일</h3>
+            <div class="skill-row"><b>문제 정의</b><p>기존 서비스 분석 · 관찰 기반 가설 설정 · 사용성 테스트 시나리오 설계</p></div>
+            <div class="skill-row"><b>구조 설계</b><p>정보구조(IA) · 사용자 흐름 · 입력 폼 설계</p></div>
+            <div class="skill-row"><b>UI 디자인</b><p>화면 구성 · 시각적 위계 · 반응형 UI</p></div>
+            <div class="skill-row"><b>프로토타이핑</b><p>HTML · CSS · JavaScript로 작동하는 프로토타입 구현</p></div>
+            <h3 style="margin-top:48px">도구</h3>
+            <div class="skill-row"><b>Design</b><p>Figma · Photoshop · Illustrator</p></div>
+            <div class="skill-row"><b>Build</b><p>HTML · CSS/SCSS · JavaScript · jQuery · GSAP · Swiper · Git</p></div>
+            <div class="skill-row"><b>Operate</b><p>WordPress · CMS · Hosting · DNS/SSL</p></div>
+            <div class="skill-row"><b>AI</b><p>ChatGPT · Gemini</p></div>
           </div>
         </div>
       </div>
     </section>
   </main>
 
-  <footer class="footer" id="contact">
+  <!-- CONTACT -->
+  <footer class="contact" id="contact">
     <div class="wrap">
-      <div class="footer-editorial reveal">
-        <div class="footer-identity">
-          <span class="eyebrow"><i class="bullet" aria-hidden="true"></i> CONTACT</span>
-          <h2 class="footer-title"><span class="line">Let's make</span><span class="line">it clear<i>.</i></span></h2>
-        </div>
-        <div class="footer-connect">
-          <p class="footer-note">새로운 기회와 협업에 열려 있습니다.<br>함께할 이야기가 있다면 연락해 주세요.</p>
-        </div>
-        <a class="footer-email-link" href="mailto:aa00456@naver.com" aria-label="이메일 보내기: aa00456@naver.com"><strong>aa00456@naver.com</strong><span class="footer-contact-arrow" aria-hidden="true">↗</span></a>
+      <span class="kicker">Contact</span>
+      <h2>사용자가 덜 헤매는 서비스를<br>함께 만들고 싶습니다.</h2>
+      <p>프로덕트 디자이너 포지션 제안이나 포트폴리오에 대한 피드백 모두 반갑습니다.</p>
+      <div class="hero-actions">
+        <a class="btn" href="mailto:aa00456@naver.com">aa00456@naver.com <span class="arr">↗</span></a>
+        <a class="btn ghost" href="https://github.com/maezoo" target="_blank" rel="noopener noreferrer">GitHub <span class="arr">↗</span></a>
       </div>
-      <div class="footer-bottom"><span>© 2026 YEONHEE JIN</span><a class="footer-github-link" href="https://github.com/maezoo" target="_blank" rel="noopener noreferrer">GITHUB <span aria-hidden="true">↗</span></a></div>
+      <div class="footer-bottom"><span>© 2026 YEONHEE JIN</span><a href="#top">맨 위로 ↑</a></div>
     </div>
   </footer>
-  <button class="page-top" type="button" id="page-top" aria-label="페이지 맨 위로 이동">↑</button>
+
+  <!-- BNJ 비교 다이얼로그 -->
+  <dialog id="bnj-dialog" class="dlg" aria-labelledby="bnj-dlg-title">
+    <div class="dlg-inner">
+      <div class="dlg-head">
+        <div><small>CASE 03 · BEFORE &amp; AFTER</small><h3 id="bnj-dlg-title">비앤제이플러스 화면별 비교</h3></div>
+        <button type="button" class="icon-btn" data-close aria-label="닫기">×</button>
+      </div>
+      <div class="tabs" role="tablist" aria-label="비교할 페이지">
+        <button type="button" class="tab" role="tab" aria-selected="true" data-bnj-tab="0">메인페이지</button>
+        <button type="button" class="tab" role="tab" aria-selected="false" tabindex="-1" data-bnj-tab="1">회사소개</button>
+        <button type="button" class="tab" role="tab" aria-selected="false" tabindex="-1" data-bnj-tab="2">제품소개</button>
+      </div>
+      <p class="dlg-desc" id="bnj-desc" aria-live="polite"></p>
+      <div class="compare">
+        <div class="compare-pane"><span class="shot-label">BEFORE</span><img id="bnj-before" alt=""></div>
+        <div class="compare-pane"><span class="shot-label after">AFTER</span><img id="bnj-after" alt=""></div>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- 요청서 라이트박스 -->
+  <dialog id="lightbox" class="dlg" aria-labelledby="lb-title">
+    <div class="dlg-inner">
+      <div class="dlg-head">
+        <div><small id="lb-count">1 / 3</small><h3 id="lb-title"></h3></div>
+        <div class="dlg-actions">
+          <button type="button" class="icon-btn" id="lb-prev" aria-label="이전">←</button>
+          <button type="button" class="icon-btn" id="lb-next" aria-label="다음">→</button>
+          <button type="button" class="icon-btn" data-close aria-label="닫기">×</button>
+        </div>
+      </div>
+      <div class="lightbox-view"><img id="lb-img" alt=""></div>
+    </div>
+  </dialog>
 
   <script>
-    (function(){
-      var nodes=document.querySelectorAll(".reveal");
-      if("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches){
-        document.documentElement.classList.add("js");
-        var observer=new IntersectionObserver(function(entries){
-          entries.forEach(function(entry){if(entry.isIntersecting){entry.target.classList.add("in");observer.unobserve(entry.target)}});
-        },{threshold:.06,rootMargin:"0px 0px -22px 0px"});
-        nodes.forEach(function(node){observer.observe(node)});
-      }
-      // Hero-only motion: move one art-directed graphic and its typography as a single scene.
-      var kineticHero=document.querySelector(".hero");
-      if(kineticHero&&!window.matchMedia("(prefers-reduced-motion: reduce)").matches){
-        var heroFrame=0;
-        var paintHero=function(){
-          heroFrame=0;
-          var rect=kineticHero.getBoundingClientRect();
-          var travel=Math.max(1,kineticHero.offsetHeight-window.innerHeight);
-          var p=Math.max(0,Math.min(1,-rect.top/travel));
-          var reveal=Math.max(0,Math.min(1,(p-.7)/.3));
-          kineticHero.style.setProperty("--hero-orbit-x",(-p*window.innerWidth*.07).toFixed(1)+"px");
-          kineticHero.style.setProperty("--hero-orbit-y",(-p*window.innerHeight*.055).toFixed(1)+"px");
-          kineticHero.style.setProperty("--hero-orbit-scale",(1+p*.27).toFixed(4));
-          kineticHero.style.setProperty("--hero-orbit-angle",(p*12).toFixed(2)+"deg");
-          kineticHero.style.setProperty("--hero-veil-y",((1-reveal)*100).toFixed(2)+"%");
-        };
-        var requestHeroPaint=function(){if(!heroFrame)heroFrame=requestAnimationFrame(paintHero)};
-        window.addEventListener("scroll",requestHeroPaint,{passive:true});
-        window.addEventListener("resize",requestHeroPaint);
-        window.addEventListener("pageshow",requestHeroPaint);
-        requestHeroPaint();
-      }
-      // Keep the opening Hero immersive; reveal the existing header as the Work section begins.
-      var siteHeader=document.getElementById("site-header");
-      var workSection=document.getElementById("work");
-      if(siteHeader&&workSection){
-        var updateSiteHeader=function(){
-          var show=workSection.getBoundingClientRect().top<=Math.min(120,window.innerHeight*.14);
-          siteHeader.classList.toggle("is-visible",show);
-        };
-        window.addEventListener("scroll",updateSiteHeader,{passive:true});
-        window.addEventListener("resize",updateSiteHeader);
-        window.addEventListener("pageshow",updateSiteHeader);
-        updateSiteHeader();
-      }
-      var topButton=document.getElementById("page-top");
-      if(topButton){
-        var updateTopButton=function(){topButton.classList.toggle("is-visible",window.scrollY>Math.max(320,window.innerHeight*.6))};
-        window.addEventListener("scroll",updateTopButton,{passive:true});
-        window.addEventListener("resize",updateTopButton);
-        updateTopButton();
-        topButton.addEventListener("click",function(){window.scrollTo({top:0,behavior:window.matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"})});
-      }
+  (function(){
+    var reduce=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if("IntersectionObserver" in window && !reduce){
+      document.documentElement.classList.add("js");
+      var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}})},{threshold:.08,rootMargin:"0px 0px -24px 0px"});
+      document.querySelectorAll(".reveal").forEach(function(n){io.observe(n)});
+    }
+    var header=document.getElementById("site-header");
+    var onScroll=function(){header.classList.toggle("is-scrolled",window.scrollY>8)};
+    window.addEventListener("scroll",onScroll,{passive:true});onScroll();
 
-      // ABOUT / APPROACH: optional real-work example; only opened on request.
-      var resumeButton=document.querySelector(".experience-resume");
-      if(resumeButton){var resumeNoticeTimer;resumeButton.addEventListener("click",function(){resumeButton.classList.add("is-notice-visible");clearTimeout(resumeNoticeTimer);resumeNoticeTimer=setTimeout(function(){resumeButton.classList.remove("is-notice-visible")},3000)})}
-      var aboutCaseToggle=document.getElementById("about-case-toggle");
-      var aboutCasePanel=document.getElementById("about-case-panel");
-      if(aboutCaseToggle&&aboutCasePanel){
-        var aboutToggleIcon=aboutCaseToggle.querySelector(".about-case-toggle-icon");
-        var aboutReduceMotion=window.matchMedia("(prefers-reduced-motion: reduce)");
-        aboutCaseToggle.addEventListener("click",function(){
-          var open=aboutCaseToggle.getAttribute("aria-expanded")!=="true";
-          aboutCaseToggle.setAttribute("aria-expanded",String(open));
-          aboutToggleIcon.textContent=open?"−":"+";
-          if(aboutReduceMotion.matches){
-            aboutCasePanel.hidden=!open;
-            aboutCasePanel.classList.toggle("is-open",open);
-            aboutCasePanel.style.height=open?"auto":"";
-            return;
-          }
-          if(open){
-            var startHeight=aboutCasePanel.hidden?0:aboutCasePanel.getBoundingClientRect().height;
-            aboutCasePanel.hidden=false;
-            aboutCasePanel.style.height=startHeight+"px";
-            void aboutCasePanel.offsetHeight;
-            aboutCasePanel.classList.add("is-open");
-            aboutCasePanel.style.height=aboutCasePanel.scrollHeight+"px";
-          }else{
-            aboutCasePanel.style.height=aboutCasePanel.getBoundingClientRect().height+"px";
-            void aboutCasePanel.offsetHeight;
-            aboutCasePanel.classList.remove("is-open");
-            aboutCasePanel.style.height="0px";
-          }
-        });
-        aboutCasePanel.addEventListener("transitionend",function(event){
-          if(event.target!==aboutCasePanel||event.propertyName!=="height")return;
-          if(aboutCaseToggle.getAttribute("aria-expanded")==="true"){
-            aboutCasePanel.style.height="auto";
-          }else{
-            aboutCasePanel.hidden=true;
-            aboutCasePanel.style.removeProperty("height");
-          }
-        });
-      }
-      // ABOUT: enlarging source screenshots with sequential, bounded navigation.
-      var aboutModal=document.getElementById("about-lightbox");
-      var aboutThumbs=Array.prototype.slice.call(document.querySelectorAll("#about .about-step-preview[data-about-image]"));
-      if(aboutModal && aboutThumbs.length===3 && typeof aboutModal.showModal==="function"){
-        var aboutModalImage=document.getElementById("about-lightbox-image");
-        var aboutModalTitle=document.getElementById("about-lightbox-title");
-        var aboutModalCount=document.getElementById("about-lightbox-count");
-        var aboutModalViewer=document.getElementById("about-lightbox-viewer");
-        var aboutPrev=document.getElementById("about-lightbox-prev");
-        var aboutNext=document.getElementById("about-lightbox-next");
-        var aboutClose=document.getElementById("about-lightbox-close");
-        var aboutNames=["BEFORE · 이메일 + 워드파일","RESTRUCTURE · 카카오톡 자료 요청","IMPLEMENT · 블로그 스킨 온라인 입력폼"];
-        var aboutActive=0;
-        function showAboutItem(index){
-          aboutActive=Math.max(0,Math.min(aboutThumbs.length-1,index));
-          var source=aboutThumbs[aboutActive].querySelector("img");
-          aboutModalImage.src=source.getAttribute("src");
-          aboutModalImage.alt=source.alt;
-          aboutModalTitle.textContent=aboutNames[aboutActive];
-          aboutModalCount.textContent=String(aboutActive+1).padStart(2,"0")+" / 03";
-          aboutPrev.disabled=aboutActive===0;
-          aboutNext.disabled=aboutActive===aboutThumbs.length-1;
-          aboutModalViewer.scrollTop=0;
-          aboutModalViewer.scrollLeft=0;
-        }
-        aboutThumbs.forEach(function(thumb,index){
-          thumb.addEventListener("click",function(){
-            showAboutItem(index);
-            aboutModal.showModal();
-            document.body.classList.add("about-lightbox-open");
-            aboutClose.focus();
-          });
-        });
-        aboutPrev.addEventListener("click",function(){showAboutItem(aboutActive-1)});
-        aboutNext.addEventListener("click",function(){showAboutItem(aboutActive+1)});
-        aboutClose.addEventListener("click",function(){aboutModal.close()});
-        aboutModal.addEventListener("keydown",function(e){
-          if(e.key==="ArrowLeft"&&aboutActive>0){e.preventDefault();showAboutItem(aboutActive-1)}
-          else if(e.key==="ArrowRight"&&aboutActive<aboutThumbs.length-1){e.preventDefault();showAboutItem(aboutActive+1)}
-        });
-        aboutModal.addEventListener("click",function(e){if(e.target===aboutModal)aboutModal.close()});
-        aboutModal.addEventListener("close",function(){document.body.classList.remove("about-lightbox-open")});
-      }
+    document.querySelectorAll("dialog").forEach(function(d){
+      d.addEventListener("click",function(e){if(e.target===d)d.close()});
+      d.querySelectorAll("[data-close]").forEach(function(b){b.addEventListener("click",function(){d.close()})});
+      d.addEventListener("close",function(){document.body.style.overflow=""});
+    });
+    function open(d){d.showModal();document.body.style.overflow="hidden"}
 
-      // PROJECT 03: before/after screenshots with page switching, scrolling, and zoom.
-      var bnjDialog=document.getElementById("bnj-compare-dialog");
-      var bnjTriggers=document.querySelectorAll("[data-bnj-open]");
-      if(bnjDialog&&bnjTriggers.length&&typeof bnjDialog.showModal==="function"){
-        var bnjClose=document.getElementById("bnj-compare-close");
-        var bnjTabs=Array.prototype.slice.call(bnjDialog.querySelectorAll("[data-bnj-tab]"));
-        var bnjDescription=document.getElementById("bnj-compare-desc");
-        var bnjBeforeImage=document.getElementById("bnj-before-image");
-        var bnjAfterImage=document.getElementById("bnj-after-image");
-        var bnjBeforeScreen=document.getElementById("bnj-before-screen");
-        var bnjAfterScreen=document.getElementById("bnj-after-screen");
-        var bnjZoomButtons=Array.prototype.slice.call(bnjDialog.querySelectorAll("[data-bnj-zoom]"));
-        var bnjPairs=[
-          {name:"메인페이지",before:"../pr3_before_exp1.png",after:"../pr3_after_exp1.png",desc:"콘텐츠 표현 영역 확대 · 제품 및 시공사례 중심의 와이드 레이아웃"},
-          {name:"회사소개",before:"../pr3_before_exp2.png",after:"../pr3_after_exp2.png",desc:"이미지와 텍스트 영역 분리 · 기업 소개의 시각적 위계 개선"},
-          {name:"제품소개",before:"../pr3_before_exp3.png",after:"../pr3_after_exp3.png",desc:"제품별 분류 체계 정리 · 카드형 목록과 서브페이지 탐색 개선"}
-        ];
-        var bnjActive=0;
-        function bnjResetZoom(){
-          [bnjBeforeScreen,bnjAfterScreen].forEach(function(screen){screen.classList.remove("is-zoomed");screen.scrollTop=0;screen.scrollLeft=0});
-          bnjZoomButtons.forEach(function(button){button.setAttribute("aria-pressed","false");button.textContent="확대 +";});
-        }
-        function bnjShow(index,focusTab){
-          bnjActive=Math.max(0,Math.min(bnjPairs.length-1,index));
-          var pair=bnjPairs[bnjActive];
-          bnjBeforeImage.src=pair.before;
-          bnjBeforeImage.alt="비앤제이플러스 리뉴얼 전 "+pair.name;
-          bnjAfterImage.src=pair.after;
-          bnjAfterImage.alt="비앤제이플러스 리뉴얼 후 "+pair.name;
-          bnjDescription.textContent=pair.desc;
-          bnjTabs.forEach(function(tab,i){
-            var selected=i===bnjActive;
-            tab.setAttribute("aria-selected",String(selected));
-            tab.tabIndex=selected?0:-1;
-          });
-          bnjResetZoom();
-          if(focusTab)bnjTabs[bnjActive].focus();
-          document.getElementById("bnj-compare-grid").scrollTop=0;
-        }
-        bnjTriggers.forEach(function(trigger){
-          trigger.addEventListener("click",function(){
-            bnjShow(0,false);
-            bnjDialog.showModal();
-            document.body.classList.add("bnj-compare-open");
-            bnjClose.focus();
-          });
-        });
-        bnjTabs.forEach(function(tab){tab.addEventListener("click",function(){bnjShow(Number(tab.dataset.bnjTab),true)})});
-        bnjZoomButtons.forEach(function(button){
-          button.addEventListener("click",function(){
-            var screen=button.dataset.bnjZoom==="before"?bnjBeforeScreen:bnjAfterScreen;
-            var zoomed=screen.classList.toggle("is-zoomed");
-            button.setAttribute("aria-pressed",String(zoomed));
-            button.textContent=zoomed?"축소 −":"확대 +";
-            screen.scrollLeft=0;screen.scrollTop=0;
-          });
-        });
-        bnjDialog.addEventListener("keydown",function(event){
-          if(event.target.closest(".bnj-compare-screen"))return;
-          if(event.key==="ArrowLeft"||event.key==="ArrowRight"){
-            event.preventDefault();
-            bnjShow((bnjActive+(event.key==="ArrowRight"?1:bnjPairs.length-1))%bnjPairs.length,true);
-          }
-        });
-        bnjClose.addEventListener("click",function(){bnjDialog.close()});
-        bnjDialog.addEventListener("click",function(event){if(event.target===bnjDialog)bnjDialog.close()});
-        bnjDialog.addEventListener("close",function(){document.body.classList.remove("bnj-compare-open")});
-      }
-    })();
+    // BNJ before/after
+    var pairs=[
+      {before:"../pr3_before_exp1.png",after:"../pr3_after_exp1.png",name:"메인페이지",desc:"콘텐츠 표현 영역 확대 · 제품 및 시공사례 중심의 와이드 레이아웃"},
+      {before:"../pr3_before_exp2.png",after:"../pr3_after_exp2.png",name:"회사소개",desc:"이미지와 텍스트 영역 분리 · 기업 소개의 시각적 위계 개선"},
+      {before:"../pr3_before_exp3.png",after:"../pr3_after_exp3.png",name:"제품소개",desc:"제품별 분류 체계 정리 · 카드형 목록과 서브페이지 탐색 개선"}
+    ];
+    var bnj=document.getElementById("bnj-dialog"),tabs=bnj.querySelectorAll("[data-bnj-tab]");
+    function setPair(i){
+      var p=pairs[i];
+      document.getElementById("bnj-before").src=p.before;document.getElementById("bnj-before").alt="비앤제이플러스 리뉴얼 전 "+p.name;
+      document.getElementById("bnj-after").src=p.after;document.getElementById("bnj-after").alt="비앤제이플러스 리뉴얼 후 "+p.name;
+      document.getElementById("bnj-desc").textContent=p.desc;
+      bnj.querySelectorAll(".compare-pane").forEach(function(x){x.scrollTop=0});
+      tabs.forEach(function(t,j){t.setAttribute("aria-selected",String(i===j));t.tabIndex=i===j?0:-1});
+    }
+    tabs.forEach(function(t,i){
+      t.addEventListener("click",function(){setPair(i)});
+      t.addEventListener("keydown",function(e){var k=e.key==="ArrowRight"?1:e.key==="ArrowLeft"?-1:0;if(k){var n=(i+k+tabs.length)%tabs.length;setPair(n);tabs[n].focus()}});
+    });
+    document.querySelectorAll("[data-bnj-open]").forEach(function(b){b.addEventListener("click",function(){setPair(0);open(bnj)})});
+
+    // 요청서 lightbox
+    var lb=document.getElementById("lightbox"),cur=0;
+    var shots=[
+      {src:"../case_mail.png",title:"BEFORE · 이메일 + 워드파일"},
+      {src:"../case_kakao.png",title:"시도 · 카카오톡 안내"},
+      {src:"../case_cr-bl-form.png",title:"해결 · 온라인 요청서"}
+    ];
+    function show(i){cur=(i+shots.length)%shots.length;var s=shots[cur];var img=document.getElementById("lb-img");img.src=s.src;img.alt=s.title;document.getElementById("lb-title").textContent=s.title;document.getElementById("lb-count").textContent=(cur+1)+" / "+shots.length;lb.querySelector(".lightbox-view").scrollTop=0}
+    document.querySelectorAll("[data-lightbox]").forEach(function(b){b.addEventListener("click",function(){show(+b.getAttribute("data-lightbox"));open(lb)})});
+    document.getElementById("lb-prev").addEventListener("click",function(){show(cur-1)});
+    document.getElementById("lb-next").addEventListener("click",function(){show(cur+1)});
+    lb.addEventListener("keydown",function(e){if(e.key==="ArrowLeft")show(cur-1);if(e.key==="ArrowRight")show(cur+1)});
+  })();
   </script>
 </body>
 </html>
