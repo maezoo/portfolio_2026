@@ -289,4 +289,151 @@
       .from(bottom,{opacity:0,y:11,duration:.5},.65);
   })();
 
+  function openDialog(dialog,focusEl){
+    dialog.showModal();
+    document.body.classList.add("dialog-open");
+    if(focusEl)focusEl.focus();
+  }
+  function bindDialogClose(dialog,closeButton){
+    closeButton.addEventListener("click",function(){dialog.close();});
+    dialog.addEventListener("click",function(event){if(event.target===dialog)dialog.close();});
+    dialog.addEventListener("close",function(){document.body.classList.remove("dialog-open");});
+  }
+
+  // PROJECT 03: before/after screenshots with page tabs, scrolling and zoom.
+  // Images load only when the dialog opens (the source PNGs are several MB).
+  (function initBnjCompare(){
+    const dialog=document.getElementById("bnj-compare-dialog");
+    const triggers=document.querySelectorAll("[data-bnj-open]");
+    if(!dialog||!triggers.length||typeof dialog.showModal!=="function")return;
+    const closeButton=document.getElementById("bnj-compare-close");
+    const tabs=Array.from(dialog.querySelectorAll("[data-bnj-tab]"));
+    const description=document.getElementById("bnj-compare-desc");
+    const beforeImage=document.getElementById("bnj-before-image");
+    const afterImage=document.getElementById("bnj-after-image");
+    const beforeScreen=document.getElementById("bnj-before-screen");
+    const afterScreen=document.getElementById("bnj-after-screen");
+    const grid=document.getElementById("bnj-compare-grid");
+    const zoomButtons=Array.from(dialog.querySelectorAll("[data-bnj-zoom]"));
+    const pairs=[
+      {name:"메인페이지",before:"pr3_before_exp1.png",after:"pr3_after_exp1.png",desc:"콘텐츠 표현 영역 확대 · 제품 및 시공사례 중심의 와이드 레이아웃"},
+      {name:"회사소개",before:"pr3_before_exp2.png",after:"pr3_after_exp2.png",desc:"이미지와 텍스트 영역 분리 · 기업 소개의 시각적 위계 개선"},
+      {name:"제품소개",before:"pr3_before_exp3.png",after:"pr3_after_exp3.png",desc:"제품별 분류 체계 정리 · 카드형 목록과 서브페이지 탐색 개선"}
+    ];
+    let active=0;
+    function resetZoom(){
+      [beforeScreen,afterScreen].forEach(function(screen){screen.classList.remove("is-zoomed");screen.scrollTop=0;screen.scrollLeft=0;});
+      zoomButtons.forEach(function(button){button.setAttribute("aria-pressed","false");button.textContent="확대 +";});
+    }
+    function show(index,focusTab){
+      active=(index+pairs.length)%pairs.length;
+      const pair=pairs[active];
+      beforeImage.src=pair.before;
+      beforeImage.alt="비앤제이플러스 리뉴얼 전 "+pair.name;
+      afterImage.src=pair.after;
+      afterImage.alt="비앤제이플러스 리뉴얼 후 "+pair.name;
+      description.textContent=pair.desc;
+      tabs.forEach(function(tab,i){tab.setAttribute("aria-selected",String(i===active));tab.tabIndex=i===active?0:-1;});
+      resetZoom();
+      grid.scrollTop=0;
+      if(focusTab)tabs[active].focus();
+    }
+    triggers.forEach(function(trigger){
+      trigger.addEventListener("click",function(){show(0,false);openDialog(dialog,closeButton);});
+    });
+    tabs.forEach(function(tab){tab.addEventListener("click",function(){show(Number(tab.dataset.bnjTab),true);});});
+    zoomButtons.forEach(function(button){
+      button.addEventListener("click",function(){
+        const screen=button.dataset.bnjZoom==="before"?beforeScreen:afterScreen;
+        const zoomed=screen.classList.toggle("is-zoomed");
+        button.setAttribute("aria-pressed",String(zoomed));
+        button.textContent=zoomed?"축소 −":"확대 +";
+        screen.scrollLeft=0;screen.scrollTop=0;
+      });
+    });
+    dialog.addEventListener("keydown",function(event){
+      if(event.target.closest(".bnj-compare-screen"))return;
+      if(event.key==="ArrowLeft"||event.key==="ArrowRight"){
+        event.preventDefault();
+        show(active+(event.key==="ArrowRight"?1:-1),true);
+      }
+    });
+    bindDialogClose(dialog,closeButton);
+  })();
+
+  // APPROACH: blog skin request-form case, collapsed until asked for.
+  (function initPracticeCase(){
+    const toggle=document.getElementById("practiceCaseToggle");
+    const panel=document.getElementById("practiceCasePanel");
+    if(!toggle||!panel)return;
+    const icon=toggle.querySelector(".practice-case-icon");
+    const reduce=window.matchMedia("(prefers-reduced-motion: reduce)");
+    toggle.addEventListener("click",function(){
+      const open=toggle.getAttribute("aria-expanded")!=="true";
+      toggle.setAttribute("aria-expanded",String(open));
+      icon.textContent=open?"−":"+";
+      if(reduce.matches){
+        panel.hidden=!open;
+        panel.classList.toggle("is-open",open);
+        panel.style.height=open?"auto":"";
+        return;
+      }
+      if(open){
+        panel.hidden=false;
+        panel.style.height="0px";
+        void panel.offsetHeight;
+        panel.classList.add("is-open");
+        panel.style.height=panel.scrollHeight+"px";
+      }else{
+        panel.style.height=panel.getBoundingClientRect().height+"px";
+        void panel.offsetHeight;
+        panel.classList.remove("is-open");
+        panel.style.height="0px";
+      }
+    });
+    panel.addEventListener("transitionend",function(event){
+      if(event.target!==panel||event.propertyName!=="height")return;
+      if(toggle.getAttribute("aria-expanded")==="true"){panel.style.height="auto";}
+      else{panel.hidden=true;panel.style.removeProperty("height");}
+    });
+  })();
+
+  // APPROACH: enlarge the case screenshots with previous/next navigation.
+  (function initCaseLightbox(){
+    const dialog=document.getElementById("case-lightbox");
+    const thumbs=Array.from(document.querySelectorAll("[data-case-image]"));
+    if(!dialog||!thumbs.length||typeof dialog.showModal!=="function")return;
+    const image=document.getElementById("case-lightbox-image");
+    const title=document.getElementById("case-lightbox-title");
+    const count=document.getElementById("case-lightbox-count");
+    const viewer=document.getElementById("case-lightbox-viewer");
+    const prev=document.getElementById("case-lightbox-prev");
+    const next=document.getElementById("case-lightbox-next");
+    const closeButton=document.getElementById("case-lightbox-close");
+    const names=["BEFORE · 이메일 + 워드파일","RESTRUCTURE · 카카오톡 자료 요청","IMPLEMENT · 블로그 스킨 온라인 입력폼"];
+    const total=String(thumbs.length).padStart(2,"0");
+    let active=0;
+    function show(index){
+      active=Math.max(0,Math.min(thumbs.length-1,index));
+      const source=thumbs[active].querySelector("img");
+      image.src=source.getAttribute("src");
+      image.alt=source.alt;
+      title.textContent=names[active]||"";
+      count.textContent=String(active+1).padStart(2,"0")+" / "+total;
+      prev.disabled=active===0;
+      next.disabled=active===thumbs.length-1;
+      viewer.scrollTop=0;viewer.scrollLeft=0;
+    }
+    thumbs.forEach(function(thumb,index){
+      thumb.addEventListener("click",function(){show(index);openDialog(dialog,closeButton);});
+    });
+    prev.addEventListener("click",function(){show(active-1);});
+    next.addEventListener("click",function(){show(active+1);});
+    dialog.addEventListener("keydown",function(event){
+      if(event.key==="ArrowLeft"&&active>0){event.preventDefault();show(active-1);}
+      else if(event.key==="ArrowRight"&&active<thumbs.length-1){event.preventDefault();show(active+1);}
+    });
+    bindDialogClose(dialog,closeButton);
+  })();
+
 })();
