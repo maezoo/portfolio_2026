@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1280">
+<title>자료가 모이지 않는 고객과 일하는 법</title>
+<meta name="claude:search" content="포트폴리오 사이트의 케이스 스터디 페이지입니다. 혼자 늘어난 홈페이지 리뉴얼을 맡으며 입력폼을 시도했다가 효과가 작자, 맞춤 템플릿을 먼저 보여주는 방식으로 제작 과정을 바꾼 이야기와 대표 사례인 웨딩 스튜디오 미리보기 2.5일 제작을 보여줍니다. 흰 바탕의 한 단 읽기 레이아웃에 단계 흐름, 숫자, 화면 목록 표가 있습니다.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@500;700&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.min.css">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#111214);--ink:light-dark(#151515,#ececec);--sub:light-dark(#707070,#979797);--faint:light-dark(#ececec,#26272a);--soft:light-dark(#f5f5f3,#1a1b1e);--acc:light-dark(#2448ff,#7d93ff);--acc-soft:light-dark(#e8ecff,#1e2547)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.85 Pretendard,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;overflow-x:clip;word-break:keep-all;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}a:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}.read{max-width:760px}
+h1,h2,h3,p{margin:0}h1,h2,h3,.quote,.stats b,.nav b{font-family:"Noto Serif KR","Apple Myungjo",serif}h1,h2,h3{letter-spacing:-0.035em;line-height:1.35}
+h2{font-size:clamp(26px,2.8vw,32px);font-weight:700;margin-bottom:24px}
+p+p{margin-top:16px}.sub{color:var(--sub)}
+section{padding-top:120px}
+.num{font-size:15px;font-weight:600;color:var(--acc);margin-bottom:10px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.nav{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);box-shadow:0 1px 0 var(--faint)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:68px;gap:16px;font-size:15px}
+.nav b{font-weight:700}.nav .back{color:var(--sub)}.nav .back:hover{color:var(--ink)}
+</style>
+<header class="nav"><div class="wrap"><a href="index.html"><b>Yeonhee Jin Portfolio</b></a><a class="back" href="index.html#work">← Work</a></div></header>
+
+<style>
+.top{padding:96px 0 0}
+.top .meta1{font-size:15px;color:var(--sub);margin-bottom:20px}
+.top .meta1 b{color:var(--acc);font-weight:600}
+.top h1{font-size:clamp(40px,5.4vw,68px);font-weight:700;line-height:1.15;letter-spacing:-0.05em;max-width:900px}
+.top .lead{font-size:20px;color:var(--sub);margin-top:28px;max-width:720px;line-height:1.7}
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin-top:72px;padding-top:24px;border-top:1px solid var(--ink)}
+.facts dt{font-size:14px;color:var(--sub);margin-bottom:4px}.facts dd{margin:0;font-size:16px;line-height:1.6}
+</style>
+<div class="top"><div class="wrap">
+<p class="meta1"><b>실무</b> · 크레아핏마케팅 · 제작 방식 개선</p>
+<h1>자료가 모이지 않는 고객과<br>일하는 법</h1>
+<p class="lead">혼자 늘어난 리뉴얼을 감당하려고, 자료를 기다리는 대신 업체에 맞는 템플릿을 먼저 만들어 보여주는 방식으로 제작 과정을 바꿨습니다.</p>
+<dl class="facts">
+<div><dt>역할</dt><dd>기획, UI 디자인, 구현, 견적 산정 (단독)</dd></div>
+<div><dt>범위</dt><dd>홈페이지 제작 전반</dd></div>
+<div><dt>대표 사례</dt><dd>웨딩 스튜디오 미리보기, 2.5일</dd></div>
+<div><dt>지금</dt><dd>대부분의 홈페이지를 이 방식으로 진행</dd></div>
+</dl>
+</div></div>
+
+<style>
+.flow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.flow div{border-radius:16px;padding:20px 18px;background:var(--soft);font-size:15px;line-height:1.6}
+.flow b{display:block;font-size:16px;margin-bottom:6px}
+.flow .x{background:transparent;box-shadow:inset 0 0 0 1px var(--faint);color:var(--sub)}
+.flow .x b{color:var(--sub);text-decoration:line-through}
+.flow .on{background:var(--acc);color:#fff}
+</style>
+<section><div class="wrap">
+<h2>한눈에 보기</h2>
+<div class="flow">
+<div><b>상황</b>혼자 맡은 리뉴얼은 늘고, 고객 자료는 모이지 않음</div>
+<div class="x"><b>입력폼</b>수집 방식을 정리했지만 효과가 작았음</div>
+<div><b>문제 재정의</b>받지 않고도 먼저 보여줄 수 있을까</div>
+<div class="on"><b>맞춤 템플릿 먼저</b>업체에 맞는 화면을 먼저 만들어 보여주고 함께 결정</div>
+<div><b>대표 사례</b>웨딩 스튜디오 미리보기 2.5일</div>
+</div>
+</div></section>
+
+<section><div class="wrap read">
+<p class="num">01 상황</p>
+<h2>혼자, 늘어나는 리뉴얼</h2>
+<p>입사했을 때 사수 없이 일주일 교육을 받고 바로 혼자 일했습니다. 회사는 유지보수 중심으로 운영되고 있었는데, 이후 영업 조건으로 홈페이지 리뉴얼 요청이 크게 늘었습니다. 업체마다 새로 만들어야 했고, 기획부터 디자인, 구현까지 모두 혼자 맡아야 했습니다.</p>
+<p>고객은 대부분 영세한 기업과 연세가 있는 자영업자입니다. 회사가 함께 파는 네이버 플레이스 광고가 연결될 곳으로 홈페이지가 필요할 뿐, 홈페이지에서 무엇을 보여줘야 하는지는 크게 고민하지 않는 경우가 많습니다. 제작 자료를 요청해도 잘 모이지 않고, 피드백도 느렸습니다.</p>
+</div></section>
+
+<section><div class="wrap read">
+<p class="num">02 시도</p>
+<h2>입력폼을 만들었지만, 자료는 늘지 않았다</h2>
+<p>처음에는 수집 방식이 문제라고 봤습니다. 이메일과 워드 파일로 받던 자료를 하나의 온라인 입력폼으로 바꿔, 디자인 선택부터 메뉴 구성까지 한 번에 받을 수 있게 했습니다.</p>
+<p>하지만 수집률은 눈에 띄게 오르지 않았습니다. 입력폼을 확인하는 것부터 어려워하는 고객이 많았고, 무엇보다 홈페이지에 대한 필요를 크게 느끼지 않으니 자료를 낼 이유가 없었습니다.</p>
+</div></section>
+
+<style>
+.quote{margin:0;padding:32px 36px;background:var(--acc-soft);border-radius:20px;font-size:clamp(21px,2.2vw,26px);font-weight:600;line-height:1.5;letter-spacing:-0.025em}
+</style>
+<section><div class="wrap read">
+<p class="num">03 문제 재정의</p>
+<h2>질문을 바꿨다</h2>
+<blockquote class="quote">"어떻게 자료를 받을까"가 아니라<br>"받지 않고도 먼저 보여줄 수 있을까"</blockquote>
+<p style="margin-top:24px">고객에게 필요한 건 더 나은 질문지가 아니라, 눈으로 보고 고를 수 있는 결과물이었습니다. 고객의 입력을 기다리는 대신 작동하는 화면을 먼저 만들어 보여주기로 했습니다.</p>
+</div></section>
+
+<style>
+.steps{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:10px;counter-reset:s}
+.steps li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;align-items:start;padding:18px 20px;background:var(--soft);border-radius:14px;font-size:16px;line-height:1.6}
+.steps li::before{counter-increment:s;content:counter(s);width:32px;height:32px;border-radius:50%;background:var(--ink);color:var(--bg);display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700}
+.steps b{display:block}
+.steps span{color:var(--sub);font-size:15px}
+</style>
+<section><div class="wrap read">
+<p class="num">04 바뀐 방식</p>
+<h2>맞춤 템플릿을 먼저 보여준다</h2>
+<ol class="steps">
+<li><div><b>업체 파악</b><span>업종과 고객층을 보고, 레퍼런스나 요구사항이 있으면 함께 정리</span></div></li>
+<li><div><b>맞춤 템플릿 먼저 제작</b><span>메인부터 작동하는 화면으로 만들어 방향을 잡음</span></div></li>
+<li><div><b>보고 고르기</b><span>고객이 화면을 직접 보며 바꿀 것과 남길 것을 결정</span></div></li>
+<li><div><b>범위와 견적 확정</b><span>화면을 기준으로 제작 범위와 견적을 정하고 완성</span></div></li>
+</ol>
+<p style="margin-top:24px">이후 들어오는 홈페이지 제작은 대부분 이 방식으로 진행하고 있습니다.</p>
+</div></section>
+
+<style>
+.case{background:var(--soft);margin-top:120px;padding:96px 0 104px}
+.case section{padding-top:72px}.case section:first-of-type{padding-top:0}
+.shot{margin-top:40px;border-radius:20px;aspect-ratio:16/8;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:6px;background:var(--bg);color:var(--sub);font-size:15px;text-align:center;padding:24px;box-shadow:inset 0 0 0 1.5px var(--faint)}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin:8px 0 56px}
+.stats div{padding-top:20px;border-top:1px solid var(--ink)}
+.stats b{display:block;font-size:clamp(36px,4vw,50px);font-weight:700;line-height:1;letter-spacing:-0.04em}
+.stats span{display:block;margin-top:10px;font-size:15px;color:var(--sub)}
+.stats div:first-child b{color:var(--acc)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px}
+.two h3{font-size:18px;margin-bottom:12px}
+table{width:100%;border-collapse:collapse}
+th,td{text-align:left;padding:12px 10px;border-bottom:1px solid var(--faint);font-size:15px;line-height:1.5;vertical-align:top}
+th{font-size:14px;color:var(--sub);font-weight:500;border-bottom-color:var(--ink)}
+td:first-child,th:first-child{padding-left:0}
+td:first-child{color:var(--sub);white-space:nowrap}
+.list{margin:0;padding:0;list-style:none}
+.list li{padding:14px 0;border-bottom:1px solid var(--faint);font-size:15px;line-height:1.6}
+.list li b{display:block;font-size:16px;margin-bottom:2px}
+.how{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:10px}
+.how li{display:grid;grid-template-columns:9em minmax(0,1fr);gap:16px;padding:16px 20px;background:var(--bg);border-radius:14px;font-size:15px;line-height:1.6}
+</style>
+<div class="case">
+<section><div class="wrap">
+<p class="num">05 대표 사례</p>
+<h2 style="font-size:clamp(30px,3.4vw,42px);margin-bottom:16px">웨딩 스튜디오, 요구사항을 2.5일 만에 작동하는 화면으로</h2>
+<p class="sub read">웨딩 스튜디오의 리뉴얼 문의를 받았습니다. 고객이 레퍼런스와 요구사항을 정해 준 상태에서, 그 내용을 바로 화면으로 옮겨 견적과 계약을 판단하는 기준으로 쓰도록 미리보기 사이트를 만들었습니다. 현재 계약 검토 단계입니다.</p>
+<div class="shot" role="img" aria-label="미리보기 화면 캡처 자리"><b style="color:var(--ink)">미리보기 메인 화면 캡처</b>PC와 모바일 화면을 나란히 넣을 자리</div>
+</div></section>
+
+<section><div class="wrap">
+<div class="stats">
+<div><b>2.5일</b><span>기획부터 구현까지</span></div>
+<div><b>11</b><span>화면 (목록·상세·등록 포함)</span></div>
+<div><b>5</b><span>공통 UI 컴포넌트</span></div>
+<div><b>2</b><span>포트폴리오 게시판</span></div>
+</div>
+<div class="two">
+<div>
+<h3>화면 구성</h3>
+<table>
+<thead><tr><th>메뉴</th><th>화면</th></tr></thead>
+<tbody>
+<tr><td>Main</td><td>메인 (풀스크린 히어로 슬라이드, 포트폴리오 연결)</td></tr>
+<tr><td>About</td><td>스튜디오 소개, 작가 소개 (작가별 프로필과 SNS)</td></tr>
+<tr><td>Snap</td><td>포트폴리오 목록, 상세, 등록</td></tr>
+<tr><td>Film</td><td>영상 포트폴리오 목록, 상세, 등록</td></tr>
+<tr><td>Product</td><td>상품 및 가격 안내</td></tr>
+<tr><td>Reservation</td><td>상담예약 신청</td></tr>
+</tbody>
+</table>
+</div>
+<div>
+<h3>설계하며 정한 것</h3>
+<ul class="list">
+<li><b>웨딩홀·작가별로 찾기</b>예비 부부가 자신의 웨딩홀이나 원하는 작가의 사진을 바로 찾을 수 있게, 포트폴리오에 검색과 분류를 넣었습니다.</li>
+<li><b>고객이 직접 올릴 수 있게</b>스튜디오가 사진과 영상을 스스로 등록·수정할 수 있도록 게시판을 구성하고, 가격표도 이미지가 아닌 HTML로 만들었습니다.</li>
+<li><b>CMS 제약 안에서</b>FTP·DB 접근이 제한된 임대형 CMS에서 가능한 범위를 먼저 확인하고, 기존 소스와 충돌하지 않는 독립형 구조로 만들었습니다.</li>
+<li><b>예시 이미지로 분위기 먼저</b>미리보기 단계라 레퍼런스의 분위기에 맞는 예시 이미지를 골라 배치했습니다.</li>
+</ul>
+</div>
+</div>
+</div></section>
+
+<section><div class="wrap read">
+<h3 style="font-size:22px;margin-bottom:16px">어떻게 2.5일이 가능했나</h3>
+<p class="sub" style="margin-bottom:16px">레퍼런스에서 고객의 의도를 읽고, 메인 페이지부터 작동하는 화면으로 만든 뒤 섹션 단위로 다듬었습니다. AI로 만드는 속도를 높이고, 무엇을 남기고 뺄지는 직접 정했습니다.</p>
+<ol class="how">
+<li><b>의도 파악</b><span>레퍼런스를 분석해 웨딩 스튜디오가 보여주고 싶은 것을 정리</span></li>
+<li><b>메인부터</b><span>메인 페이지를 먼저 작동하는 코드로 만들어 방향 확인</span></li>
+<li><b>섹션별 다듬기</b><span>레이아웃, 여백, 등장 효과를 섹션 단위로 수정</span></li>
+<li><b>UX 검토</b><span>과하거나 불필요한 요소, 빠진 요소를 점검하고 반영 여부 결정</span></li>
+<li><b>적용 검토</b><span>CMS 환경에서 가능한지, 이미지 용량과 트래픽은 괜찮은지 확인</span></li>
+</ol>
+</div></section>
+</div>
+
+<section><div class="wrap read">
+<p class="num">06 배운 것</p>
+<h2>말보다 화면이 빠른 기준이 된다</h2>
+<p>입력폼은 실패에 가까웠지만, 덕분에 이 고객들에게 필요한 건 더 나은 질문지가 아니라 눈으로 보고 고를 수 있는 결과물이라는 걸 알게 됐습니다.</p>
+<p>레퍼런스와 요구사항이 있는 경우에도, 고객이 그것을 실제 화면으로 상상하기는 어렵습니다. 웨딩 스튜디오 건에서도 글로 된 견적서보다 작동하는 미리보기가 범위를 정하는 데 훨씬 빠른 기준이 됐습니다.</p>
+</div></section>
+
+<style>
+.next{margin-top:120px;border-top:1px solid var(--faint)}
+.next .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding-top:32px;padding-bottom:64px;font-weight:600}
+.next .go{color:var(--acc)}
+</style>
+<nav class="next" aria-label="다른 페이지"><div class="wrap"><a href="index.html#work" class="sub">← Work</a><a class="go" href="index.html#process">Process 보기 →</a></div></nav>
+
+</body>
+</html>
