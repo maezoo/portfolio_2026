@@ -42,7 +42,7 @@ h1,h2,h3,p{margin:0}
 <header class="nav" id="nav"><div class="wrap">
 <a class="logo" href="#top">Yeonhee Jin Portfolio</a>
 <a class="mail" href="mailto:aa00456@naver.com">aa00456@naver.com</a>
-<nav class="menu" id="menu" aria-label="Main menu"><a href="#projects">Projects</a><a href="#process">Process</a><a href="#ai">With AI</a><a href="#experience">Experience</a><a href="#contact">Contact</a></nav>
+<nav class="menu" id="menu" aria-label="Main menu"><a href="#projects">Projects</a><a href="#process">Process</a><a href="#experience">Experience</a><a href="#contact">Contact</a></nav>
 </div></header>
 
 <style>
@@ -213,14 +213,14 @@ a.bc:hover .go{color:var(--acc);border-color:var(--acc)}
 <div class="frame"><img src="img/p01.jpg" alt="블로그 스킨 제작 요청서 화면" loading="lazy"></div>
 <div class="info"><span class="no">01</span><div><p class="k">실무</p><p class="ln">오지 않는 자료에 멈춰 있던 제작</p><p class="t">홈페이지 제작 방식 개선</p></div><span></span><span class="go">케이스 보기 →</span></div>
 </a>
-<div class="bc off">
+<div class="bc off" id="p02">
 <div class="frame"><img src="img/p02.jpg" alt="동감 행정사사무소 리디자인 화면" loading="lazy"></div>
 <div class="info"><span class="no">02</span><div><p class="k">개인 프로젝트</p><p class="ln">찾고 나서도 상담까지 닿지 않던 서비스</p><p class="t">동감 행정사사무소 리디자인</p></div><span></span><span class="go">정리 중</span></div>
 </div>
 </div>
 <div class="oth">
 <ul class="ol" id="ol">
-<li class="orow">
+<li class="orow" id="r03">
 <button class="oh" type="button" aria-expanded="false" aria-controls="op03"><span class="no">03</span><span class="ln">한눈에 들어오지 않던 회사의 서비스</span><span class="t">크레아핏마케팅 홈페이지 리뉴얼</span><span class="k">실무</span><span class="pm" aria-hidden="true"></span></button>
 <div class="opn" id="op03" role="region"><div class="opi"><div class="obody">
 <div class="dev" role="img" aria-label="크레아핏마케팅 리뉴얼 화면을 모니터와 휴대폰 목업에 담은 이미지">
@@ -237,7 +237,7 @@ a.bc:hover .go{color:var(--acc);border-color:var(--acc)}
 </div>
 </div></div></div>
 </li>
-<li class="orow">
+<li class="orow" id="r04">
 <button class="oh" type="button" aria-expanded="false" aria-controls="op04"><span class="no">04</span><span class="ln">좁은 화면에 갇혀 있던 제품과 시공사례</span><span class="t">비앤제이플러스 홈페이지 리뉴얼</span><span class="k">실무</span><span class="pm" aria-hidden="true"></span></button>
 <div class="opn" id="op04" role="region"><div class="opi"><div class="obody">
 
@@ -357,67 +357,77 @@ a.bc:hover .go{color:var(--acc);border-color:var(--acc)}
 
 <div class="bento">
 <div class="bt k1"><span class="n">01</span><h3>먼저 읽는 제약</h3><p>요구사항과 기존 환경, 구현 범위를 확인해, 개발 단계에서 막힐 위험을 줄입니다.</p></div>
-<a class="bt k2" href="wedding.html"><span class="n">02</span><h3>코드로 그리는 시안</h3><p>개발 전에 실제 화면으로 띄워, 정지된 시안에서는 보이지 않던 흐름까지 확인합니다.</p><span class="go">사례 보기 →</span></a>
+<a class="bt k2" href="wedding.html"><span class="n">02</span><h3>코드로 그리는 시안</h3><p>개발 전에 AI로 실제 화면을 띄워, 정지된 시안에서는 보이지 않던 흐름까지 확인합니다.</p><span class="go">사례 보기 →</span></a>
 <div class="bt k3"><span class="n">03</span><h3>덜고 채우기</h3><p>사용자에게 필요한지, 맥락에 맞는지를 기준으로 화면의 균형을 맞춥니다.</p></div>
 <div class="bt k4"><span class="n">04</span><h3>픽셀 단위의 마감</h3><p>디자인 디테일부터 페이지 간 흐름까지, 작은 어긋남조차 잡아냅니다.</p></div>
 </div>
 </section></div>
-<div class="wrap"><section class="sec proc" id="ai">
-<div class="tit"><h2><span>With AI</span></h2><small>AI 활용 방식</small></div>
-<p class="lead"><span class="ln"><span>AI로 빠르게 구현하고,</span></span><span class="ln"><span>판단으로 완성합니다.</span></span></p>
-<table class="cmp">
-<thead><tr><th>단계</th><th>AI</th><th>판단</th></tr></thead>
-<tbody>
-<tr><td>의도 파악</td><td class="ai">레퍼런스 분석, 요구사항 정리</td><td>고객이 실제로 원하는 것, 제작 범위</td></tr>
-<tr><td>구조</td><td class="ai">메뉴·콘텐츠 배치 대안</td><td>페이지 구조와 사용자 동선</td></tr>
-<tr><td>첫 화면</td><td class="ai">메인 페이지 코드 생성</td><td>방향이 맞는지 브라우저에서 확인</td></tr>
-<tr><td>다듬기</td><td class="ai">섹션별 레이아웃, 등장 효과</td><td>여백, 폰트, 색, 반응형</td></tr>
-<tr><td>UX 검토</td><td class="ai">과하거나 빠진 요소 점검</td><td>남길 것과 뺄 것</td></tr>
-<tr><td>적용</td><td class="ai">기능 구현 방안</td><td>실제 환경에서 구현되는지</td></tr>
-</tbody>
-</table>
-<p class="tools"><span>Tools</span>Claude · ChatGPT · Gemini</p>
-</section></div>
+
 
 <style>
 .ex{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:80px}
 .ex h3{font-family:var(--it);font-weight:400;font-size:30px;margin-bottom:12px}
-.ex .blk+.blk{margin-top:56px}
+.ex{margin-top:72px;row-gap:72px}
+.ex .blk+.blk{margin-top:0}
+.car .r{grid-template-columns:160px minmax(0,1fr);padding:26px 0}
+.car b{font-family:var(--ser);font-weight:700;font-size:22px;letter-spacing:-0.03em}
+.car .role{margin-left:12px;font-size:14px;color:var(--acc);font-weight:600}
+.car ul{margin:12px 0 0;padding:0;list-style:none;display:grid;gap:6px}
+.car li{position:relative;padding-left:14px;color:var(--sub);line-height:1.65}
+.car li::before{content:"";position:absolute;left:0;top:.75em;width:4px;height:4px;border-radius:50%;background:var(--sub)}
+.car li em{font-style:normal;margin-left:8px;font-size:13px;font-weight:600;color:var(--ink)}
+.cs .cd{margin:0;color:var(--ink)}
+.evl{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:4px}
+.evl li{display:flex;gap:10px;align-items:baseline;font-size:14px;color:var(--sub);line-height:1.6}
+.evl a{font-family:var(--it);font-style:italic;font-size:15px;color:var(--acc);border-bottom:1px solid transparent;padding:0 2px;transition:border-color .2s}
+.evl a:hover{border-color:var(--acc)}
+.car .note{margin-top:10px;font-size:13px}
 .r{display:grid;grid-template-columns:140px minmax(0,1fr);gap:24px;padding:18px 0;border-top:1px solid var(--line);font-size:15px}
 .r .d{color:var(--sub);font-size:14px}
 .r b{font-weight:600}
 .r p{color:var(--sub);margin-top:4px}
 </style>
 <div class="wrap"><section class="sec" id="experience">
-<div class="tit"><h2><span>Experience</span></h2><small>경력 · 스킬 · 자격</small></div>
-<div class="ex">
-<div>
-<div class="blk">
+<div class="tit"><h2><span>Experience</span></h2><small>경력 · 역량 · 교육 · 자격</small></div>
+<div class="blk car">
 <h3>Career</h3>
-<div class="r"><span class="d">2025.07 — 현재</span><div><b>크레아핏마케팅 · 웹 퍼블리셔</b><p>홈페이지 기획, UI 디자인, 반응형 구현, 유지보수<br>시안 우선 제작 방식으로 제작 과정 개선<br>요구사항 검토, 제작 범위·견적 산정</p></div></div>
-<div class="r"><span class="d">2025.05 — 07</span><div><b>왓이즈 · 웹 퍼블리셔</b><p>홈페이지 유지보수, 반응형 퍼블리싱<br>회사 폐업 후 업무 이관으로 크레아핏마케팅 합류</p></div></div>
+<div class="r"><span class="d">2025.07 — 현재</span><div><b>크레아핏마케팅</b><span class="role">대리 · 웹 퍼블리셔</span><ul>
+<li>반응형 홈페이지 제작 <em>16건 · 신규 3건, 전면 리뉴얼 10건, 부분 리뉴얼 3건</em></li>
+<li>CMS 소스 커스터마이징으로 기능 구현, 운영 사이트 유지보수</li>
+<li>고객 문의 대응, 요구사항 검토와 작업 범위·견적 산정</li>
+<li>네이버 블로그 홈페이지형 스킨 제작 <em>20건 · 채택 15건, 자사 5건</em></li>
+</ul></div></div>
+<div class="r"><span class="d">2025.05 — 07</span><div><b>왓이즈</b><span class="role">사원 · 웹 퍼블리셔</span><ul>
+<li>반응형 홈페이지 제작과 유지보수</li>
+<li>고객 문의 대응, 요구사항 검토</li>
+<li>팝업·배너·블로그 등 운영 콘텐츠 제작</li>
+<li>네이버 블로그 홈페이지형 스킨 제작 <em>2건</em></li>
+</ul><p class="note">회사 폐업에 따라 업무 이관, 크레아핏마케팅 합류</p></div></div>
+</div>
+<div class="ex">
+<div class="blk">
+<h3>Core Skills</h3>
+<div class="r cs"><span class="d">UI Design</span><div><p class="cd">화면 구성 · 시각적 위계 · 반응형 레이아웃</p><ul class="evl"><li><a href="#r03" data-op="r03">03</a>노후화된 디자인을 서비스 중심으로 재정비</li><li><a href="#r04" data-op="r04">04</a>좁은 콘텐츠 영역을 와이드 레이아웃으로 확장</li></ul></div></div>
+<div class="r cs"><span class="d">Information<br>Architecture</span><div><p class="cd">메뉴·콘텐츠 구조 설계 · 탐색 흐름</p><ul class="evl"><li><a href="#p02">02</a>상담까지 이어지도록 서비스 정보 구조 재설계</li><li><a href="#r04" data-op="r04">04</a>제품 분류와 메뉴 구조 재정비</li></ul></div></div>
+<div class="r cs"><span class="d">Prototyping &amp;<br>Interaction</span><div><p class="cd">코드 기반 시안 · 인터랙션 구현</p><ul class="evl"><li><a href="wedding.html">01</a>견적용 시안 2.5일, 화면 11개</li><li><a href="#r03" data-op="r03">03</a>잠재 고객이 체감하도록 인터랙션과 화면 전환 설계</li></ul></div></div>
+</div>
+<div class="blk">
+<h3>Tools</h3>
+<div class="r"><span class="d">Design</span><div>Figma · Photoshop · Illustrator</div></div>
+<div class="r"><span class="d">Development</span><div>HTML · CSS/SCSS · JavaScript · GSAP · Git</div></div>
+<div class="r"><span class="d">Web Operations</span><div>WordPress · CMS</div></div>
+<div class="r"><span class="d">AI</span><div>Claude · ChatGPT · Gemini</div></div>
 </div>
 <div class="blk">
 <h3>Education</h3>
-<div class="r"><span class="d">2024</span><div>UI/UX 디자인 · 웹퍼블리셔 실무 과정</div></div>
-<div class="r"><span class="d">2014</span><div>계명문화대학교 패션디자인과 졸업</div></div>
-</div>
-</div>
-<div>
-<div class="blk">
-<h3>Skills</h3>
-<div class="r"><span class="d">Design</span><div>Figma, Photoshop, Illustrator</div></div>
-<div class="r"><span class="d">Build</span><div>HTML, CSS/SCSS, JavaScript, jQuery, GSAP, Swiper, AOS</div></div>
-<div class="r"><span class="d">Version</span><div>Git, GitHub</div></div>
-<div class="r"><span class="d">Operation</span><div>WordPress, 임대형 CMS, 호스팅, DNS/SSL</div></div>
-<div class="r"><span class="d">AI</span><div>Claude, ChatGPT, Gemini</div></div>
+<div class="r"><span class="d">2024.03 — 07</span><div><b>그린컴퓨터아트학원</b><p>UI/UX 디자이너를 위한 웹디자인(Figma) &amp; 웹퍼블리셔 실무 양성 과정 수료</p></div></div>
+<div class="r"><span class="d">2012.03 — 2014.02</span><div><b>계명문화대학교</b><p>패션디자인과 졸업</p></div></div>
 </div>
 <div class="blk">
-<h3>Certificate</h3>
+<h3>Certifications &amp; Language</h3>
 <div class="r"><span class="d">2026.01</span><div>웹디자인개발기능사 필기 합격</div></div>
-<div class="r"><span class="d">2023.10</span><div>컴퓨터활용능력 2급</div></div>
 <div class="r"><span class="d">2023.03</span><div>TOEIC Speaking IH</div></div>
-</div>
+<div class="r"><span class="d">2016.10 — 2017.09</span><div>캐나다 워킹홀리데이</div></div>
 </div>
 </div>
 </section></div>
@@ -452,10 +462,12 @@ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const ptabs=[...document.querySelectorAll('.ptl [role=tab]')];
 function ptSel(t){ptabs.forEach(x=>{const on=x===t;x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1;$(x.getAttribute('aria-controls')).hidden=!on})}
 ptabs.forEach((t,i)=>{t.addEventListener('click',()=>ptSel(t));t.addEventListener('keydown',e=>{if(e.key!=='ArrowRight'&&e.key!=='ArrowLeft')return;e.preventDefault();const n=ptabs[(i+(e.key==='ArrowRight'?1:ptabs.length-1))%ptabs.length];ptSel(n);n.focus()})});
+
+document.querySelectorAll('.evl a[data-op]').forEach(a=>a.addEventListener('click',e=>{const r=document.getElementById(a.dataset.op);if(!r)return;e.preventDefault();if(!r.classList.contains('open'))r.querySelector('.oh').click();setTimeout(()=>r.scrollIntoView({behavior:'smooth',block:'start'}),50)}));
 // nav active + to-top (works without GSAP)
 const links=[...document.querySelectorAll('#menu a')];
 const navObs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id))}),{rootMargin:'-40% 0px -55% 0px'});
-['projects','process','ai','experience','contact'].forEach(id=>navObs.observe($(id)));
+['projects','process','experience','contact'].forEach(id=>navObs.observe($(id)));
 const heroObs=new IntersectionObserver(([e])=>{$('totop').classList.toggle('show',!e.isIntersecting);if(e.isIntersecting)links.forEach(a=>a.classList.remove('on'))},{threshold:.2});
 heroObs.observe($('top'));
 $('totop').addEventListener('click',()=>window.scrollTo({top:0,behavior:reduce?'auto':'smooth'}));
