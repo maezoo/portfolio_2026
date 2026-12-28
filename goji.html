@@ -62,6 +62,7 @@ section{padding-top:120px}
 .duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;margin-top:56px}.duo .fig{margin:0}
 .mix{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,1fr);gap:32px;margin-top:56px;align-items:stretch}.mix .fig{margin:0;display:flex;flex-direction:column}.mix .fr{flex:1}
 .mix .fr.mo{padding:clamp(20px,2vw,32px) clamp(20px,2vw,32px) 0;position:relative}.mix .fr.mo img{position:absolute;left:clamp(20px,2vw,32px);width:calc(100% - 2*clamp(20px,2vw,32px))}
+.ph .fr{height:560px}.ph .fr img{width:min(320px,100%);margin:0 auto}
 .sb{margin-top:72px}.sb h3{font-size:22px;margin-bottom:14px}
 .rows{list-style:none;margin:40px 0 0;padding:0;border-top:1px solid var(--ink)}
 .rows li{display:grid;grid-template-columns:minmax(0,1fr) 40px minmax(0,1.2fr);gap:24px;align-items:center;padding:22px 0;border-bottom:1px solid var(--faint);line-height:1.6}
@@ -91,9 +92,12 @@ section{padding-top:120px}
 <p class="num">01 상황</p>
 <h2>영업 중인데, 영업하는지 묻는 홈페이지</h2>
 <p>청양구기자농협은 이름만으로 신뢰를 얻는 곳이지만, 홈페이지는 그렇지 못했습니다. 화면이 오래된 탓에 게시판에는 "여기 영업하나요?"라는 글까지 올라와 있었습니다.</p>
-<p>PC 홈페이지와 쇼핑몰 위주의 모바일 홈페이지가 따로 운영됐고, 서브페이지의 내용은 대부분 이미지여서 작은 화면에서 읽거나 수정하기 어려웠습니다.</p>
+<p>PC 홈페이지와 쇼핑몰 위주의 모바일 홈페이지가 따로 운영됐습니다. PC 서브페이지는 내용 대부분이 이미지여서 작은 화면에서 읽거나 수정하기 어려웠고, 모바일은 별도의 디자인 없이 글자만 옮겨져 있었습니다.</p>
 </div>
-<figure class="fig"><div class="fr"><img src="img/p00_before.jpg" alt="리뉴얼 전 청양구기자농협 메인 화면" loading="lazy"></div><figcaption>리뉴얼 전 메인. 쇼핑몰 입구가 그림 사이에 묻혀 있고, 제품 목록에는 가격이 없음</figcaption></figure>
+<div class="mix">
+<figure class="fig"><div class="fr"><img src="img/p00_before.jpg" alt="리뉴얼 전 청양구기자농협 메인 화면" loading="lazy"></div><figcaption>리뉴얼 전 PC 메인. 쇼핑몰 입구가 그림 사이에 묻혀 있고, 제품 목록에는 가격이 없음</figcaption></figure>
+<figure class="fig"><div class="fr mo"><img src="img/p00_before_mo.jpg" alt="리뉴얼 전 청양구기자농협 모바일 메인 화면" loading="lazy"></div><figcaption>리뉴얼 전 모바일. PC와 별도로 운영된 쇼핑몰 화면</figcaption></figure>
+</div>
 <div class="read sb">
 <h3>재촉 대신, 결정할 수 있는 화면을</h3>
 <p>2025년 12월 회사에서 이미지 시안을 보내고 이듬해 3월까지 확인을 거듭 요청했지만 방향은 정해지지 않았습니다. 같은 요청을 되풀이하는 대신 2026년 10월 작동하는 화면을 먼저 만들어 전달했고, 약 한 달 만에 진행이 확정돼 12월 오픈으로 이어졌습니다.</p>
@@ -131,12 +135,16 @@ section{padding-top:120px}
 </div>
 <ul class="rows">
 <li><span>따로 운영되던 PC와 모바일</span><span aria-hidden="true">→</span><b>반응형 홈페이지 하나로 통합</b></li>
-<li><span>이미지로 올라가 있던 서브페이지 내용</span><span aria-hidden="true">→</span><b>전부 텍스트로 옮기고 레이아웃 재설계</b></li>
+<li><span>이미지로 올라가 있던 PC 서브페이지 내용</span><span aria-hidden="true">→</span><b>전부 텍스트로 옮기고 레이아웃 재설계</b></li>
 <li><span>기존 서브 내비게이션</span><span aria-hidden="true">→</span><b>전체 메뉴를 한 번에 보여주는 메가 메뉴</b></li>
 </ul>
-<div class="mix">
-<figure class="fig"><div class="fr"><img src="img/p00_usage.jpg" alt="텍스트로 다시 구성한 구기자 이용 페이지" loading="lazy"></div><figcaption>이미지였던 내용을 텍스트로 재구성한 구기자 이용 페이지</figcaption></figure>
-<figure class="fig"><div class="fr mo"><img src="img/p00_mo2.jpg" alt="모바일 구매 섹션" loading="lazy"></div><figcaption>모바일 구매 섹션</figcaption></figure>
+<div class="duo">
+<figure class="fig"><div class="fr"><img src="img/p00_usage_before.jpg" alt="리뉴얼 전 구기자 이용 페이지" loading="lazy"></div><figcaption>리뉴얼 전 구기자 이용. 본문 전체가 이미지 한 장</figcaption></figure>
+<figure class="fig"><div class="fr"><img src="img/p00_usage.jpg" alt="텍스트로 다시 구성한 구기자 이용 페이지" loading="lazy"></div><figcaption>리뉴얼 후. 12가지 이용법을 텍스트로 옮기고 항목별로 구분</figcaption></figure>
+</div>
+<div class="duo ph">
+<figure class="fig"><div class="fr"><img src="img/p00_mo_usage.jpg" alt="모바일 구기자 이용 페이지" loading="lazy"></div><figcaption>같은 페이지의 모바일 화면</figcaption></figure>
+<figure class="fig"><div class="fr"><img src="img/p00_mo2.jpg" alt="모바일 구매 섹션" loading="lazy"></div><figcaption>모바일 구매 섹션</figcaption></figure>
 </div>
 <div class="read sb">
 <h3>필요할 때만 펼쳐지는 퀵메뉴</h3>
