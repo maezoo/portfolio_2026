@@ -40,26 +40,31 @@ section{padding-top:120px}
 .top .lead{font-size:20px;color:var(--sub);margin-top:28px;max-width:720px;line-height:1.7}
 .facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin-top:72px;padding-top:24px;border-top:1px solid var(--ink)}
 .facts dt{font-size:14px;color:var(--sub);margin-bottom:4px}.facts dd{margin:0;font-size:16px;line-height:1.6}
-.top .wrap{display:grid;grid-template-columns:minmax(0,1fr) clamp(400px,33vw,480px);gap:48px;align-items:end}
-.top h1{font-size:clamp(40px,4.7vw,68px)}
-.inf{margin:0 0 4px}
-.inf div{display:grid;grid-template-columns:88px minmax(0,1fr);align-items:baseline;padding:6px 0;line-height:1.6}
-.inf dt{font-size:16px;color:var(--sub)}.inf dd{margin:0;font-size:18px;font-weight:600;letter-spacing:-0.02em}
-.top~section:first-of-type{padding-top:120px}
+.top h1{font-size:clamp(40px,5.4vw,68px)}
+.meta{list-style:none;display:flex;flex-wrap:wrap;gap:8px 0;margin:80px 0 0;padding:0;font-size:16px;line-height:1.6;letter-spacing:-0.02em}
+.meta li{display:flex;align-items:center}
+.meta span{margin-right:10px;color:var(--sub)}
+.meta li+li::before{content:"";width:1px;height:14px;margin:0 clamp(12px,1.25vw,20px);background:light-dark(#cfcfcf,#3d3f45)}
+.top~section:first-of-type{padding-top:28px}
+.hero{--p:clamp(80px,9.7vw,140px);display:grid;gap:24px;background:light-dark(#e9ecf2,#1d2029);border-radius:4px 4px 0 0;padding:64px var(--p) 0;overflow:hidden}
+.hero .fig{margin:0}.hero .fr{padding:0;background:none;border-radius:8px 8px 0 0;overflow:visible}
+.hero .fr img{display:block;width:100%;aspect-ratio:16/8.6;object-fit:cover;object-position:top;border-radius:8px 8px 0 0;box-shadow:0 18px 50px rgba(20,30,60,.18)}
+.hero.two{--p:64px;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);align-items:end}
+.hero.two .fig:first-child img{aspect-ratio:16/10}.hero.two .fig:last-child img{aspect-ratio:16/9.6}
 </style>
 <div class="top"><div class="wrap">
 <div>
 <p class="meta1"><b>실무</b> · 크레아핏마케팅 · 홈페이지 리뉴얼</p>
 <h1>믿고 찾아온 고객이<br>주문까지 망설이지 않도록</h1>
 <p class="lead">청양구기자농협 홈페이지를 전면 리뉴얼하며 기업 소개보다 구매를 앞에 두고, 주문한 뒤의 조회와 취소까지 흐름을 정비했습니다.</p>
+<ul class="meta">
+<li><span>역할</span>기획, 콘텐츠 재구성, UI 디자인, 퍼블리싱</li>
+<li><span>참여</span>단독</li>
+<li><span>기간</span>2026.10 — 12</li>
+<li><span>환경</span>애니빌드(임대형 CMS), 스크립트에 AI 활용</li>
+<li><a class="lk" href="http://www.cygugija.co.kr/main">운영 중인 홈페이지 ↗</a></li>
+</ul>
 </div>
-<dl class="inf">
-<div><dt>역할</dt><dd>기획, 콘텐츠 재구성, UI 디자인, 퍼블리싱</dd></div>
-<div><dt>참여</dt><dd>단독</dd></div>
-<div><dt>기간</dt><dd>2026.10 — 12</dd></div>
-<div><dt>환경</dt><dd>애니빌드(임대형 CMS), 스크립트에 AI 활용</dd></div>
-<div><dt>지금</dt><dd>운영 중 · <a class="lk" href="http://www.cygugija.co.kr/main">실제 홈페이지 ↗</a></dd></div>
-</dl>
 </div></div>
 
 <style>
@@ -71,29 +76,34 @@ section{padding-top:120px}
 .duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;margin-top:56px}.duo .fig{margin:0}
 .mix{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,1fr);gap:32px;margin-top:56px;align-items:stretch}.mix .fig{margin:0;display:flex;flex-direction:column}.mix .fr{flex:1}
 .mix .fr.mo{padding:clamp(20px,2vw,32px) clamp(20px,2vw,32px) 0;position:relative}.mix .fr.mo img{position:absolute;left:clamp(20px,2vw,32px);width:calc(100% - 2*clamp(20px,2vw,32px))}
-.ph .fr{height:560px}.ph .fr img{width:min(320px,100%);margin:0 auto}
+.mix.tri{grid-template-columns:minmax(0,2.3fr) minmax(0,2.3fr) minmax(0,1fr)}
 .sb{margin-top:72px}.sb h3{font-size:22px;margin-bottom:14px}
 .rows{list-style:none;margin:40px 0 0;padding:0;border-top:1px solid var(--ink)}
 .rows li{display:grid;grid-template-columns:minmax(0,1fr) 40px minmax(0,1.2fr);gap:24px;align-items:center;padding:22px 0;border-bottom:1px solid var(--faint);line-height:1.6}
 .rows li span:first-child{color:var(--sub);font-size:16px}.rows li span:nth-child(2){color:var(--sub);text-align:center}.rows b{font-weight:600;font-size:17px}
 </style>
 <style>
-.rw{margin:0;padding-top:56px;border-top:1px solid var(--ink);display:grid;gap:44px}
-.rw div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,5fr);align-items:baseline}
-.rw dt{font-size:16px;font-weight:600;color:var(--sub)}
-.rw dd{margin:0;font:500 clamp(24px,1.95vw,28px)/1.4 "Noto Serif KR","Apple Myungjo",serif;letter-spacing:-0.035em}
-.rw .on dt,.rw .on dd{color:var(--acc)}.rw .on dd{font-weight:700}
-.rw .do dd{font:400 20px/1.6 Pretendard,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;letter-spacing:-0.02em}
+.jd{background:light-dark(#16171b,#1a1c21);color:#fff;border-radius:0 0 4px 4px;padding:72px clamp(64px,9.7vw,140px) 76px}
+.jd.two{padding-left:64px;padding-right:64px}
+.jd p{margin:0;font-size:18px;font-weight:600;color:#93a5ff}
+.jd strong{display:block;margin-top:16px;font:700 clamp(40px,3.7vw,52px)/1.4 "Noto Serif KR","Apple Myungjo",serif;letter-spacing:-0.045em}
+.pt{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:48px;margin:60px 0 0}
+.pt dt{font-size:16px;color:#a5a7ae}
+.pt dd{margin:10px 0 0;font-size:18px;line-height:1.65;letter-spacing:-0.02em}
 .vh{position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 </style>
 <section><div class="wrap">
 <h2 class="vh">한눈에 보기</h2>
-<dl class="rw">
+<div class="hero"><div class="fig"><div class="fr"><img src="img/p00.jpg" alt="리뉴얼한 청양구기자농협 메인 화면"></div><figcaption hidden>리뉴얼한 메인. 제품 버튼에만 붉은색을 사용</figcaption></div></div>
+<div class="jd">
+<p>판단</p>
+<strong>이미 믿고 들어온 고객에게는<br>소개보다 구매가 먼저</strong>
+<dl class="pt">
 <div><dt>문제</dt><dd>영업하는지 묻는 글까지 올라온 오래된 홈페이지</dd></div>
-<div class="on"><dt>판단</dt><dd>이미 믿고 들어온 고객에게는 소개보다 구매가 먼저</dd></div>
-<div class="do"><dt>한 일</dt><dd>구매 섹션을 앞으로, PC와 모바일은 하나로, 비회원 주문 조회까지 정비</dd></div>
-<div><dt>결과</dt><dd>첫 화면부터 주문 조회까지 이어지는 홈페이지로 2026년 12월 오픈</dd></div>
+<div><dt>한 일</dt><dd>구매 섹션을 앞으로, PC와 모바일은 하나로, 비회원 주문 조회까지 정비</dd></div>
+<div><dt>결과</dt><dd>주문 조회까지 이어지는 홈페이지로<br>2026년 12월 오픈</dd></div>
 </dl>
+</div>
 </div></section>
 
 <section><div class="wrap">
@@ -130,9 +140,9 @@ section{padding-top:120px}
 <h2>버튼을 지나쳐도 제품에 닿는 순서</h2>
 <p>첫 화면에는 '제품 둘러보기'를 가장 눈에 띄는 색으로 두었습니다. 버튼을 지나치는 경우까지 고려해, 보통 기업 소개가 놓이는 바로 다음 자리에 구매 섹션을 배치했습니다. 스크롤만 내려도 제품과 가격이 보입니다. 상품은 판매량을 기준으로 배열해, 많이 찾는 제품이 먼저 보이게 했습니다.</p>
 </div>
-<div class="duo">
-<figure class="fig"><div class="fr"><img src="img/p00.jpg" alt="제품 둘러보기 버튼이 있는 첫 화면" loading="lazy"></div><figcaption>첫 화면. 제품 버튼에만 붉은색을 사용</figcaption></figure>
-<figure class="fig"><div class="fr"><img src="img/p00_product.jpg" alt="첫 화면 바로 아래 구매 섹션" loading="lazy"></div><figcaption>바로 다음 섹션. 제품과 가격을 함께 노출</figcaption></figure>
+<div class="mix">
+<figure class="fig"><div class="fr"><img src="img/p00_product.jpg" alt="첫 화면 바로 아래 구매 섹션" loading="lazy"></div><figcaption>첫 화면 바로 다음 섹션. 제품과 가격을 함께 노출</figcaption></figure>
+<figure class="fig"><div class="fr mo"><img src="img/p00_mo2.jpg" alt="모바일 구매 섹션" loading="lazy"></div><figcaption>모바일 구매 섹션</figcaption></figure>
 </div>
 </div></section>
 
@@ -147,13 +157,10 @@ section{padding-top:120px}
 <li><span>이미지로 올라가 있던 PC 서브페이지 내용</span><span aria-hidden="true">→</span><b>전부 텍스트로 옮기고 레이아웃 재설계</b></li>
 <li><span>기존 서브 내비게이션</span><span aria-hidden="true">→</span><b>전체 메뉴를 한 번에 보여주는 메가 메뉴</b></li>
 </ul>
-<div class="duo">
+<div class="mix tri">
 <figure class="fig"><div class="fr"><img src="img/p00_usage_before.jpg" alt="리뉴얼 전 구기자 이용 페이지" loading="lazy"></div><figcaption>리뉴얼 전 구기자 이용. 본문 전체가 이미지 한 장</figcaption></figure>
 <figure class="fig"><div class="fr"><img src="img/p00_usage.jpg" alt="텍스트로 다시 구성한 구기자 이용 페이지" loading="lazy"></div><figcaption>리뉴얼 후. 12가지 이용법을 텍스트로 옮기고 항목별로 구분</figcaption></figure>
-</div>
-<div class="duo ph">
-<figure class="fig"><div class="fr"><img src="img/p00_mo_usage.jpg" alt="모바일 구기자 이용 페이지" loading="lazy"></div><figcaption>같은 페이지의 모바일 화면</figcaption></figure>
-<figure class="fig"><div class="fr"><img src="img/p00_mo2.jpg" alt="모바일 구매 섹션" loading="lazy"></div><figcaption>모바일 구매 섹션</figcaption></figure>
+<figure class="fig"><div class="fr mo"><img src="img/p00_mo_usage.jpg" alt="모바일 구기자 이용 페이지" loading="lazy"></div><figcaption>같은 페이지의 모바일 화면</figcaption></figure>
 </div>
 <div class="read sb">
 <h3>필요할 때만 펼쳐지는 퀵메뉴</h3>

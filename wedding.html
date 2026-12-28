@@ -40,45 +40,54 @@ section{padding-top:120px}
 .top .lead{font-size:20px;color:var(--sub);margin-top:28px;max-width:720px;line-height:1.7}
 .facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin-top:72px;padding-top:24px;border-top:1px solid var(--ink)}
 .facts dt{font-size:14px;color:var(--sub);margin-bottom:4px}.facts dd{margin:0;font-size:16px;line-height:1.6}
-.top .wrap{display:grid;grid-template-columns:minmax(0,1fr) clamp(400px,33vw,480px);gap:48px;align-items:end}
-.top h1{font-size:clamp(40px,4.7vw,68px)}
-.inf{margin:0 0 4px}
-.inf div{display:grid;grid-template-columns:88px minmax(0,1fr);align-items:baseline;padding:6px 0;line-height:1.6}
-.inf dt{font-size:16px;color:var(--sub)}.inf dd{margin:0;font-size:18px;font-weight:600;letter-spacing:-0.02em}
-.top~section:first-of-type{padding-top:120px}
+.top h1{font-size:clamp(40px,5.4vw,68px)}
+.meta{list-style:none;display:flex;flex-wrap:wrap;gap:8px 0;margin:80px 0 0;padding:0;font-size:16px;line-height:1.6;letter-spacing:-0.02em}
+.meta li{display:flex;align-items:center}
+.meta span{margin-right:10px;color:var(--sub)}
+.meta li+li::before{content:"";width:1px;height:14px;margin:0 clamp(12px,1.25vw,20px);background:light-dark(#cfcfcf,#3d3f45)}
+.top~section:first-of-type{padding-top:28px}
+.hero{--p:clamp(80px,9.7vw,140px);display:grid;gap:24px;background:light-dark(#e9ecf2,#1d2029);border-radius:4px 4px 0 0;padding:64px var(--p) 0;overflow:hidden}
+.hero .fig{margin:0}.hero .fr{padding:0;background:none;border-radius:8px 8px 0 0;overflow:visible}
+.hero .fr img{display:block;width:100%;aspect-ratio:16/8.6;object-fit:cover;object-position:top;border-radius:8px 8px 0 0;box-shadow:0 18px 50px rgba(20,30,60,.18)}
+.hero.two{--p:64px;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);align-items:end}
+.hero.two .fig:first-child img{aspect-ratio:16/10}.hero.two .fig:last-child img{aspect-ratio:16/9.6}
 </style>
 <div class="top"><div class="wrap">
 <div>
 <p class="meta1"><b>실무</b> · 크레아핏마케팅 · 제작 방식 개선</p>
 <h1>자료가 모이지 않는 고객과<br>일하는 법</h1>
 <p class="lead">혼자 늘어난 리뉴얼을 감당하려고, 자료를 기다리는 대신 업체에 맞는 템플릿을 먼저 만들어 보여주는 방식으로 제작 과정을 바꿨습니다.</p>
+<ul class="meta">
+<li><span>역할</span>기획, UI 디자인, 구현(AI 활용), 견적 산정</li>
+<li><span>참여</span>단독</li>
+<li><span>범위</span>홈페이지 제작 전반</li>
+<li><span>대표 사례</span>청양구기자농협, 웨딩 스튜디오</li>
+</ul>
 </div>
-<dl class="inf">
-<div><dt>역할</dt><dd>기획, UI 디자인, 구현(AI 활용), 견적 산정</dd></div>
-<div><dt>참여</dt><dd>단독</dd></div>
-<div><dt>범위</dt><dd>홈페이지 제작 전반</dd></div>
-<div><dt>대표 사례</dt><dd>청양구기자농협, 웨딩 스튜디오</dd></div>
-<div><dt>지금</dt><dd>대부분의 홈페이지에 적용 중</dd></div>
-</dl>
 </div></div>
 
 <style>
-.rw{margin:0;padding-top:56px;border-top:1px solid var(--ink);display:grid;gap:44px}
-.rw div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,5fr);align-items:baseline}
-.rw dt{font-size:16px;font-weight:600;color:var(--sub)}
-.rw dd{margin:0;font:500 clamp(24px,1.95vw,28px)/1.4 "Noto Serif KR","Apple Myungjo",serif;letter-spacing:-0.035em}
-.rw .on dt,.rw .on dd{color:var(--acc)}.rw .on dd{font-weight:700}
-.rw .do dd{font:400 20px/1.6 Pretendard,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;letter-spacing:-0.02em}
+.jd{background:light-dark(#16171b,#1a1c21);color:#fff;border-radius:0 0 4px 4px;padding:72px clamp(64px,9.7vw,140px) 76px}
+.jd.two{padding-left:64px;padding-right:64px}
+.jd p{margin:0;font-size:18px;font-weight:600;color:#93a5ff}
+.jd strong{display:block;margin-top:16px;font:700 clamp(40px,3.7vw,52px)/1.4 "Noto Serif KR","Apple Myungjo",serif;letter-spacing:-0.045em}
+.pt{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:48px;margin:60px 0 0}
+.pt dt{font-size:16px;color:#a5a7ae}
+.pt dd{margin:10px 0 0;font-size:18px;line-height:1.65;letter-spacing:-0.02em}
 .vh{position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 </style>
 <section><div class="wrap">
 <h2 class="vh">한눈에 보기</h2>
-<dl class="rw">
+<div class="hero two"><div class="fig"><div class="fr"><img src="img/p00_before.jpg" alt="리뉴얼 전 청양구기자농협 메인 화면"></div><figcaption hidden>리뉴얼 전 메인</figcaption></div><div class="fig"><div class="fr"><img src="img/p00.jpg" alt="리뉴얼 후 청양구기자농협 메인 화면"></div><figcaption hidden>작동하는 화면으로 먼저 제안해 오픈한 메인</figcaption></div></div>
+<div class="jd two">
+<p>판단</p>
+<strong>묻기 전에,<br>작동하는 화면을 먼저 보여주기</strong>
+<dl class="pt">
 <div><dt>문제</dt><dd>자료도 답도 오지 않아 멈춰 있던 제작</dd></div>
-<div class="on"><dt>판단</dt><dd>묻기 전에, 작동하는 화면을 먼저 보여주기</dd></div>
-<div class="do"><dt>한 일</dt><dd>효과가 작았던 입력폼 대신, 업체별 맞춤 템플릿을 먼저 제작</dd></div>
+<div><dt>한 일</dt><dd>효과가 작았던 입력폼 대신, 업체별 맞춤 템플릿을 먼저 제작</dd></div>
 <div><dt>결과</dt><dd>9개월 넘게 멈춘 리뉴얼을 한 달 만에 확정</dd></div>
 </dl>
+</div>
 </div></section>
 
 <section><div class="wrap"><div class="read">
@@ -128,7 +137,6 @@ section{padding-top:120px}
 .case{background:var(--soft);margin-top:120px;padding:96px 0 104px}.case section{padding-top:0}
 .case .facts{margin-top:48px}
 .lk{font-weight:600;border-bottom:1px solid var(--ink);padding-bottom:1px}.lk:hover{color:var(--acc);border-color:var(--acc)}
-.ba{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;margin-top:56px}
 .fig{margin:0}.fig figcaption{margin-top:14px;font-size:15px;color:var(--sub)}
 .fr{background:light-dark(#e2e6ee,#1d2029);border-radius:4px;padding:clamp(24px,3vw,48px) clamp(24px,3vw,48px) 0;overflow:hidden}
 .fr img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top;display:block;border-radius:6px 6px 0 0;box-shadow:0 18px 50px rgba(20,30,60,.16),0 0 0 1px rgba(20,30,60,.06)}
@@ -151,10 +159,6 @@ section{padding-top:120px}
 <div><dt>2026.11</dt><dd>진행 확정</dd></div>
 <div><dt>2026.12</dt><dd>오픈</dd></div>
 </dl>
-<div class="ba">
-<figure class="fig"><div class="fr"><img src="img/p00_before.jpg" alt="리뉴얼 전 청양구기자농협 메인 화면" loading="lazy"></div><figcaption>리뉴얼 전 메인</figcaption></figure>
-<figure class="fig"><div class="fr"><img src="img/p00.jpg" alt="리뉴얼 후 청양구기자농협 메인 화면" loading="lazy"></div><figcaption>오픈한 메인</figcaption></figure>
-</div>
 <p style="margin-top:40px"><a class="lk" href="goji.html">화면을 설계한 과정 보기 →</a></p>
 </div></section>
 </div>

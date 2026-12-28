@@ -40,26 +40,31 @@ section{padding-top:120px}
 .top .lead{font-size:20px;color:var(--sub);margin-top:28px;max-width:720px;line-height:1.7}
 .facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin-top:72px;padding-top:24px;border-top:1px solid var(--ink)}
 .facts dt{font-size:14px;color:var(--sub);margin-bottom:4px}.facts dd{margin:0;font-size:16px;line-height:1.6}
-.top .wrap{display:grid;grid-template-columns:minmax(0,1fr) clamp(400px,33vw,480px);gap:48px;align-items:end}
-.top h1{font-size:clamp(40px,4.7vw,68px)}
-.inf{margin:0 0 4px}
-.inf div{display:grid;grid-template-columns:88px minmax(0,1fr);align-items:baseline;padding:6px 0;line-height:1.6}
-.inf dt{font-size:16px;color:var(--sub)}.inf dd{margin:0;font-size:18px;font-weight:600;letter-spacing:-0.02em}
-.top~section:first-of-type{padding-top:120px}
+.top h1{font-size:clamp(40px,5.4vw,68px)}
+.meta{list-style:none;display:flex;flex-wrap:wrap;gap:8px 0;margin:80px 0 0;padding:0;font-size:16px;line-height:1.6;letter-spacing:-0.02em}
+.meta li{display:flex;align-items:center}
+.meta span{margin-right:10px;color:var(--sub)}
+.meta li+li::before{content:"";width:1px;height:14px;margin:0 clamp(12px,1.25vw,20px);background:light-dark(#cfcfcf,#3d3f45)}
+.top~section:first-of-type{padding-top:28px}
+.hero{--p:clamp(80px,9.7vw,140px);display:grid;gap:24px;background:light-dark(#e9ecf2,#1d2029);border-radius:4px 4px 0 0;padding:64px var(--p) 0;overflow:hidden}
+.hero .fig{margin:0}.hero .fr{padding:0;background:none;border-radius:8px 8px 0 0;overflow:visible}
+.hero .fr img{display:block;width:100%;aspect-ratio:16/8.6;object-fit:cover;object-position:top;border-radius:8px 8px 0 0;box-shadow:0 18px 50px rgba(20,30,60,.18)}
+.hero.two{--p:64px;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);align-items:end}
+.hero.two .fig:first-child img{aspect-ratio:16/10}.hero.two .fig:last-child img{aspect-ratio:16/9.6}
 </style>
 <div class="top"><div class="wrap">
 <div>
 <p class="meta1"><b>개인 프로젝트</b> · 동감 행정사사무소 리디자인</p>
 <h1>찾고 나서도<br>상담까지 닿지 않던 서비스</h1>
 <p class="lead">원하는 업무를 찾은 뒤에도 무엇을 준비해야 하는지 알기 어려웠던 행정사사무소 홈페이지를, 상황을 확인하고 상담으로 이어지는 흐름으로 다시 설계했습니다.</p>
+<ul class="meta">
+<li><span>역할</span>문제 분석, 정보구조, UI 디자인, 구현</li>
+<li><span>참여</span>단독</li>
+<li><span>환경</span>HTML, CSS, JavaScript, 구현에 AI 활용</li>
+<li><span>구분</span>실제 미적용 개선안</li>
+<li><a class="lk" href="https://maezoo.github.io/business-web-system/">프로토타입 보기 ↗</a></li>
+</ul>
 </div>
-<dl class="inf">
-<div><dt>구분</dt><dd>개인 프로젝트, 실제 미적용 개선안</dd></div>
-<div><dt>역할</dt><dd>문제 분석, 정보구조, UI 디자인, 구현</dd></div>
-<div><dt>참여</dt><dd>단독</dd></div>
-<div><dt>환경</dt><dd>HTML, CSS, JavaScript, 구현에 AI 활용</dd></div>
-<div><dt>결과물</dt><dd>23개 화면 · <a class="lk" href="https://maezoo.github.io/business-web-system/">프로토타입 보기 ↗</a></dd></div>
-</dl>
 </div></div>
 
 <style>
@@ -78,22 +83,27 @@ section{padding-top:120px}
 .rows.two li{grid-template-columns:minmax(0,1fr) minmax(0,3fr)}.rows.two li span{color:var(--ink);font-size:17px;text-align:left}
 </style>
 <style>
-.rw{margin:0;padding-top:56px;border-top:1px solid var(--ink);display:grid;gap:44px}
-.rw div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,5fr);align-items:baseline}
-.rw dt{font-size:16px;font-weight:600;color:var(--sub)}
-.rw dd{margin:0;font:500 clamp(24px,1.95vw,28px)/1.4 "Noto Serif KR","Apple Myungjo",serif;letter-spacing:-0.035em}
-.rw .on dt,.rw .on dd{color:var(--acc)}.rw .on dd{font-weight:700}
-.rw .do dd{font:400 20px/1.6 Pretendard,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;letter-spacing:-0.02em}
+.jd{background:light-dark(#16171b,#1a1c21);color:#fff;border-radius:0 0 4px 4px;padding:72px clamp(64px,9.7vw,140px) 76px}
+.jd.two{padding-left:64px;padding-right:64px}
+.jd p{margin:0;font-size:18px;font-weight:600;color:#93a5ff}
+.jd strong{display:block;margin-top:16px;font:700 clamp(40px,3.7vw,52px)/1.4 "Noto Serif KR","Apple Myungjo",serif;letter-spacing:-0.045em}
+.pt{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:48px;margin:60px 0 0}
+.pt dt{font-size:16px;color:#a5a7ae}
+.pt dd{margin:10px 0 0;font-size:18px;line-height:1.65;letter-spacing:-0.02em}
 .vh{position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 </style>
 <section><div class="wrap">
 <h2 class="vh">한눈에 보기</h2>
-<dl class="rw">
+<div class="hero"><div class="fig"><div class="fr"><img src="img/p02_services.jpg" alt="분야별로 정리한 서비스 화면"></div><figcaption hidden>서비스 화면. 분야를 모르는 경우의 선택지도 함께 배치</figcaption></div></div>
+<div class="jd">
+<p>판단</p>
+<strong>사무소의 업무 분류보다<br>이용자의 목적이 먼저</strong>
+<dl class="pt">
 <div><dt>문제</dt><dd>업무를 찾은 뒤에도 막막했던 준비 과정</dd></div>
-<div class="on"><dt>판단</dt><dd>사무소의 업무 분류보다 이용자의 목적이 먼저</dd></div>
-<div class="do"><dt>한 일</dt><dd>메뉴를 서비스, 업무사례, 상담, 소개로 재편하고 5단계 상담 설계</dd></div>
+<div><dt>한 일</dt><dd>메뉴를 서비스, 업무사례, 상담, 소개로 재편하고 5단계 상담 설계</dd></div>
 <div><dt>결과물</dt><dd>상담까지 이어지는 23개 화면의 프로토타입</dd></div>
 </dl>
+</div>
 </div></section>
 
 <section><div class="wrap">
@@ -138,10 +148,9 @@ section{padding-top:120px}
 <li><span>따로 운영되던 해결사례와 갤러리</span><span aria-hidden="true">→</span><b>분야별로 골라 보는 업무사례 하나로 통합</b></li>
 </ul>
 <div class="duo">
-<figure class="fig"><div class="fr"><img src="img/p02_services.jpg" alt="분야별로 정리한 서비스 화면" loading="lazy"></div><figcaption>서비스 화면. 분야를 모르는 경우의 선택지도 함께 배치</figcaption></figure>
 <figure class="fig"><div class="fr"><img src="img/p02_detail.jpg" alt="서류별 설명을 덧붙인 구비서류 체크리스트" loading="lazy"></div><figcaption>구비서류 체크리스트. 서류마다 무엇을 확인해야 하는지 함께 안내</figcaption></figure>
-</div>
 <figure class="fig"><div class="fr"><img src="img/p02_cases.jpg" alt="분야별 필터가 있는 업무사례 화면" loading="lazy"></div><figcaption>업무사례. 분야를 골라 비슷한 사례를 한곳에서 비교</figcaption></figure>
+</div>
 </div></section>
 
 <section><div class="wrap">
