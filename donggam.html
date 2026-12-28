@@ -40,14 +40,23 @@ section{padding-top:120px}
 .top .lead{font-size:20px;color:var(--sub);margin-top:28px;max-width:720px;line-height:1.7}
 .facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin-top:72px;padding-top:24px;border-top:1px solid var(--ink)}
 .facts dt{font-size:14px;color:var(--sub);margin-bottom:4px}.facts dd{margin:0;font-size:16px;line-height:1.6}
+.top .wrap{display:grid;grid-template-columns:minmax(0,1fr) clamp(400px,33vw,480px);gap:48px;align-items:end}
+.top h1{font-size:clamp(40px,4.7vw,68px)}
+.inf{margin:0 0 4px}
+.inf div{display:grid;grid-template-columns:88px minmax(0,1fr);align-items:baseline;padding:6px 0;line-height:1.6}
+.inf dt{font-size:16px;color:var(--sub)}.inf dd{margin:0;font-size:18px;font-weight:600;letter-spacing:-0.02em}
+.top~section:first-of-type{padding-top:120px}
 </style>
 <div class="top"><div class="wrap">
+<div>
 <p class="meta1"><b>개인 프로젝트</b> · 동감 행정사사무소 리디자인</p>
 <h1>찾고 나서도<br>상담까지 닿지 않던 서비스</h1>
 <p class="lead">원하는 업무를 찾은 뒤에도 무엇을 준비해야 하는지 알기 어려웠던 행정사사무소 홈페이지를, 상황을 확인하고 상담으로 이어지는 흐름으로 다시 설계했습니다.</p>
-<dl class="facts">
-<div><dt>구분</dt><dd>개인 프로젝트, 실제 사이트에는 적용되지 않은 개선안</dd></div>
-<div><dt>역할</dt><dd>문제 분석, 정보구조, UI 디자인, 프로토타입 구현 (단독)</dd></div>
+</div>
+<dl class="inf">
+<div><dt>구분</dt><dd>개인 프로젝트, 실제 미적용 개선안</dd></div>
+<div><dt>역할</dt><dd>문제 분석, 정보구조, UI 디자인, 구현</dd></div>
+<div><dt>참여</dt><dd>단독</dd></div>
 <div><dt>환경</dt><dd>HTML, CSS, JavaScript, 구현에 AI 활용</dd></div>
 <div><dt>결과물</dt><dd>23개 화면 · <a class="lk" href="https://maezoo.github.io/business-web-system/">프로토타입 보기 ↗</a></dd></div>
 </dl>
@@ -69,22 +78,22 @@ section{padding-top:120px}
 .rows.two li{grid-template-columns:minmax(0,1fr) minmax(0,3fr)}.rows.two li span{color:var(--ink);font-size:17px;text-align:left}
 </style>
 <style>
-.flow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
-.flow div{border-radius:16px;padding:20px 18px;background:var(--soft);font-size:15px;line-height:1.6}
-.flow b{display:block;font-size:16px;margin-bottom:6px}
-.flow .x{background:transparent;box-shadow:inset 0 0 0 1px var(--faint);color:var(--sub)}
-.flow .x b{color:var(--sub);text-decoration:line-through}
-.flow .on{background:var(--acc);color:#fff}
+.rw{margin:0;padding-top:56px;border-top:1px solid var(--ink);display:grid;gap:44px}
+.rw div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,5fr);align-items:baseline}
+.rw dt{font-size:16px;font-weight:600;color:var(--sub)}
+.rw dd{margin:0;font:500 clamp(24px,1.95vw,28px)/1.4 "Noto Serif KR","Apple Myungjo",serif;letter-spacing:-0.035em}
+.rw .on dt,.rw .on dd{color:var(--acc)}.rw .on dd{font-weight:700}
+.rw .do dd{font:400 20px/1.6 Pretendard,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;letter-spacing:-0.02em}
+.vh{position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 </style>
 <section><div class="wrap">
-<h2>한눈에 보기</h2>
-<div class="flow">
-<div><b>문제</b>업무는 찾아도 해당 여부와 준비할 내용은 알기 어려움</div>
-<div><b>근거</b>기존 화면, 문의게시판, 검색 결과, 업무사례 관찰</div>
-<div class="on"><b>기준 전환</b>사무소의 업무 분류에서 이용자의 목적으로</div>
-<div><b>구조</b>서비스, 업무사례, 상담, 소개의 네 갈래로 정리</div>
-<div><b>상담</b>빈 게시판 대신 다섯 단계의 질문</div>
-</div>
+<h2 class="vh">한눈에 보기</h2>
+<dl class="rw">
+<div><dt>문제</dt><dd>업무를 찾은 뒤에도 막막했던 준비 과정</dd></div>
+<div class="on"><dt>판단</dt><dd>사무소의 업무 분류보다 이용자의 목적이 먼저</dd></div>
+<div class="do"><dt>한 일</dt><dd>메뉴를 서비스, 업무사례, 상담, 소개로 재편하고 5단계 상담 설계</dd></div>
+<div><dt>결과물</dt><dd>상담까지 이어지는 23개 화면의 프로토타입</dd></div>
+</dl>
 </div></section>
 
 <section><div class="wrap">
@@ -121,7 +130,7 @@ section{padding-top:120px}
 <div class="read">
 <p class="num">03 설계</p>
 <h2>업무 분류에서 이용 목적으로</h2>
-<p>메뉴를 다듬는 데 그치지 않고, 무엇을 서비스로 보고 무엇을 참고 정보로 볼지부터 다시 나눴습니다. 처벌 기준이나 구제 조건은 독립된 메뉴가 아니라 음주운전 구제를 검토할 때 필요한 정보로 보았습니다.</p>
+<p>메뉴를 다듬는 데 그치지 않고, 무엇을 서비스로 보고 무엇을 참고 정보로 볼지부터 다시 나눴습니다. 전체 메뉴는 서비스, 업무사례, 상담, 소개의 네 갈래로 정리했습니다. 처벌 기준이나 구제 조건은 독립된 메뉴가 아니라 음주운전 구제를 검토할 때 필요한 정보로 보았습니다.</p>
 </div>
 <ul class="rows">
 <li><span>처벌·벌금·구제 조건이 각각의 메뉴로 존재</span><span aria-hidden="true">→</span><b>음주운전 구제 페이지 안으로 통합</b></li>
