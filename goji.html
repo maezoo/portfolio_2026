@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1280">
+<title>믿고 찾아온 고객이 주문까지 망설이지 않도록</title>
+<meta name="description" content="청양구기자농협 홈페이지 리뉴얼 케이스 스터디. 기업 소개보다 구매를 앞에 두고, 비회원 주문 조회와 취소까지 정리한 과정.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@500;700&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.min.css">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#111214);--ink:light-dark(#151515,#ececec);--sub:light-dark(#707070,#979797);--faint:light-dark(#ececec,#26272a);--soft:light-dark(#f5f5f3,#1a1b1e);--acc:light-dark(#2448ff,#7d93ff);--acc-soft:light-dark(#e8ecff,#1e2547)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.85 Pretendard,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;overflow-x:clip;word-break:keep-all;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}a:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+.wrap{max-width:1680px;margin:0 auto;padding:0 clamp(32px,4.5vw,96px)}.read{max-width:760px}
+h1,h2,h3,p{margin:0}h1,h2,h3,.quote,.stats b,.nav b{font-family:"Noto Serif KR","Apple Myungjo",serif}h1,h2,h3{letter-spacing:-0.035em;line-height:1.35}
+h2{font-size:clamp(26px,2.8vw,32px);font-weight:700;margin-bottom:24px}
+p+p{margin-top:16px}.sub{color:var(--sub)}
+section{padding-top:120px}
+.num{font-size:15px;font-weight:600;color:var(--acc);margin-bottom:10px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.logo span{font-weight:400;color:var(--sub)}.logo b{font-weight:700;color:var(--ink)}
+</style>
+</head>
+<body>
+
+<style>
+.nav{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);box-shadow:0 1px 0 var(--faint)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:68px;gap:16px;font-size:15px}
+.nav b{font-weight:700}.nav .back{color:var(--sub)}.nav .back:hover{color:var(--ink)}
+</style>
+<header class="nav"><div class="wrap"><a class="logo" href="index.html"><span>Portfolio by</span> <b>Yeonhee Jin</b></a><a class="back" href="index.html#projects">← Work</a></div></header>
+
+<style>
+.top{padding:96px 0 0}
+.top .meta1{font-size:15px;color:var(--sub);margin-bottom:20px}
+.top .meta1 b{color:var(--acc);font-weight:600}
+.top h1{font-size:clamp(40px,5.4vw,68px);font-weight:700;line-height:1.15;letter-spacing:-0.05em;max-width:900px}
+.top .lead{font-size:20px;color:var(--sub);margin-top:28px;max-width:720px;line-height:1.7}
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin-top:72px;padding-top:24px;border-top:1px solid var(--ink)}
+.facts dt{font-size:14px;color:var(--sub);margin-bottom:4px}.facts dd{margin:0;font-size:16px;line-height:1.6}
+</style>
+<div class="top"><div class="wrap">
+<p class="meta1"><b>실무</b> · 크레아핏마케팅 · 홈페이지 리뉴얼</p>
+<h1>믿고 찾아온 고객이<br>주문까지 망설이지 않도록</h1>
+<p class="lead">청양구기자농협 홈페이지를 전면 리뉴얼하며 기업 소개보다 구매를 앞에 두고, 주문한 뒤의 조회와 취소까지 흐름을 정비했습니다.</p>
+<dl class="facts">
+<div><dt>역할</dt><dd>기획, UI 디자인, 콘텐츠 재구성, 반응형 퍼블리싱 (단독)</dd></div>
+<div><dt>기간</dt><dd>2026.10 — 12</dd></div>
+<div><dt>환경</dt><dd>임대형 CMS(애니빌드), 스크립트 구현에 AI 활용</dd></div>
+<div><dt>지금</dt><dd>운영 중 · <a class="lk" href="http://www.cygugija.co.kr/main">실제 홈페이지 ↗</a></dd></div>
+</dl>
+</div></div>
+
+<style>
+.lk{font-weight:600;border-bottom:1px solid var(--ink);padding-bottom:1px}.lk:hover{color:var(--acc);border-color:var(--acc)}
+.fig{margin:56px 0 0}
+.fig figcaption,.cap{margin-top:14px;font-size:15px;color:var(--sub)}
+.fr{background:light-dark(#e9ecf2,#1d2029);border-radius:4px;padding:clamp(24px,3vw,48px) clamp(24px,3vw,48px) 0;overflow:hidden}
+.fr img{width:100%;display:block;border-radius:6px 6px 0 0;box-shadow:0 18px 50px rgba(20,30,60,.16),0 0 0 1px rgba(20,30,60,.06)}
+.duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;margin-top:56px}.duo .fig{margin:0}
+.mix{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,1fr);gap:32px;margin-top:56px;align-items:stretch}.mix .fig{margin:0;display:flex;flex-direction:column}.mix .fr{flex:1}
+.mix .fr.mo{padding:clamp(20px,2vw,32px) clamp(20px,2vw,32px) 0;position:relative}.mix .fr.mo img{position:absolute;left:clamp(20px,2vw,32px);width:calc(100% - 2*clamp(20px,2vw,32px))}
+.sb{margin-top:72px}.sb h3{font-size:22px;margin-bottom:14px}
+.rows{list-style:none;margin:40px 0 0;padding:0;border-top:1px solid var(--ink)}
+.rows li{display:grid;grid-template-columns:minmax(0,1fr) 40px minmax(0,1.2fr);gap:24px;align-items:center;padding:22px 0;border-bottom:1px solid var(--faint);line-height:1.6}
+.rows li span:first-child{color:var(--sub);font-size:16px}.rows li span:nth-child(2){color:var(--sub);text-align:center}.rows b{font-weight:600;font-size:17px}
+</style>
+<style>
+.flow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.flow div{border-radius:16px;padding:20px 18px;background:var(--soft);font-size:15px;line-height:1.6}
+.flow b{display:block;font-size:16px;margin-bottom:6px}
+.flow .x{background:transparent;box-shadow:inset 0 0 0 1px var(--faint);color:var(--sub)}
+.flow .x b{color:var(--sub);text-decoration:line-through}
+.flow .on{background:var(--acc);color:#fff}
+</style>
+<section><div class="wrap">
+<h2>한눈에 보기</h2>
+<div class="flow">
+<div><b>상황</b>오래된 화면 탓에 운영 여부를 묻는 글까지 올라옴</div>
+<div><b>판단</b>방문 목적은 기업 탐색이 아니라 구매</div>
+<div class="on"><b>구매를 앞으로</b>첫 화면의 제품 버튼, 바로 아래 구매 섹션</div>
+<div><b>구조 통합</b>PC와 모바일을 반응형 하나로, 이미지 속 글을 텍스트로</div>
+<div><b>주문 이후</b>비회원 조회와 취소, 자주 묻는 질문 정비</div>
+</div>
+</div></section>
+
+<section><div class="wrap">
+<div class="read">
+<p class="num">01 상황</p>
+<h2>영업 중인데, 영업하는지 묻는 홈페이지</h2>
+<p>청양구기자농협은 이름만으로 신뢰를 얻는 곳이지만, 홈페이지는 그렇지 못했습니다. 화면이 오래된 탓에 게시판에는 "여기 영업하나요?"라는 글까지 올라와 있었습니다.</p>
+<p>PC 홈페이지와 쇼핑몰 위주의 모바일 홈페이지가 따로 운영됐고, 서브페이지의 내용은 대부분 이미지여서 작은 화면에서 읽거나 수정하기 어려웠습니다.</p>
+</div>
+<figure class="fig"><div class="fr"><img src="img/p00_before.jpg" alt="리뉴얼 전 청양구기자농협 메인 화면" loading="lazy"></div><figcaption>리뉴얼 전 메인. 쇼핑몰 입구가 그림 사이에 묻혀 있고, 제품 목록에는 가격이 없음</figcaption></figure>
+<div class="read sb">
+<h3>재촉 대신, 결정할 수 있는 화면을</h3>
+<p>2025년 12월 회사에서 이미지 시안을 보내고 이듬해 3월까지 확인을 거듭 요청했지만 방향은 정해지지 않았습니다. 같은 요청을 되풀이하는 대신 2026년 10월 작동하는 화면을 먼저 만들어 전달했고, 약 한 달 만에 진행이 확정돼 12월 오픈으로 이어졌습니다.</p>
+<p><a class="lk" href="wedding.html">제작 방식을 바꾼 과정 보기 →</a></p>
+</div>
+</div></section>
+
+<style>
+.quote{margin:0;padding:32px 36px;background:var(--acc-soft);border-radius:20px;font-size:clamp(21px,2.2vw,26px);font-weight:600;line-height:1.5;letter-spacing:-0.025em}
+</style>
+<section><div class="wrap"><div class="read">
+<p class="num">02 판단</p>
+<h2>신뢰를 설득할 필요는 없었다</h2>
+<blockquote class="quote">농협을 이미 믿고 들어온 사람에게는<br>기업 소개보다 구매가 먼저다</blockquote>
+<p style="margin-top:24px">기업 홈페이지는 대개 회사 소개로 시작합니다. 하지만 이곳은 화면이 낡은 상태에서도 주문이 이어지고 있었습니다. 방문자 대부분이 농협이라는 이름을 알고 제품을 사러 들어온다고 보았습니다. 소개를 앞세우면 이미 믿고 있는 내용을 다시 읽게 할 뿐이라, 화면의 우선순위를 구매에 맞췄습니다.</p>
+</div></div></section>
+
+<section><div class="wrap">
+<div class="read">
+<p class="num">03 메인 화면</p>
+<h2>버튼을 지나쳐도 제품에 닿는 순서</h2>
+<p>첫 화면에는 '제품 둘러보기'를 가장 눈에 띄는 색으로 두었습니다. 버튼을 지나치는 경우까지 고려해, 보통 기업 소개가 놓이는 바로 다음 자리에 구매 섹션을 배치했습니다. 스크롤만 내려도 제품과 가격이 보입니다. 상품은 판매량을 기준으로 배열해, 많이 찾는 제품이 먼저 보이게 했습니다.</p>
+</div>
+<div class="duo">
+<figure class="fig"><div class="fr"><img src="img/p00.jpg" alt="제품 둘러보기 버튼이 있는 첫 화면" loading="lazy"></div><figcaption>첫 화면. 제품 버튼에만 붉은색을 사용</figcaption></figure>
+<figure class="fig"><div class="fr"><img src="img/p00_product.jpg" alt="첫 화면 바로 아래 구매 섹션" loading="lazy"></div><figcaption>바로 다음 섹션. 제품과 가격을 함께 노출</figcaption></figure>
+</div>
+</div></section>
+
+<section><div class="wrap">
+<div class="read">
+<p class="num">04 구조</p>
+<h2>둘로 나뉜 홈페이지를 하나로</h2>
+<p>기업 홈페이지의 틀은 유지하면서 쇼핑이 자연스럽게 이어지도록 전체 구조를 다시 짰습니다. 원문 자료만 남기고 레이아웃과 디자인은 모두 새로 설계했습니다.</p>
+</div>
+<ul class="rows">
+<li><span>따로 운영되던 PC와 모바일</span><span aria-hidden="true">→</span><b>반응형 홈페이지 하나로 통합</b></li>
+<li><span>이미지로 올라가 있던 서브페이지 내용</span><span aria-hidden="true">→</span><b>전부 텍스트로 옮기고 레이아웃 재설계</b></li>
+<li><span>기존 서브 내비게이션</span><span aria-hidden="true">→</span><b>전체 메뉴를 한 번에 보여주는 메가 메뉴</b></li>
+</ul>
+<div class="mix">
+<figure class="fig"><div class="fr"><img src="img/p00_usage.jpg" alt="텍스트로 다시 구성한 구기자 이용 페이지" loading="lazy"></div><figcaption>이미지였던 내용을 텍스트로 재구성한 구기자 이용 페이지</figcaption></figure>
+<figure class="fig"><div class="fr mo"><img src="img/p00_mo2.jpg" alt="모바일 구매 섹션" loading="lazy"></div><figcaption>모바일 구매 섹션</figcaption></figure>
+</div>
+<div class="read sb">
+<h3>필요할 때만 펼쳐지는 퀵메뉴</h3>
+<p>장바구니와 주문 내역을 화면 오른쪽에 늘 펼쳐두면 기업 소개 페이지까지 쇼핑몰처럼 보입니다. 평소에는 '바로가기' 탭만 남기고 필요할 때 펼쳐지게 해, 구매 편의와 기업 홈페이지의 인상을 함께 지켰습니다.</p>
+</div>
+<div class="duo" style="margin-top:40px">
+<figure class="fig"><div class="fr"><img src="img/p00_quick_off.jpg" alt="퀵메뉴가 접힌 농협연혁 페이지" loading="lazy"></div><figcaption>평소. '바로가기' 탭만 노출된 농협연혁 페이지</figcaption></figure>
+<figure class="fig"><div class="fr"><img src="img/p00_quick_on.jpg" alt="퀵메뉴가 펼쳐진 농협연혁 페이지" loading="lazy"></div><figcaption>마우스를 올렸을 때. 쇼핑 서비스와 농협 안내를 구분</figcaption></figure>
+</div>
+</div></section>
+
+<section><div class="wrap">
+<div class="read">
+<p class="num">05 주문 이후</p>
+<h2>주문이 끝난 뒤에도 막히지 않게</h2>
+<p>리뉴얼한 화면을 주문 이후까지 따라가 보니 비회원이 막히는 지점이 있었습니다. '주문조회'를 누르면 회원전용이라는 알림이 먼저 떴고, 주문번호나 비밀번호를 잊었을 때의 안내도 없었습니다.</p>
+</div>
+<ul class="rows">
+<li><span>회원전용 알림부터 뜨던 주문조회</span><span aria-hidden="true">→</span><b>회원과 비회원이 함께 쓰는 조회 화면으로 연결</b></li>
+<li><span>주문번호를 다시 찾기 어려운 비회원</span><span aria-hidden="true">→</span><b>주문완료 화면에 메모 안내, 조회 화면에 문의 전화 안내</b></li>
+<li><span>반복해서 들어오는 주문·제품 문의</span><span aria-hidden="true">→</span><b>담당자에게 확인한 답변으로 자주 묻는 질문 구성</b></li>
+</ul>
+<div class="duo">
+<figure class="fig"><div class="fr"><img src="img/p00_order.jpg" alt="회원과 비회원 주문조회를 나란히 둔 화면" loading="lazy"></div><figcaption>회원과 비회원을 나란히 둔 주문조회</figcaption></figure>
+<figure class="fig"><div class="fr"><img src="img/p00_faq.jpg" alt="자주 묻는 질문 화면" loading="lazy"></div><figcaption>취소 방법을 회원과 비회원으로 나눈 자주 묻는 질문</figcaption></figure>
+</div>
+<p class="read" style="margin-top:40px">정비를 마친 뒤 비회원으로 직접 주문해 조회와 취소까지 이어지는지 확인했습니다.</p>
+</div></section>
+
+<section><div class="wrap"><div class="read">
+<p class="num">06 남은 과제</p>
+<h2>판단을 숫자로 확인하는 일</h2>
+<p>오픈한 지 얼마 되지 않아 리뉴얼의 효과를 수치로 확인하지는 못했습니다. 구매를 앞에 둔 판단은 첫 화면 제품 버튼의 클릭과 상품 조회로, 주문 이후의 개선은 비회원 조회 이용과 주문 관련 문의의 변화로 검증해야 합니다.</p>
+</div></div></section>
+
+<style>
+.next{margin-top:120px;border-top:1px solid var(--faint)}
+.next .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding-top:32px;padding-bottom:64px;font-weight:600}
+.next .go{color:var(--acc)}
+</style>
+<nav class="next" aria-label="다른 페이지"><div class="wrap"><a href="index.html#projects" class="sub">← Work</a><a class="go" href="wedding.html">다음 케이스 보기 →</a></div></nav>
+
+</body>
+</html>

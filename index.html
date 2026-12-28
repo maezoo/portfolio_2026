@@ -86,6 +86,11 @@ h1,h2,h3,p{margin:0}
 .big2>.bc:last-child .no{font-size:clamp(48px,4vw,64px)}
 .big2>.bc:last-child .ln{font-size:clamp(21px,1.8vw,27px)}
 .big2>.bc:last-child .t{font-size:16px}
+.big2>.bc:nth-child(2) .frame{grid-column:1/6;aspect-ratio:16/10}
+.big2>.bc:nth-child(2) .info{grid-column:6/11}
+.big2>.bc:nth-child(2) .no{font-size:clamp(48px,4vw,64px)}
+.big2>.bc:nth-child(2) .ln{font-size:clamp(21px,1.8vw,27px)}
+.big2>.bc:nth-child(2) .t{font-size:16px}
 .bc{display:flex;flex-direction:column}
 .bc .frame{aspect-ratio:16/10;overflow:hidden;border-radius:4px;background:var(--soft)}
 .bc img{width:100%;height:100%;object-fit:cover;object-position:top;display:block;transition:transform 1s cubic-bezier(.2,.7,.2,1)}
@@ -208,8 +213,12 @@ a.bc:hover .go{color:var(--acc);border-color:var(--acc)}
 .bc .frame .mock{background:transparent;margin-top:calc(-1 * clamp(20px,3.2vw,52px))}
 </style>
 <div class="wrap"><section class="sec" id="projects">
-<div class="tit"><h2><span>Projects</span></h2><small>프로젝트 04</small></div>
+<div class="tit"><h2><span>Projects</span></h2><small>프로젝트 05</small></div>
 <div class="big2">
+<a class="bc" href="goji.html">
+<div class="frame"><img src="img/p00.jpg" alt="청양구기자농협 리뉴얼 메인 화면" loading="lazy"></div>
+<div class="info"><span class="no">00</span><div><p class="k">실무</p><p class="ln">믿고 찾아온 고객이 주문까지 망설이지 않도록</p><p class="t">청양구기자농협 홈페이지 리뉴얼</p></div><span></span><span class="go">케이스 보기 →</span></div>
+</a>
 <a class="bc" href="wedding.html">
 <div class="frame"><img src="img/p01.jpg" alt="블로그 스킨 제작 요청서 화면" loading="lazy"></div>
 <div class="info"><span class="no">01</span><div><p class="k">실무</p><p class="ln">오지 않는 자료에 멈춰 있던 제작</p><p class="t">홈페이지 제작 방식 개선</p></div><span></span><span class="go">케이스 보기 →</span></div>
@@ -358,7 +367,7 @@ a.bc:hover .go{color:var(--acc);border-color:var(--acc)}
 
 <div class="bento">
 <div class="bt k1"><span class="n">01</span><h3>먼저 읽는 제약</h3><p>요구사항과 기존 환경, 구현 범위를 확인해, 개발 단계에서 막힐 위험을 줄입니다.</p></div>
-<a class="bt k2" href="wedding.html"><span class="n">02</span><h3>코드로 그리는 시안</h3><p>개발 전에 AI로 실제 화면을 띄워, 정지된 시안에서는 보이지 않던 흐름까지 확인합니다.</p><span class="go">사례 보기 →</span></a>
+<a class="bt k2" href="wedding.html"><span class="n">02</span><h3>코드로 그리는 시안</h3><p>개발 전에 AI로 실제 화면을 띄워, 이미지 시안에서는 보이지 않던 흐름까지 확인합니다.</p><span class="go">사례 보기 →</span></a>
 <div class="bt k3"><span class="n">03</span><h3>덜고 채우기</h3><p>사용자에게 필요한지, 맥락에 맞는지를 기준으로 화면의 균형을 맞춥니다.</p></div>
 <div class="bt k4"><span class="n">04</span><h3>픽셀 단위의 마감</h3><p>디자인 디테일부터 페이지 간 흐름까지, 작은 어긋남조차 잡아냅니다.</p></div>
 </div>
