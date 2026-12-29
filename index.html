@@ -388,9 +388,12 @@ a.bc:hover .go{color:var(--acc);border-color:var(--acc)}
 .car li em{font-style:normal;margin-left:8px;font-size:13px;font-weight:600;color:var(--ink)}
 .cs .cd{margin:0;color:var(--ink)}
 .evl{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:4px}
-.evl li{display:flex;gap:10px;align-items:baseline;font-size:14px;color:var(--sub);line-height:1.6}
-.evl a{font-family:var(--it);font-style:italic;font-size:15px;color:var(--acc);border-bottom:1px solid transparent;padding:0 2px;transition:border-color .2s}
-.evl a:hover{border-color:var(--acc)}
+.evl li{font-size:14px;color:var(--sub);line-height:1.6}
+.evl a{display:inline-flex;gap:10px;align-items:baseline}
+.evl .n{font-family:var(--it);font-style:italic;font-size:15px;color:var(--acc);padding:0 2px}
+.evl .n,.evl .tx{border-bottom:1px solid transparent;transition:color .2s,border-color .2s}
+.evl a:hover .tx,.evl a:focus-visible .tx{color:var(--acc)}
+.evl a:hover .n,.evl a:hover .tx,.evl a:focus-visible .n,.evl a:focus-visible .tx{border-color:var(--acc)}
 .car .note{margin-top:10px;font-size:13px}
 .r{display:grid;grid-template-columns:140px minmax(0,1fr);gap:24px;padding:18px 0;border-top:1px solid var(--line);font-size:15px}
 .r .d{color:var(--sub);font-size:14px}
@@ -417,15 +420,15 @@ a.bc:hover .go{color:var(--acc);border-color:var(--acc)}
 <div class="ex">
 <div class="blk">
 <h3>Core Skills</h3>
-<div class="r cs"><span class="d">UI Design</span><div><p class="cd">화면 구성 · 시각적 위계 · 반응형 레이아웃</p><ul class="evl"><li><a href="#r03" data-op="r03">03</a>노후화된 디자인을 서비스 중심으로 재정비</li><li><a href="#r04" data-op="r04">04</a>좁은 콘텐츠 영역을 와이드 레이아웃으로 확장</li></ul></div></div>
-<div class="r cs"><span class="d">Information<br>Architecture</span><div><p class="cd">메뉴·콘텐츠 구조 설계 · 탐색 흐름</p><ul class="evl"><li><a href="#p02">02</a>상담까지 이어지도록 서비스 정보 구조 재설계</li><li><a href="#r04" data-op="r04">04</a>제품 분류와 메뉴 구조 재정비</li></ul></div></div>
-<div class="r cs"><span class="d">Prototyping &amp;<br>Interaction</span><div><p class="cd">코드 기반 시안 · 인터랙션 구현</p><ul class="evl"><li><a href="wedding.html">01</a>견적용 시안 2.5일, 화면 11개</li><li><a href="#r03" data-op="r03">03</a>잠재 고객이 체감하도록 인터랙션과 화면 전환 설계</li></ul></div></div>
+<div class="r cs"><span class="d">UI Design</span><div><p class="cd">화면 구성 · 시각적 위계 · 반응형 레이아웃</p><ul class="evl"><li><a href="#r03" data-op="r03"><span class="n">03</span><span class="tx">노후화된 디자인을 서비스 중심으로 재정비</span></a></li><li><a href="#r04" data-op="r04"><span class="n">04</span><span class="tx">좁은 콘텐츠 영역을 와이드 레이아웃으로 확장</span></a></li></ul></div></div>
+<div class="r cs"><span class="d">Information<br>Architecture</span><div><p class="cd">메뉴·콘텐츠 구조 설계 · 탐색 흐름</p><ul class="evl"><li><a href="#p02"><span class="n">02</span><span class="tx">상담까지 이어지도록 서비스 정보 구조 재설계</span></a></li><li><a href="#r04" data-op="r04"><span class="n">04</span><span class="tx">제품 분류와 메뉴 구조 재정비</span></a></li></ul></div></div>
+<div class="r cs"><span class="d">Prototyping &amp;<br>Interaction</span><div><p class="cd">코드 기반 시안 · 인터랙션 구현</p><ul class="evl"><li><a href="wedding.html"><span class="n">01</span><span class="tx">견적용 시안 2.5일, 화면 11개</span></a></li><li><a href="#r03" data-op="r03"><span class="n">03</span><span class="tx">잠재 고객이 체감하도록 인터랙션과 화면 전환 설계</span></a></li></ul></div></div>
 </div>
 <div class="blk">
 <h3>Tools</h3>
 <div class="r"><span class="d">Design</span><div>Figma · Photoshop · Illustrator</div></div>
 <div class="r"><span class="d">Development</span><div>HTML · CSS/SCSS · JavaScript · GSAP</div></div>
-<div class="r"><span class="d">Web Operations</span><div>WordPress · 애니빌드</div></div>
+<div class="r"><span class="d">Web Operations</span><div>WordPress · 애니빌드(임대형 CMS)</div></div>
 <div class="r"><span class="d">AI &amp; Workflow</span><div>Claude · ChatGPT · Gemini · Git</div></div>
 </div>
 <div class="blk">
@@ -456,7 +459,7 @@ a.bc:hover .go{color:var(--acc);border-color:var(--acc)}
 <div class="tit"><h2><span>Contact</span></h2><small>연락처</small></div>
 <p class="lead2">연락을 기다리겠습니다.</p>
 <a class="big" id="mag" href="mailto:aa00456@naver.com">aa00456@naver.com</a>
-<div class="row"><button type="button" id="copy">이메일 복사</button><a href="https://github.com/maezoo">GitHub ↗</a></div>
+<div class="row"><button type="button" id="copy">이메일 복사</button><a href="https://github.com/maezoo" target="_blank" rel="noopener">GitHub ↗</a></div>
 </section>
 <footer class="foot"><span>© 2026 Yeonhee Jin</span><span>Product Designer</span></footer>
 </div>
