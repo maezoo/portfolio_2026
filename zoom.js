@@ -20,11 +20,14 @@
 .zd button svg{width:calc(20px*var(--u));height:calc(20px*var(--u))}
 .zd .zs{position:relative;display:flex;align-items:center;justify-content:center;min-height:0;padding:0 calc(88px*var(--w,1))}
 .zd .zs img{display:block;max-width:100%;max-height:100%;width:auto;height:auto;border-radius:4px}
+.zd .zi{display:contents}
+.zd.long .zi{display:block;width:100%;max-width:1080px;height:100%;overflow-y:auto;overscroll-behavior:contain;border-radius:4px}
+.zd.long .zs img{width:100%;height:auto;max-height:none}
 .zd .zp,.zd .zn{position:absolute;top:50%;transform:translateY(-50%)}.zd .zp{left:calc(20px*var(--w,1))}.zd .zn{right:calc(20px*var(--w,1))}
 .zd .zc{margin:0;padding:calc(18px*var(--u)) calc(24px*var(--u)) calc(24px*var(--u));text-align:center;font-size:calc(16px*var(--u));line-height:1.6;word-break:keep-all}
 .zd [hidden]{display:none}
 .zd.touch{--w:0}
-.zd.touch .zs img{width:100%;height:100%;object-fit:contain}
+.zd.touch:not(.long) .zs img{width:100%;height:100%;object-fit:contain}
 .zd.touch .zp,.zd.touch .zn{top:auto;bottom:calc(8px*var(--u));transform:none;background:rgba(15,16,20,.72)}
 .zd.touch .zp{left:calc(16px*var(--u))}.zd.touch .zn{right:calc(16px*var(--u))}
 @media (hover:none){.zb span{opacity:1;transform:none;padding:22px;border-radius:50%}.zb em{display:none}.zb svg{width:38px;height:38px}}
@@ -36,19 +39,23 @@
   dlg.className = 'zd';
   dlg.setAttribute('aria-label', '이미지 크게 보기');
   dlg.innerHTML = `<div class="zh"><span aria-live="polite"></span><button type="button" class="zx" aria-label="닫기">${icon('M5 5l14 14M19 5L5 19')}</button></div>
-<div class="zs"><img alt=""><button type="button" class="zp" aria-label="이전 이미지">${icon('M15 5l-7 7 7 7')}</button><button type="button" class="zn" aria-label="다음 이미지">${icon('M9 5l7 7-7 7')}</button></div>
+<div class="zs"><div class="zi"><img alt=""></div><button type="button" class="zp" aria-label="이전 이미지">${icon('M15 5l-7 7 7 7')}</button><button type="button" class="zn" aria-label="다음 이미지">${icon('M9 5l7 7-7 7')}</button></div>
 <p class="zc"></p>`;
   document.body.append(dlg);
   const $ = s => dlg.querySelector(s);
   const root = document.documentElement;
-  let group = [], at = 0, base = 1, sx = null;
+  let group = [], at = 0, base = 1, sx = null, sy = 0;
 
   const draw = () => {
     const f = group[at], src = f.querySelector('.fr img'), many = group.length > 1;
-    $('.zs img').src = src.currentSrc || src.src;
+    /* data-full 이 있으면 세로로 긴 전체 이미지를 스크롤해서 본다 */
+    const full = src.dataset.full;
+    dlg.classList.toggle('long', !!full);
+    $('.zi').scrollTop = 0;
+    $('.zs img').src = full || src.currentSrc || src.src;
     $('.zs img').alt = src.alt;
     $('.zc').textContent = f.querySelector('figcaption')?.textContent || '';
-    $('.zh span').textContent = many ? `${at + 1} / ${group.length}` : '';
+    $('.zh span').textContent = [many && `${at + 1} / ${group.length}`, full && '아래로 스크롤해 전체 보기'].filter(Boolean).join('  ·  ');
     $('.zp').hidden = $('.zn').hidden = !many;
   };
   const move = n => { if (group.length > 1) { at = (at + n + group.length) % group.length; draw(); } };
@@ -80,18 +87,21 @@
 
   dlg.addEventListener('close', () => { root.style.overflow = root.style.paddingRight = ''; });
   dlg.addEventListener('click', e => { if (!e.target.closest('button,img,.zc')) dlg.close(); });
-  dlg.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') move(-1); if (e.key === 'ArrowRight') move(1); });
+  dlg.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') move(-1); if (e.key === 'ArrowRight') move(1);
+    const v = { ArrowDown: 80, ArrowUp: -80, PageDown: 600, PageUp: -600 }[e.key];
+    if (v && dlg.classList.contains('long')) { e.preventDefault(); $('.zi').scrollBy(0, v); } });
   $('.zx').addEventListener('click', () => dlg.close());
   $('.zp').addEventListener('click', () => move(-1));
   $('.zn').addEventListener('click', () => move(1));
   $('.zs').addEventListener('touchstart', e => {
     const zoomed = window.visualViewport && visualViewport.scale > base * 1.05;
     sx = e.touches.length === 1 && !zoomed ? e.touches[0].clientX : null;
+    sy = e.touches[0].clientY;
   }, { passive: true });
   $('.zs').addEventListener('touchend', e => {
     if (sx === null) return;
     const d = e.changedTouches[0].clientX - sx;
     sx = null;
-    if (Math.abs(d) > innerWidth * 0.12) move(d < 0 ? 1 : -1);
+    if (Math.abs(d) > innerWidth * 0.12 && Math.abs(d) > Math.abs(e.changedTouches[0].clientY - sy)) move(d < 0 ? 1 : -1);
   }, { passive: true });
 })();
