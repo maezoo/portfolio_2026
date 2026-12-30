@@ -55,7 +55,7 @@
   const open = f => {
     group = [...f.parentElement.children].filter(e => figs.includes(e));
     /* 본문에 하나씩 놓인 이미지는 넘기지 않는다 */
-    if (!f.parentElement.matches('.duo,.mix,.two')) group = [f];
+    if (!f.parentElement.matches('.duo,.mix,.two,.ba')) group = [f];
     at = group.indexOf(f);
     /* 휴대폰은 1280px 화면을 줄여 보여주므로 버튼과 글자를 그만큼 키운다 */
     const touch = matchMedia('(hover:none)').matches;
