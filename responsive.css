@@ -1,0 +1,183 @@
+/* 태블릿(1024px 이하)·모바일(768px 이하) 배치. PC 화면에는 영향을 주지 않는다. */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+.mbtn{display:none}
+
+@media (max-width:1024px){
+html body{
+  /* 메인 */
+  .nav .mail{display:none}
+  #nav .wrap{grid-template-columns:1fr auto}
+  .sec{padding-top:120px}
+  .tit h2{line-height:1.2}
+  #top .wrap{width:100%}
+  .big2>.bc:first-child .frame,.big2>.bc:first-child .info{grid-column:1/13}
+  .big2>.bc:first-child .info{margin-top:24px}
+  .big2>.bc:first-child .no{font-size:64px}
+  .bento{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .k1,.k2{grid-column:1/3;grid-row:auto}
+  .k3{grid-column:1/2;grid-row:auto}
+  .k4{grid-column:2/3;grid-row:auto}
+  .k2{min-height:360px}
+  .ex{grid-template-columns:minmax(0,1fr);row-gap:64px}
+  .oh{grid-template-columns:56px minmax(0,1.4fr) minmax(0,1fr) 72px 24px;gap:20px}
+  /* 케이스 */
+  .hero.two{--p:40px}
+  .jd{padding:56px 48px 60px}
+  .pt{gap:32px}
+}
+}
+
+@media (max-width:768px){
+html body{
+  .wrap{padding-left:20px;padding-right:20px}
+
+  /* 메인: 헤더 */
+  #nav .wrap{height:56px}
+  .mbtn{display:grid;place-items:center;width:44px;height:44px;margin-right:-12px}
+  .mbtn i{position:relative;display:block;width:20px;height:12px}
+  .mbtn i::before,.mbtn i::after{content:"";position:absolute;left:0;width:100%;height:2px;background:var(--ink);transition:transform .25s,top .25s}
+  .mbtn i::before{top:0}
+  .mbtn i::after{top:10px}
+  .mbtn[aria-expanded=true] i::before{top:5px;transform:rotate(45deg)}
+  .mbtn[aria-expanded=true] i::after{top:5px;transform:rotate(-45deg)}
+  .menu{display:none;position:absolute;left:0;right:0;top:100%;flex-direction:column;gap:0;padding:8px 20px 16px;background:var(--bg);border-bottom:1px solid var(--line)}
+  .menu.open{display:flex}
+  .menu a{padding:14px 0;font-size:18px;line-height:1.4}
+  .menu a+a{border-top:1px solid var(--line)}
+
+  /* 메인: 공통, 첫 화면 */
+  .sec{padding-top:96px}
+  .tit{padding-bottom:16px;margin-bottom:32px}
+  .tit h2{font-size:48px;line-height:1.2}
+  #top{min-height:calc(100svh - 56px);padding:72px 0 32px}
+  #top .role{font-size:24px;margin-bottom:20px}
+  #top h1{font-size:clamp(36px,12vw,72px);line-height:1.24}
+  #top h1 .row2{padding-left:0}
+  #top h1 .row:first-child{gap:.14em}
+  #top .bottom{grid-template-columns:minmax(0,1fr);gap:20px;margin-top:56px;padding-top:24px}
+  #top .about{font-size:20px;text-wrap:balance}
+  #top .meta{display:block;margin:0;text-align:left}
+
+  /* 메인: 프로젝트 */
+  .big2{gap:64px}
+  .big2>.bc:nth-child(n){display:flex;align-items:stretch}
+  .big2>.bc:nth-child(n) .info{grid-template-columns:48px minmax(0,1fr);column-gap:8px;margin-top:20px;padding-bottom:0}
+  .big2>.bc:nth-child(n) .no{font-size:40px}
+  .big2>.bc:nth-child(n) .ln{font-size:22px}
+  .big2>.bc:nth-child(n) .t{font-size:16px;margin-top:6px}
+  .bc .k{margin-bottom:6px;line-height:1.4}
+  .bc .go{margin-top:16px}
+  .oth{margin-top:64px}
+  .oh{grid-template-columns:40px minmax(0,1fr) 24px;gap:4px 12px;padding:20px 0}
+  .oh .no{grid-column:1;grid-row:1/4;align-self:start;font-size:28px}
+  .oh .k{grid-column:2;grid-row:1}
+  .oh .ln{grid-column:2;grid-row:2}
+  .oh .t{grid-column:2;grid-row:3}
+  .oh .pm{grid-column:3;grid-row:1/4}
+  .obody{padding:4px 0 40px}
+  .dev{padding:32px 0 28px}
+  .mon{width:70%;margin-right:10%}
+  .ph{left:auto;right:6%;bottom:20px;width:22%;border-radius:16px;padding:4px}
+  .ph .pscr{border-radius:12px}
+  .ph .isl{top:4px;height:6px}
+  .v04{grid-template-columns:minmax(0,1fr);gap:16px}
+  .vcmp{flex-direction:row;margin:0;min-height:44px}
+  .vcmp i{width:44px;height:44px}
+  .ometa{grid-template-columns:minmax(0,1fr);gap:32px;margin-top:32px}
+  .ochg,.oside{padding:0;border-left:0}
+  .oside{padding-top:20px;border-top:1px solid var(--line)}
+  .ochg li{font-size:16px}
+  .ocon b{font-size:40px}
+  .olinks{flex-wrap:wrap;gap:12px 24px}
+
+  /* 메인: 전후 비교 창 */
+  .lb{width:100vw;max-width:none;height:100dvh;max-height:none;border-radius:0}
+  .lb .lh{grid-template-columns:minmax(0,1fr) auto;gap:8px 12px;padding:8px 16px 12px}
+  .lb .lh>span{display:none}
+  .lb .lrow{justify-content:flex-start}
+  .lpg{gap:16px}
+  .lpg button{font-size:16px}
+  .lb #lbx{padding:0 14px}
+  .lsw{width:100%}
+  .lsw button{flex:1;min-height:40px}
+  .lft{padding:10px 16px}
+  .lft span{display:none}
+
+  /* 메인: Process, Experience, Contact */
+  .bento{grid-template-columns:minmax(0,1fr);gap:12px}
+  .bento .bt{grid-column:1;min-height:0;padding:24px}
+  .bento .bt h3{margin-top:24px}
+  .bento .k2 .n{font-size:56px}
+  .bento .k2 h3{margin-top:56px;font-size:30px}
+  .bento .k2 p{font-size:16px}
+  .ex{margin-top:56px;row-gap:56px}
+  .r{grid-template-columns:124px minmax(0,1fr);gap:16px}
+  .car .r{grid-template-columns:minmax(0,1fr);gap:6px;padding:22px 0}
+  .car b{font-size:20px}
+  .car .role{margin-left:10px}
+  .car li em{display:block;margin-left:0}
+  .ct .big{font-size:clamp(34px,10.4vw,64px)}
+  .ct .row{margin-top:24px}
+  .ct .row>*{padding-top:12px;padding-bottom:2px}
+  .foot{margin-top:96px}
+  .totop{right:16px;bottom:16px;width:44px;height:44px}
+
+  /* 케이스: 공통 */
+  section:not(.sec){padding-top:88px}
+  .nav .wrap{height:56px;font-size:14px}
+  .nav a.back,.next a.sub{font-size:14px}
+  .top{padding-top:56px}
+  .top .meta1{font-size:14px;margin-bottom:14px}
+  .top h1{font-size:clamp(24px,7.4vw,44px);line-height:1.25}
+  .top .lead{font-size:16px;margin-top:20px}
+  .top .meta{display:grid;gap:8px;margin-top:40px;font-size:15px}
+  .top .meta li{display:grid;grid-template-columns:72px minmax(0,1fr);align-items:start}
+  .top .meta li:not(:has(span)){display:block;margin-top:8px}
+  .top .meta li+li::before{content:none}
+  .read{font-size:16px;line-height:1.8}
+  h2:not(.vh){font-size:26px;text-wrap:balance}
+  .ln{text-wrap:balance}
+  .tit h2:not(.vh){font-size:48px}
+  .sb{margin-top:56px}
+  .sb h3{font-size:20px}
+
+  /* 케이스: 대표 이미지와 판단 */
+  .top~section .hero,.top~section .hero.two{--p:20px;grid-template-columns:minmax(0,1fr);gap:16px;padding-top:28px}
+  .hero.two .fig:first-child .fr{border-radius:6px}
+  .hero.two .fig:first-child img{border-radius:6px}
+  .jd,.jd.two{padding:36px 24px 40px}
+  .jd p{font-size:16px}
+  .jd strong{margin-top:10px;font-size:clamp(18px,5.7vw,32px)}
+  .pt{grid-template-columns:minmax(0,1fr);gap:20px;margin-top:32px}
+  .pt dt{font-size:14px}
+  .pt dd{margin-top:4px;font-size:16px}
+
+  /* 케이스: 이미지 묶음과 목록 */
+  .fig figcaption{font-size:14px;line-height:1.6;margin-top:10px}
+  .fr{padding:20px 20px 0}
+  .duo,.ba,.mix,.mix.tri{grid-template-columns:minmax(0,1fr);gap:32px;margin-top:40px}
+  .mix .fr.mo{flex:none;height:400px;padding:24px 0 0}
+  .mix .fr.mo img{position:static;width:min(60%,240px);margin:0 auto}
+  .rows{margin-top:32px}
+  .rows li{grid-template-columns:20px minmax(0,1fr);gap:4px 8px;padding:18px 0}
+  .rows li span:first-child{grid-column:1/-1}
+  .rows.two li{grid-template-columns:minmax(0,1fr)}
+  .rows b{font-size:16px}
+  .rows.two li span{font-size:16px;color:var(--sub)}
+  .quote{padding:24px 20px;border-radius:14px;font-size:18px}
+  .steps li{grid-template-columns:32px minmax(0,1fr);padding:16px}
+  .facts{grid-template-columns:minmax(0,1fr);gap:12px;margin-top:32px}
+  .facts div{display:grid;grid-template-columns:148px minmax(0,1fr);gap:12px;align-items:baseline}
+  .facts dt{margin:0}
+  .case{margin-top:88px;padding:64px 0 72px}
+  .case section{padding-top:0}
+  .stats{gap:16px}
+  .next{margin-top:88px}
+  .next .wrap{height:auto;padding-top:24px;padding-bottom:40px}
+
+  /* 확대 버튼 */
+  .zb span{right:10px;bottom:10px;padding:10px;border-radius:50%}
+  .zb em{display:none}
+  .zb svg{width:16px;height:16px}
+}
+}
